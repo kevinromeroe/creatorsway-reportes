@@ -1,6 +1,6 @@
 # Generado por scripts/importar_excel.py — no editar a mano.
 fuente: Informe KLAREN'S — métricas de contenido.xlsx
-importado: '2026-11-23'
+importado: '2026-12-06'
 instagram:
 - id: IG-KLR-2026-07-09
   fecha: '2026-07-09'
@@ -18,8 +18,8 @@ instagram:
   collab: klarenscol
   precision: Aproximado en métricas abreviadas
   fb_views: Sí
-  corte: '2026-11-23'
-  fuente_dato: 'Públicas Datalítica 2026-11-23: visualizaciones (solo Instagram),
+  corte: '2026-12-06'
+  fuente_dato: 'Públicas Datalítica 2026-12-06: visualizaciones (solo Instagram),
     me gusta, comentarios y compartidos · Captura Instagram: alcance, reposts, guardados
     y demás'
 - id: IG-KLR-2026-08-23
@@ -38,8 +38,8 @@ instagram:
   collab: klarenscol
   precision: Aproximado en métricas abreviadas
   fb_views: Sí
-  corte: '2026-11-23'
-  fuente_dato: 'Públicas Datalítica 2026-11-23: visualizaciones (solo Instagram),
+  corte: '2026-12-06'
+  fuente_dato: 'Públicas Datalítica 2026-12-06: visualizaciones (solo Instagram),
     me gusta, comentarios y compartidos · Captura Instagram: alcance, reposts, guardados
     y demás'
 - id: IG-KLR-2026-09-27
@@ -58,8 +58,8 @@ instagram:
   collab: klarenscol
   precision: Aproximado en métricas abreviadas
   fb_views: Sí
-  corte: '2026-11-23'
-  fuente_dato: 'Públicas Datalítica 2026-11-23: visualizaciones (solo Instagram),
+  corte: '2026-12-06'
+  fuente_dato: 'Públicas Datalítica 2026-12-06: visualizaciones (solo Instagram),
     me gusta, comentarios y compartidos · Captura Instagram: alcance, reposts, guardados
     y demás'
 - id: IG-KLR-2026-10-13
@@ -78,8 +78,8 @@ instagram:
   collab: charliepessellini; klarenscol
   precision: Aproximado en métricas abreviadas
   fb_views: Sí
-  corte: '2026-11-23'
-  fuente_dato: 'Públicas Datalítica 2026-11-23: visualizaciones (solo Instagram),
+  corte: '2026-12-06'
+  fuente_dato: 'Públicas Datalítica 2026-12-06: visualizaciones (solo Instagram),
     me gusta, comentarios y compartidos · Captura Instagram: alcance, reposts, guardados
     y demás'
 tiktok:
@@ -91,10 +91,10 @@ tiktok:
   dur_s: 43.13
   views: 2000000
   reach: 1700000
-  likes: 156700
-  comments: 338
+  likes: 156900
+  comments: 341
   shares: 48700
-  saves: 92791
+  saves: 92975
   new_viewers: 0.1
   returning_viewers: 0.9
   non_followers: 0.86
@@ -102,8 +102,8 @@ tiktok:
   men: 0.34
   women: 0.66
   precision: Aproximado en K/M
-  corte: '2026-11-23'
-  fuente_dato: 'Públicas Datalítica 2026-11-23: duración, visualizaciones, me gusta,
+  corte: '2026-12-06'
+  fuente_dato: 'Públicas Datalítica 2026-12-06: duración, visualizaciones, me gusta,
     comentarios, compartidos y guardados · Captura TikTok Studio: alcance y audiencia'
 - id: TT-KLR-2026-08-23
   fecha: '2026-08-23'
@@ -111,12 +111,12 @@ tiktok:
   nombre: Cheesecake con Klarens
   url: https://vt.tiktok.com/ZSp2mBNdD/
   dur_s: 57.37
-  views: 617900
+  views: 620300
   reach: 585100
-  likes: 41500
+  likes: 41600
   comments: 170
-  shares: 11100
-  saves: 17456
+  shares: 11200
+  saves: 17507
   new_viewers: 0.05
   returning_viewers: 0.95
   non_followers: 0.78
@@ -124,8 +124,8 @@ tiktok:
   men: 0.45
   women: 0.55
   precision: Aproximado en K/M
-  corte: '2026-11-23'
-  fuente_dato: 'Públicas Datalítica 2026-11-23: duración, visualizaciones, me gusta,
+  corte: '2026-12-06'
+  fuente_dato: 'Públicas Datalítica 2026-12-06: duración, visualizaciones, me gusta,
     comentarios, compartidos y guardados · Captura TikTok Studio: alcance y audiencia'
 - id: TT-KLR-2026-09-27
   fecha: '2026-09-27'
@@ -133,12 +133,12 @@ tiktok:
   nombre: Cómo se fabrica el suero costeño / sour cream
   url: https://vt.tiktok.com/ZSp2aT1k8/
   dur_s: 74.27
-  views: 178700
+  views: 181800
   reach: 162100
-  likes: 8798
+  likes: 8905
   comments: 75
   shares: 364
-  saves: 417
+  saves: 425
   new_viewers: 0.06
   returning_viewers: 0.94
   non_followers: 0.81
@@ -146,8 +146,8 @@ tiktok:
   men: 0.54
   women: 0.45
   precision: Aproximado en K
-  corte: '2026-11-23'
-  fuente_dato: 'Públicas Datalítica 2026-11-23: duración, visualizaciones, me gusta,
+  corte: '2026-12-06'
+  fuente_dato: 'Públicas Datalítica 2026-12-06: duración, visualizaciones, me gusta,
     comentarios, compartidos y guardados · Captura TikTok Studio: alcance y audiencia'
 - id: TT-KLR-2026-10-13
   fecha: '2026-10-13'
@@ -168,8 +168,8 @@ tiktok:
   men: 0.5
   women: 0.5
   precision: Aproximado en K
-  corte: '2026-11-23'
-  fuente_dato: 'Públicas Datalítica 2026-11-23: duración, visualizaciones, me gusta,
+  corte: '2026-12-06'
+  fuente_dato: 'Públicas Datalítica 2026-12-06: duración, visualizaciones, me gusta,
     comentarios, compartidos y guardados · Captura TikTok Studio: alcance y audiencia'
 historias:
 - id: IGS-KLR-2026-07-09-01
@@ -322,8 +322,8 @@ facebook:
   comments: 81
   shares: 2497
   precision: 'Reacciones aproximadas: Facebook las abrevia desde 10 mil'
-  corte: '2026-11-23'
-  fuente_dato: 'Públicas Datalítica 2026-11-23: página de Facebook del creador (visualizaciones
+  corte: '2026-12-06'
+  fuente_dato: 'Públicas Datalítica 2026-12-06: página de Facebook del creador (visualizaciones
     de la API de Instagram; reacciones, comentarios y compartidos del reel)'
 - id: FB-KLR-2026-08-23
   fecha: '2026-08-23'
@@ -334,8 +334,8 @@ facebook:
   comments: 60
   shares: 950
   precision: 'Reacciones aproximadas: Facebook las abrevia desde 10 mil'
-  corte: '2026-11-23'
-  fuente_dato: 'Públicas Datalítica 2026-11-23: página de Facebook del creador (visualizaciones
+  corte: '2026-12-06'
+  fuente_dato: 'Públicas Datalítica 2026-12-06: página de Facebook del creador (visualizaciones
     de la API de Instagram; reacciones, comentarios y compartidos del reel)'
 - id: FB-KLR-2026-09-27
   fecha: '2026-09-27'
@@ -346,8 +346,8 @@ facebook:
   comments: 10
   shares: 15
   precision: Exacto
-  corte: '2026-11-23'
-  fuente_dato: 'Públicas Datalítica 2026-11-23: página de Facebook del creador (visualizaciones
+  corte: '2026-12-06'
+  fuente_dato: 'Públicas Datalítica 2026-12-06: página de Facebook del creador (visualizaciones
     de la API de Instagram; reacciones, comentarios y compartidos del reel)'
 - id: FB-KLR-2026-10-13
   fecha: '2026-10-13'
@@ -358,6 +358,6 @@ facebook:
   comments: 18
   shares: 688
   precision: Exacto
-  corte: '2026-11-23'
-  fuente_dato: 'Públicas Datalítica 2026-11-23: página de Facebook del creador (visualizaciones
+  corte: '2026-12-06'
+  fuente_dato: 'Públicas Datalítica 2026-12-06: página de Facebook del creador (visualizaciones
     de la API de Instagram; reacciones, comentarios y compartidos del reel)'
