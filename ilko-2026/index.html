@@ -259,13 +259,18 @@ tfoot td{font-weight:800;border-top:2px solid #000}
 .canal b{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .canal span{font-size:13px}
 .canal .nm{font-weight:700;font-size:14px}
-.kp{display:grid;gap:18px}
-.kp .t{display:flex;justify-content:space-between;gap:12px;font-size:15px;flex-wrap:wrap}
-.meta{position:relative;height:18px;background:var(--pista);border-radius:6px}
-.meta i{position:absolute;top:0;bottom:0;left:0;background:#000;border-radius:6px 0 0 6px}
-.meta i.es{background:repeating-linear-gradient(135deg,#000 0 3px,#B9B9B2 3px 6px);border-radius:0}
-.meta u{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--baja)}
-.kp small{font-size:13px}
+.metas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.mt{display:grid;gap:12px;align-content:start}
+.mt.ok{background:var(--amarillo)}
+.mt-h{display:flex;align-items:center;gap:12px}
+.mt-h img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.mt-h b{display:block;font-size:17px;line-height:1.3}
+.mt-h span{font-size:13px}
+.mt-v{font-size:clamp(52px,6vw,76px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.mt-b{position:relative;height:12px;max-width:320px;background:rgba(0,0,0,.12);border-radius:6px;margin-block:4px}
+.mt-b i{position:absolute;inset:0 auto 0 0;background:#000;border-radius:6px}
+.mt-b u{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:var(--baja)}
+.mt small{font-size:13px;line-height:1.45}
 .learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .learn .card{display:grid;gap:8px;align-content:start}
 .learn h3{font-size:18px;font-weight:700;line-height:1.3}
@@ -278,7 +283,7 @@ tfoot td{font-weight:800;border-top:2px solid #000}
 .marca button{justify-self:start}
 @media (max-width:1000px){.hero,.stars,.marcas{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.hero{padding:26px 22px}.star{grid-template-columns:104px minmax(0,1fr)}.star .ph{min-height:180px}}
-@media print{.star,.marca,.learn .card,.quote{break-inside:avoid}.sec-t{break-after:avoid}.hero{padding:28px}}
+@media print{.mt,.star,.marca,.learn .card,.quote{break-inside:avoid}.sec-t{break-after:avoid}.hero{padding:28px}}
 </style>
 </head>
 <body>
@@ -315,9 +320,12 @@ function canales(k){
 }
 function meta(k){
   const K=D.vistas[k].kpi;if(!K)return '';
-  const mx=Math.max(...K.filas.map(f=>Math.max(f.alcance,f.meta)))*1.04;
-  return sh('Alcance frente a la meta',T[k].meta)+`<section class="card kp">${K.filas.map(f=>`<div><div class="t"><b>${esc(CR[f.creador])}${D.marcas.length>1&&k==='todo'?' · '+esc(MK[f.marca].nombre):''}</b><span class="num"><b>${pct(f.pct,1)}</b> · ${n(f.alcance)} de ${n(f.meta)}</span></div><div class="meta"><i style="width:${(f.alcance-f.estimado)/mx*100}%"></i>${f.estimado?`<i class="es" style="left:${(f.alcance-f.estimado)/mx*100}%;width:${f.estimado/mx*100}%"></i>`:''}<u style="left:${f.meta/mx*100}%"></u></div>${f.estimado?`<small>${n(f.estimado)} de este alcance (zona rayada) es estimado: dos historias del 17 de mayo no muestran el dato en el panel. Sin esa parte, el resultado es ${pct(f.pct_observado,1)}.</small>`:''}</div>`).join('')}
-  <small>La línea naranja marca la meta de los tres meses. El alcance suma cada publicación; una persona puede contarse en varias.</small></section>`;
+  return sh('Alcance frente a la meta',T[k].meta)+`<section class="metas">${K.creadores.map(c=>{
+    const d=c.pct-1,sobre=d>=0,tope=Math.max(c.pct,1),cr=D.creadores.find(x=>x.id===c.creador);
+    return `<article class="card mt${sobre?' ok':''}"><div class="mt-h">${cr.avatar?`<img src="../${esc(cr.avatar)}" alt="">`:''}<div><b>${esc(cr.nombre)}</b><span>${c.marcas.map(m=>esc(MK[m].nombre)).join(' y ')}</span></div></div>
+    <span class="mt-v num">${pct(c.pct,1)}</span><p><b>${pct(Math.abs(d),1)} por ${sobre?'encima':'debajo'} de la meta</b></p>
+    <div class="mt-b" role="img" aria-label="${pct(c.pct,1)} de la meta"><i style="width:${c.pct/tope*100}%"></i><u style="left:${1/tope*100}%"></u></div>
+    <p class="num">${n(c.alcance)} de alcance · meta: ${n(c.meta)}</p>${c.estimado?`<small>Incluye ${n(c.estimado)} de alcance estimado en dos historias. Sin esa parte: ${pct(c.pct_observado,1)}.</small>`:''}</article>`;}).join('')}</section>`;
 }
 function estrellas(k){
   const V=D.vistas[k],P=V.contenidos.filter(c=>c.v).slice(0,3);

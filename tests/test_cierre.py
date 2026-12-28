@@ -76,6 +76,16 @@ class Informes(unittest.TestCase):
         self.assertEqual(round(vs["conzazoni"]["kpi"]["pct"], 3), 0.994)
         self.assertEqual(round(vs["conzazoni"]["kpi"]["pct_observado"], 3), 0.954)
 
+    def test_la_meta_se_muestra_una_vez_por_creadora(self):
+        vs = self.d["bucatti-conzazoni-2026"]["vistas"]
+        cs = {c["creador"]: c for c in vs["todo"]["kpi"]["creadores"]}
+        self.assertEqual(len(vs["todo"]["kpi"]["creadores"]), 2)
+        self.assertEqual((cs["camila-arias"]["alcance"], cs["camila-arias"]["meta"]), (180_036, 174_000))
+        self.assertEqual(round(cs["camila-arias"]["pct"], 3), 1.035)
+        self.assertEqual(cs["camila-arias"]["marcas"], ["conzazoni", "bucatti"])
+        self.assertEqual((round(cs["paulina"]["pct"], 3), round(cs["paulina"]["pct_observado"], 3)), (1.048, 0.979))
+        self.assertEqual([c["alcance"] for c in vs["bucatti"]["kpi"]["creadores"]], [100_126])
+
     def test_ilko_muestra_acumulados_sin_meta(self):
         d = self.d["ilko-2026"]
         self.assertIsNone(d["vistas"]["todo"]["kpi"])

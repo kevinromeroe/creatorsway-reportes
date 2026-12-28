@@ -63,17 +63,22 @@ def _contenido(slug: str, ps: list[dict], cid: str) -> dict:
     }
 
 
+def _avance(meta: int, ps: list[dict]) -> dict:
+    a, e = _s(ps, "alcance"), _s(ps, "alcance_estimado")
+    return {"meta": meta, "alcance": a, "estimado": e, "pct": a / meta, "pct_observado": (a - e) / meta, "brecha": a - meta}
+
+
 def _kpi(metas: list[dict], ps: list[dict]) -> dict | None:
     if not metas:
         return None
-    filas = []
-    for m in metas:
-        mis = [p for p in ps if p["marca"] == m["marca"] and p["creador"] == m["creador"]]
-        a, e = _s(mis, "alcance"), _s(mis, "alcance_estimado")
-        filas.append({**m, "alcance": a, "estimado": e, "pct": a / m["meta"], "pct_observado": (a - e) / m["meta"]})
-    meta, a, e = (sum(f[k] for f in filas) for k in ("meta", "alcance", "estimado"))
-    return {"filas": filas, "meta": meta, "alcance": a, "estimado": e, "pct": a / meta, "pct_observado": (a - e) / meta,
-            "brecha": a - meta}
+    creadores = []
+    for c in dict.fromkeys(m["creador"] for m in metas):   # una vez por creadora, aunque trabaje para varias marcas
+        suyas = [m for m in metas if m["creador"] == c]
+        marcas = [m["marca"] for m in suyas]
+        mis = [p for p in ps if p["creador"] == c and p["marca"] in marcas]
+        creadores.append({"creador": c, "marcas": marcas, **_avance(sum(m["meta"] for m in suyas), mis)})
+    con_meta = {(m["marca"], m["creador"]) for m in metas}
+    return {"creadores": creadores, **_avance(sum(m["meta"] for m in metas), [p for p in ps if (p["marca"], p["creador"]) in con_meta])}
 
 
 def vista(ps: list[dict], cid: str = "", metas: list[dict] | None = None) -> dict[str, Any]:
