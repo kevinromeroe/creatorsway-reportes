@@ -73,11 +73,16 @@ i.p{background:var(--pos)} i.n{background:var(--neu)} i.x{background:var(--neg)}
 .dest-h{background:var(--amarillo);display:grid;gap:10px;align-content:center}
 .dest-h h3{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
 .dq{font-size:13px;font-weight:600}
-.cpp{display:grid;gap:18px}
-.cpp>div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) 96px 80px;gap:8px 20px;align-items:center}
-.cpp strong{font-size:15px;line-height:1.3} .cpp small{display:block;font-size:13px;font-weight:400;margin-top:2px}
-.cpp-b{display:flex;gap:2px;height:18px;border-radius:6px;overflow:hidden} .cpp-b i{display:block;min-width:3px}
-.cpp-n{text-align:right} .cpp-n b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1} .cpp-n span{font-size:12.5px} .cpp-n .ver{color:var(--pos)}
+.cpp{display:grid;gap:12px}
+.cp{display:grid;grid-template-columns:84px minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:center;padding:18px 22px}
+.cp>img{width:84px;height:112px;object-fit:cover;border-radius:12px;display:block}
+.cp h3{font-size:17px;font-weight:700;line-height:1.25}
+.cp-t{display:grid;gap:10px} .cp-n{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.4}
+.cp-n>b{font-size:42px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--pos)}
+.cp-b{height:10px;border-radius:5px;background:var(--pista)} .cp-b i{display:block;height:100%;border-radius:5px;background:var(--pos);min-width:4px}
+.cp blockquote{margin:0;background:var(--fondo);border-radius:16px;padding:16px 18px;font-size:17px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.cp blockquote span,.cp blockquote small{display:block;font-size:12.5px;font-weight:500} .cp blockquote span{margin-bottom:6px} .cp blockquote small{margin-top:8px}
+.cp.lider{box-shadow:0 0 0 3px var(--amarillo),var(--sombra)} .cp.lider blockquote{background:var(--amarillo)}
 .leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
 .leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
 .card>.tops:last-child{margin-bottom:0}
@@ -98,8 +103,8 @@ td.mx{background:var(--amarillo-suave);font-weight:800}
 .marca button{justify-self:start}
 @media (max-width:1000px){.hero,.stars,.marcas{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.dest{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.cpp>div{grid-template-columns:minmax(0,1fr) auto auto}.cpp strong{grid-column:1/-1}.cpp-b{align-self:center}.bal-r>div{grid-template-columns:minmax(0,1fr)}.hero{padding:26px 22px}.star{grid-template-columns:104px minmax(0,1fr)}.star .ph{min-height:180px}}
-@media print{.dest,.bal,.tops div,.mt,.star,.marca,.learn .card,.quote{break-inside:avoid}.sec-t{break-after:avoid}.hero{padding:28px}}
+@media (max-width:640px){.cp{grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px}.cp>img{width:64px;height:92px}.cp blockquote{grid-column:1/-1}.bal-r>div{grid-template-columns:minmax(0,1fr)}.hero{padding:26px 22px}.star{grid-template-columns:104px minmax(0,1fr)}.star .ph{min-height:180px}}
+@media print{.cp,.dest,.bal,.tops div,.mt,.star,.marca,.learn .card,.quote{break-inside:avoid}.sec-t{break-after:avoid}.hero{padding:28px}}
 </style>
 </head>
 <body>
@@ -187,19 +192,17 @@ function conecto(k){
   return sh('Lo que más conectó',H.intro)+`<section class="dest"><article class="card dest-c">${izq}</article><article class="card dest-h"><span class="dq">Hallazgo</span><h3>${esc(H.titulo)}</h3><p>${esc(H.texto)}</p></article></section>
   <section class="card">${tops([['Comentarios positivos',n(C.balanza.p),'De la audiencia','En Instagram y TikTok'],['Apoyo a los comentarios',n(C.me_gusta),'Me gusta','Los que recibieron los comentarios'],['Lo mostraron a otros',n(V.shares),'Veces compartido','Suma de todas las publicaciones'],['Se lo llevaron para después',n(V.saves),'Guardados','Suma de todas las publicaciones']])}</section>`;
 }
-/* cuántos comentarios tuvo cada publicación y qué parte del total es */
+/* comentarios positivos de cada publicación y el que más interacción tuvo */
 function porPublicacion(k){
-  const V=D.vistas[k],C=D.conv[k];if(!V.comments)return '';
-  const P=V.contenidos.filter(c=>c.comments).sort((a,b)=>b.comments-a.comments),mx=P[0].comments,x=P[0];
-  const canal={ig:'Instagram',tt:'TikTok'},R=['ig','tt'].filter(q=>P.some(c=>c.redes.some(r=>r.red===q&&r.comments)));
-  return sh('Comentarios por publicación',`${x.t} generó el ${pct(x.comments/V.comments)} de los comentarios.`)+`<section class="card bal"><div class="leg">${R.map(q=>`<span><i style="background:var(--${q})"></i>${canal[q]}</span>`).join('')}</div><div class="cpp">${P.map(c=>{
-    const b=C&&C.por_contenido[c.slug],t=b?b.p+b.n+b.x:0,F=R.map(q=>c.redes.find(r=>r.red===q)).filter(r=>r&&r.comments!=null);
-    return `<div><strong>${esc(c.t)}<small>${F.map(r=>`${canal[r.red]}: ${n(r.comments)} (${pct(r.comments/V.comments,r.comments/V.comments<.01&&r.comments?1:0)})`).join(' · ')}</small></strong><div class="cpp-b" style="width:${Math.max(2,c.comments/mx*100)}%">${F.filter(r=>r.comments).map(r=>`<i style="width:${r.comments/c.comments*100}%;background:var(--${r.red})"></i>`).join('')}</div><div class="cpp-n num"><b>${n(c.comments)}</b><span>${pct(c.comments/V.comments,c.comments/V.comments<.01?1:0)} del total</span></div><div class="cpp-n num">${t?`<b class="ver">${pct(b.p/t)}</b><span>positivos</span>`:''}</div></div>`;}).join('')}</div></section>`;
+  const V=D.vistas[k],C=D.conv[k];if(!C)return '';
+  const P=V.contenidos.filter(c=>C.por_contenido[c.slug]&&C.por_contenido[c.slug].p).map(c=>{const b=C.por_contenido[c.slug];return {...c,p:b.p,pc:b.p/(b.p+b.n+b.x),d:C.destacados[c.slug]};}).sort((a,b)=>b.p-a.p),mx=P[0].p;
+  const tono=P.filter(c=>c.p>=10).sort((a,b)=>b.pc-a.pc)[0];
+  return sh('Comentarios positivos por publicación',`${P[0].t} fue la que más comentarios positivos recibió: ${n(P[0].p)}.${tono&&tono!==P[0]?` ${tono.t} tuvo el mejor tono: ${pct(tono.pc)} positivos.`:''}`)+`<section class="cpp">${P.map((c,i)=>`<article class="card cp${i?'':' lider'}">${c.img?`<img src="../${esc(c.img)}" alt="">`:''}<div class="cp-t"><h3>${esc(c.t)}</h3><div class="cp-n"><b class="num">${n(c.p)}</b><span>comentarios positivos<br><strong>${pct(c.pc)}</strong> de los que leímos</span></div><div class="cp-b"><i style="width:${c.p/mx*100}%"></i></div></div>${c.d?`<blockquote><span>Comentario destacado</span>“${esc(c.d.texto)}”<small>${c.d.me_gusta?`<b>${n(c.d.me_gusta)} me gusta</b> · `:''}${c.d.red==='tt'?'TikTok':'Instagram'}</small></blockquote>`:''}</article>`).join('')}</section>`;
 }
 function balanzaContenidos(k){
   const C=D.conv[k];if(!C)return '';
   const P=D.vistas[k].contenidos.filter(c=>C.por_contenido[c.slug]).map(c=>({t:c.t,b:C.por_contenido[c.slug]})).map(c=>({...c,n:c.b.p+c.b.n+c.b.x})).sort((x,y)=>y.n-x.n);
-  return sh('Balanza por contenido','Qué contenido generó más conversación y en qué tono.')+`<section class="card bal">${leyenda}<div class="bal-r">${P.map(c=>`<div><strong>${esc(c.t)}<small>${n(c.n)} comentarios · ${n(c.b.p)} positivos${c.b.x?`, ${n(c.b.x)} negativo${c.b.x>1?'s':''}`:', ninguno negativo'}</small></strong>${segs(c.b,'s')}</div>`).join('')}</div></section>`;
+  return sh('Balanza por contenido','Qué contenido generó más conversación y en qué tono.')+`<section class="card bal">${leyenda}<div class="bal-r">${P.map(c=>`<div><strong>${esc(c.t)}<small>${n(c.b.p)} positivos</small></strong>${segs(c.b,'s')}</div>`).join('')}</div></section>`;
 }
 function barras(C){const mx=Math.max(...C.temas.map(t=>t.n));return leyenda+`<div class="share" style="margin-top:16px">${C.temas.map(t=>`<div class="srow"><div class="t"><b>${esc(t.label)}</b><span class="num">${n(t.n)}</span></div><div style="width:${Math.max(3,t.n/mx*100)}%">${segs(t.balanza,'s')}</div></div>`).join('')}</div>`;}
 function conversacion(k){

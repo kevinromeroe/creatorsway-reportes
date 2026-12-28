@@ -15,6 +15,9 @@ contenidos:   # publicaciones ubicadas por Datalítica en @recetasbyalexa el 28-
   pollo: {excel: Pollo con champiñones y tocineta, ig: DfA3BOZuJPj, tt: "7701471896029728020", fecha_ig: 2026-10-27}
   sorteo: {excel: Sorteo de ollas, ig: DggWlLVtLzS, tt: "7717692304580037909", fecha_ig: 2026-12-03}
   galleta: {excel: Galleta en sartén, ig: Dg2m1CaRTPa, tt: "7718800233261436161", fecha_ig: 2026-12-12}
+omitir_destacados:   # no se muestran como destacados; siguen contando en la balanza
+  - "La arepa es de Venezuela, mentira hermosa, bonito perfil te ganaste un seguidor ❤️"
+  - "Se me hizo agua la caca ✨💫"
 citas:
   todo:
     - {tema: Ahorra para comprarlo, texto: "Ya lo guarde para cuando tenga $ para la sartén y para el salmón, toca aguantar el antojo x un buen tiempo 😂"}

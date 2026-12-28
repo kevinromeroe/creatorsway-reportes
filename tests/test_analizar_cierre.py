@@ -1,7 +1,7 @@
 """Clasificación de comentarios de los informes de cierre: casos reales de Instagram y TikTok."""
 import unittest
 
-from scripts.analizar_cierre import FUERA, mas_apoyado, norm, resumir, tema, unificar
+from scripts.analizar_cierre import FUERA, destacado, mas_apoyado, norm, resumir, tema, unificar
 from scripts.sentimiento_cierre import leer_respuesta
 
 
@@ -46,6 +46,25 @@ class MasApoyado(unittest.TestCase):
         coms = [{"texto": "feo", "me_gusta": 90, "pieza": pz}, {"texto": "@ana rico", "me_gusta": 50, "pieza": pz}, {"texto": "ok", "me_gusta": 3, "pieza": pz}]
         r = mas_apoyado(coms, {"feo": "x", "@ana rico": "p", "ok": "n"})
         self.assertEqual(r, {"texto": "rico", "me_gusta": 50, "pieza": "Torta", "red": "tt"})
+
+
+class Destacado(unittest.TestCase):
+    PZ = {"titulo": "Torta", "red": "ig"}
+
+    def caso(self, *coms):
+        return [{"texto": t, "me_gusta": n, "pieza": self.PZ} for t, n in coms]
+
+    def test_manda_la_interaccion_cuando_es_alta(self):
+        r = destacado(self.caso(("me daban aguapanela", 90), ("que rico", 5)), {"me daban aguapanela": "n", "que rico": "p"})
+        self.assertEqual(r["texto"], "me daban aguapanela")
+
+    def test_con_poca_interaccion_se_elige_un_positivo_con_palabras(self):
+        s = {"el ganador sale el 20": "n", "😍😍": "p", "necesito hacerla ya": "p"}
+        r = destacado(self.caso(("el ganador sale el 20", 3), ("😍😍", 1), ("necesito hacerla ya", 1)), s)
+        self.assertEqual(r["texto"], "necesito hacerla ya")
+
+    def test_sin_candidatos_no_inventa(self):
+        self.assertIsNone(destacado(self.caso(("feo", 9)), {"feo": "x"}))
 
 
 class Unificar(unittest.TestCase):

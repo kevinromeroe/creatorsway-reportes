@@ -147,6 +147,31 @@ vistas:
         n: 2
         x: 0
     me_gusta: 12842
+    destacados:
+      almuerzos-fit:
+        texto: el tenedor sacó un dedo para no quemarse
+        me_gusta: 2070
+        red: tt
+      cheesecake:
+        texto: Por que nadie habla del celular dentro de la nevera
+        me_gusta: 819
+        red: tt
+      suero-costeno:
+        texto: Valledupar no solo produce vallenato. Klarens, orgullo del Valle.
+        me_gusta: 191
+        red: tt
+      ossobuco:
+        texto: Porqué cuando uno tiene hambre el Algoritmo no colabora? 🤣
+        me_gusta: 29
+        red: ig
+      rollo-navideno:
+        texto: Porque ya no le cambia el nombre a las cosas 🤔
+        me_gusta: 59
+        red: ig
+      torta-bunuelo:
+        texto: Y esa torta de buñuelo porque no la veo en Rappi pues 🤔🫠😂
+        me_gusta: 532
+        red: ig
     mas_apoyado:
       texto: el tenedor sacó un dedo para no quemarse
       me_gusta: 2070

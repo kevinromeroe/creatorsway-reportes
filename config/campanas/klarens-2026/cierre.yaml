@@ -20,6 +20,10 @@ tiktok:   # contenido -> id del video (los enlaces vt.tiktok.com no lo traen)
   ossobuco: "7696194345472445714"
   rollo-navideno: "7714375156205964551"
   torta-bunuelo: "7718821881863785746"
+omitir_destacados:   # no se muestran como destacados; siguen contando en la balanza
+  - "Se ve deliciosa! pero no me quiero imaginar cuántas calorías tiene 😱"
+  - "Dijo \"bacon\" y no cuajaron 50 natillas"
+  - "ustedes hacen ver todo muy fácil, yo hago eso y me queda un vómito😢"
 citas:
   todo:
     - {tema: Elogio a la marca, texto: "Ese suero de klarens es delicioso 😋 lo digo yo que odiaba el suero costeño"}

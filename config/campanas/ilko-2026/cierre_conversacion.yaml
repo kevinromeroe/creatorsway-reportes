@@ -140,6 +140,41 @@ vistas:
         n: 2
         x: 0
     me_gusta: 3266
+    destacados:
+      carne-papa:
+        texto: Esposo? , mundial? Me lo hare para mi
+        me_gusta: 203
+        red: ig
+      fundido-chorizo:
+        texto: Este tipo se productos es todo lo que esta bien en el corazón de una
+          casa, la cocina 😍
+        me_gusta: 0
+        red: ig
+      arroz-leche:
+        texto: Este video tiene olorrrrr😍😍😍😍
+        me_gusta: 2
+        red: ig
+      salmon:
+        texto: Lo hice y la verdad queda delicioso yo le coloque un poco de queso
+          parmesano y wooooo delicioso 😋
+        me_gusta: 4
+        red: ig
+      arepa:
+        texto: siiii pero la próxima nos traes de toditas 🔥🔥🔥🔥🔥🔥🔥
+        me_gusta: 0
+        red: ig
+      pollo:
+        texto: Ufff la tocineta le da el toque mágico
+        me_gusta: 1
+        red: ig
+      sorteo:
+        texto: Ahhh nooooo. La pasta que te pedí tiene disque premioooo😍
+        me_gusta: 0
+        red: ig
+      galleta:
+        texto: A mi me daban pura aguapanela con ducales
+        me_gusta: 2277
+        red: tt
     mas_apoyado:
       texto: A mi me daban pura aguapanela con ducales
       me_gusta: 2277

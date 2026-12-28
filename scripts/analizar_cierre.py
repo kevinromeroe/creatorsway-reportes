@@ -106,6 +106,16 @@ def mas_apoyado(coms: list[dict], sentimiento: dict[str, str]) -> dict:
     return {"texto": re.sub(r"@\S+\s*", "", c["texto"]).strip(), "me_gusta": c["me_gusta"], "pieza": c["pieza"]["titulo"], "red": c["pieza"]["red"]}
 
 
+def destacado(coms: list[dict], sentimiento: dict[str, str]) -> dict | None:
+    """Comentario para mostrar en cada publicación: el de más me gusta si tiene al menos 20; si no, el positivo más apoyado."""
+    aptos = [c for c in coms if (s := sentimiento[c["texto"]]) == "p" or (s == "n" and c["me_gusta"] >= 20)]
+    con_palabras = [c for c in aptos if len(re.findall(r"[^\W\d_]", re.sub(r"@\S+", "", c["texto"]))) >= 8]
+    if not (con_palabras or aptos):
+        return None
+    c = max(con_palabras or aptos, key=lambda c: (c["me_gusta"], sentimiento[c["texto"]] == "p", min(len(c["texto"]), 80)))
+    return {"texto": re.sub(r"@\S+\s*", "", c["texto"]).strip(), "me_gusta": c["me_gusta"], "red": c["pieza"]["red"]}
+
+
 def main() -> int:
     cid, archivo_ig, archivo_tt = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
     sentimiento = json.loads(Path(sys.argv[4]).read_text(encoding="utf-8"))
@@ -128,10 +138,14 @@ def main() -> int:
     vistas = {}
     for g, items in grupos.items():
         citas = []
+        omitir = cfg.get("omitir_destacados") or []
+        del_grupo = [c for c in coms if g in ("todo", c["pieza"]["marca"]) and c["texto"] not in omitir]
         for q in (cfg.get("citas") or {}).get(g, []):
             c = next(x for x in coms if q["texto"] in x["texto"])   # la cita (completa o un fragmento) debe existir tal cual
             citas.append({**q, "me_gusta": c["me_gusta"], "pieza": c["pieza"]["titulo"], "red": c["pieza"]["red"]})
         vistas[g] = {**resumir(items, nombres, citas), "me_gusta": me_gusta[g],
+                     "destacados": {s: destacado([c for c in del_grupo if c["pieza"]["contenido"] == s], sentimiento)
+                                    for s in dict.fromkeys(c["pieza"]["contenido"] for c in del_grupo)},
                      "mas_apoyado": mas_apoyado([c for c in coms if g in ("todo", c["pieza"]["marca"])], sentimiento)}
     (CAMPAIGNS_DIR / cid / "cierre_conversacion.yaml").write_text(
         "# Generado por scripts/analizar_cierre.py — no editar a mano. Sin nombres de usuario.\n"
