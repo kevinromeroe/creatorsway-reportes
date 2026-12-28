@@ -84,6 +84,13 @@ class Informes(unittest.TestCase):
                 self.assertGreater(c["me_gusta"], 0)
                 self.assertEqual(sum(sum(b.values()) for b in c["por_contenido"].values()), c["n"])
 
+    def test_los_comentarios_por_contenido_suman_el_total(self):
+        for d in self.d.values():
+            for v in d["vistas"].values():
+                self.assertEqual(sum(c["comments"] for c in v["contenidos"]), v["comments"])
+                for c in v["contenidos"]:
+                    self.assertEqual(c["comments"], sum(r["comments"] or 0 for r in c["redes"]))
+
     def test_la_meta_se_muestra_una_vez_por_creadora(self):
         vs = self.d["bucatti-conzazoni-2026"]["vistas"]
         cs = {c["creador"]: c for c in vs["todo"]["kpi"]["creadores"]}

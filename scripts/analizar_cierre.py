@@ -35,7 +35,7 @@ REGLAS = [   # (tema, patrón, campañas donde aplica o None = todas)
     ("compra", r"(precio|\bvale (la|esta|todo)\b|cuanto cuesta|que pre tiene|donde (puedo )?(compr|consig)|quiero esa tabla).*|necesit\w+ (este set|esas ollas|esa bateria)|\$ para la sarten", {"ilko-2026"}),
     ("compra", r"rappi|la quiero comprar|donde la (puedo|compr)|algun lugar|yo te la pago|quien me lo prepara|la puedo compar|mail one of these|necesito esa para manana", {"klarens-2026"}),
     ("compra", r"marca de (ollitas|procesador)|que marca", {"bucatti-conzazoni-2026"}),
-    ("cocino", r"\b(la|lo|los) hice\b|acabo de hacer|hice (este|esta)|confirmo que|me quedo (delicios|dur|crud)|fue mi comida|a mis invitados|no me quedaron|trate de hacer|desayune hoy", None),
+    ("cocino", r"\b(la|lo|los) hice\b|acabo de hacer|hice (este|esta|esa receta)|confirmo que|me quedo (delicios|dur|crud)|fue mi comida|a mis invitados|no me quedaron|trate de hacer|desayune hoy", None),
     ("marca", r"ilko|esa olla se ve|este tipo se productos|el sarten nos|regalazo", {"ilko-2026"}),
     ("salud", r"\bfit\b|calori|carbo|\bdieta|dietetic|diabet|glucemic|triglicer|sodio|grasa|sello|saturada|kilos|saludable|macros|engord|infarto|etiquetas? negra|procesad|light|arterias|paro cardiaco|pancreas|gastro|diarrea|di a rrea|azucar y", {"klarens-2026"}),
     ("marca", rf"^(?!.*(sin marca|no hay necesidad|pueden ordenar|no es suero)).*((mejor|amo\b|orgullo|delici|encant|favorit|rico|secreto|papa de los|bueno|unico|top|toque|tapon|maximo|fav).*({SUERO})|({SUERO}).*(mejor|delici|encant|bueno|perfecto|tapon|top|rico|maximo|todo|uff|espectac|jaj)|orgullo vallenato|papa de los sueros|es dueno de la marca|sus helados|el kumis|valledupar presente)", {"klarens-2026"}),

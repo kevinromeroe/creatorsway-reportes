@@ -65,6 +65,11 @@ i.p{background:var(--pos)} i.n{background:var(--neu)} i.x{background:var(--neg)}
 .bal-r{display:grid;gap:16px}
 .bal-r>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 20px;align-items:center}
 .bal-r strong{font-size:15px;line-height:1.3} .bal-r small{display:block;font-size:13px;font-weight:400}
+.cpp{display:grid;gap:18px}
+.cpp>div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) 96px 80px;gap:8px 20px;align-items:center}
+.cpp strong{font-size:15px;line-height:1.3} .cpp small{display:block;font-size:13px;font-weight:400;margin-top:2px}
+.cpp-b{display:flex;gap:2px;height:18px;border-radius:6px;overflow:hidden} .cpp-b i{display:block;min-width:3px}
+.cpp-n{text-align:right} .cpp-n b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1} .cpp-n span{font-size:12.5px} .cpp-n .ver{color:var(--pos)}
 .leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
 .leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
 .card>.tops:last-child{margin-bottom:0}
@@ -84,7 +89,7 @@ td.mx{background:var(--amarillo-suave);font-weight:800}
 .marca .big{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
 .marca button{justify-self:start}
 @media (max-width:1000px){.hero,.stars,.marcas{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.bal-r>div{grid-template-columns:minmax(0,1fr)}.hero{padding:26px 22px}.star{grid-template-columns:104px minmax(0,1fr)}.star .ph{min-height:180px}}
+@media (max-width:640px){.cpp>div{grid-template-columns:minmax(0,1fr) auto auto}.cpp strong{grid-column:1/-1}.cpp-b{align-self:center}.bal-r>div{grid-template-columns:minmax(0,1fr)}.hero{padding:26px 22px}.star{grid-template-columns:104px minmax(0,1fr)}.star .ph{min-height:180px}}
 @media print{.bal,.tops div,.mt,.star,.marca,.learn .card,.quote{break-inside:avoid}.sec-t{break-after:avoid}.hero{padding:28px}}
 </style>
 </head>
@@ -173,6 +178,15 @@ function tamano(k){
     ['Lo mostraron a otros',n(V.shares),'Veces compartido','Suma de todas las publicaciones'],
     ['Se lo llevaron para después',n(V.saves),'Guardados','Suma de todas las publicaciones']])}</section>`;
 }
+/* cuántos comentarios tuvo cada publicación y qué parte del total es */
+function porPublicacion(k){
+  const V=D.vistas[k],C=D.conv[k];if(!V.comments)return '';
+  const P=V.contenidos.filter(c=>c.comments).sort((a,b)=>b.comments-a.comments),mx=P[0].comments,x=P[0];
+  const canal={ig:'Instagram',tt:'TikTok'},R=['ig','tt'].filter(q=>P.some(c=>c.redes.some(r=>r.red===q&&r.comments)));
+  return sh('Comentarios por publicación',`${x.t} generó ${n(x.comments)} de los ${n(V.comments)} comentarios: el ${pct(x.comments/V.comments)}.`)+`<section class="card bal"><div class="leg">${R.map(q=>`<span><i style="background:var(--${q})"></i>${canal[q]}</span>`).join('')}</div><div class="cpp">${P.map(c=>{
+    const b=C&&C.por_contenido[c.slug],t=b?b.p+b.n+b.x:0,F=R.map(q=>c.redes.find(r=>r.red===q)).filter(r=>r&&r.comments!=null);
+    return `<div><strong>${esc(c.t)}<small>${F.map(r=>`${canal[r.red]}: ${n(r.comments)} (${pct(r.comments/V.comments,r.comments/V.comments<.01&&r.comments?1:0)})`).join(' · ')}</small></strong><div class="cpp-b" style="width:${Math.max(2,c.comments/mx*100)}%">${F.filter(r=>r.comments).map(r=>`<i style="width:${r.comments/c.comments*100}%;background:var(--${r.red})"></i>`).join('')}</div><div class="cpp-n num"><b>${n(c.comments)}</b><span>${pct(c.comments/V.comments,c.comments/V.comments<.01?1:0)} del total</span></div><div class="cpp-n num">${t?`<b class="ver">${pct(b.p/t)}</b><span>positivos</span>`:''}</div></div>`;}).join('')}</div></section>`;
+}
 function balanzaContenidos(k){
   const C=D.conv[k];if(!C)return '';
   const P=D.vistas[k].contenidos.filter(c=>C.por_contenido[c.slug]).map(c=>({t:c.t,b:C.por_contenido[c.slug]})).map(c=>({...c,n:c.b.p+c.b.n+c.b.x})).sort((x,y)=>y.n-x.n);
@@ -198,9 +212,9 @@ function marcas(){
 const pie=()=>`<footer class="foot"><div class="foot-top"><span>Fuente: base consolidada de CreatorsWay con los paneles de los creadores (corte ${fecha(D.corte_base)}) y cifras públicas leídas por Datalítica el ${fecha(D.corte)}; entre las dos se usa la mayor. Las visualizaciones incluyen reproducciones repetidas y algunas cifras vienen redondeadas por la plataforma. El alcance suma cada publicación y no equivale a personas únicas. Interacciones: me gusta, comentarios, compartidos y guardados, más las de las historias${D.vistas.todo.redes.some(r=>r.red==='yt')?'; no incluyen YouTube':''}.</span><img src="../assets/logo-creatorsway-negro.png" alt="CreatorsWay"></div>
 <div class="legal"><p><strong>© ${new Date().getFullYear()} Datalítica Colombia S.A.S.</strong> · NIT 901.957.313-6 · Todos los derechos reservados. Reporte confidencial preparado para CreatorsWay y ${D.marcas.map(m=>esc(m.nombre)).join(' y ')}; su reproducción o distribución sin autorización está prohibida (Ley 23 de 1982).</p><nav aria-label="Información legal"><a href="../legal/terminos.html">Términos y condiciones de uso</a><a href="../legal/datos-personales.html">Política de tratamiento de datos personales</a><a href="../legal/datos-personales.html#aviso">Aviso de privacidad</a><a href="../legal/datos-personales.html#cookies">Cookies</a><a href="mailto:comercial@datalitica.com.co">comercial@datalitica.com.co</a></nav></div></footer>`;
 const VISTAS={
-  resumen:()=>D.marcas.length>1?impacto('todo')+marcas()+meta('todo')+canales('todo')+estrellas('todo')+tamano('todo')+balanza('todo'):impacto('todo')+canales('todo')+estrellas('todo')+tamano('todo')+balanza('todo')+conversacion('todo')+shorts('todo')+aprendizajes('todo'),
-  detalle:()=>sh('Todos los contenidos',T.todo.detalle)+piezas('todo')+balanza('todo')+balanzaContenidos('todo')+historias('todo')+detalle('todo')};
-D.marcas.length>1&&D.marcas.forEach(m=>VISTAS[m.id]=()=>impacto(m.id)+meta(m.id)+canales(m.id)+estrellas(m.id)+piezas(m.id)+tamano(m.id)+balanza(m.id)+conversacion(m.id)+balanzaContenidos(m.id)+historias(m.id)+aprendizajes(m.id)+detalle(m.id));
+  resumen:()=>D.marcas.length>1?impacto('todo')+marcas()+meta('todo')+canales('todo')+estrellas('todo')+tamano('todo')+porPublicacion('todo')+balanza('todo'):impacto('todo')+canales('todo')+estrellas('todo')+tamano('todo')+porPublicacion('todo')+balanza('todo')+conversacion('todo')+shorts('todo')+aprendizajes('todo'),
+  detalle:()=>sh('Todos los contenidos',T.todo.detalle)+piezas('todo')+porPublicacion('todo')+balanza('todo')+balanzaContenidos('todo')+historias('todo')+detalle('todo')};
+D.marcas.length>1&&D.marcas.forEach(m=>VISTAS[m.id]=()=>impacto(m.id)+meta(m.id)+canales(m.id)+estrellas(m.id)+piezas(m.id)+tamano(m.id)+porPublicacion(m.id)+balanza(m.id)+conversacion(m.id)+balanzaContenidos(m.id)+historias(m.id)+aprendizajes(m.id)+detalle(m.id));
 window.REPORT_TABS=D.tabs.map(t=>t.id);
 document.getElementById('nav').innerHTML=D.tabs.map(t=>`<button type="button" id="tab-${t.id}" data-go="${t.id}">${esc(t.label)}</button>`).join('');
 document.getElementById('period').textContent=D.periodo.texto;

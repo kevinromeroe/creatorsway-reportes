@@ -188,7 +188,8 @@ Si `config/campanas/<id>/cierre.yaml` existe, `build_reporte.py` genera el infor
    (Claude sin herramientas); revisar siempre a mano los negativos. Va en todas las vistas (pedido de Kevin, 28-dic-2026).
    **TikTok:** el navegador oculto da captcha; sí funciona `claude -p … --chrome` en el perfil Default, sin sesión, con
    `/api/comment/list/` desde la página del video (28-dic-2026: 20 videos, 671 comentarios). Las respuestas de los hilos
-   salen de `/api/comment/list/reply/`; en ILKO y Bucatti y Conzazoni se sumaron (`ttc-comentarios-con-respuestas.json`), en KLAREN'S no. Fijar el navegador con `select_browser` y su deviceId, comprobado en `Local Extension Settings` del perfil.
+   salen de `/api/comment/list/reply/`; en ILKO y Bucatti y Conzazoni se sumaron (`ttc-comentarios-con-respuestas.json`), en KLAREN'S no.
+   Los hilos de Instagram solo salen por Apify (`apify~instagram-comment-scraper`, `includeNestedComments`, US$ 0,0026 por comentario). Fijar el navegador con `select_browser` y su deviceId, comprobado en `Local Extension Settings` del perfil.
 4. **Textos** en `cierre.yaml`, con `{marcadores}` que se llenan desde los datos. Build, pruebas y revisión de Kevin.
 
 **Me gusta de Instagram y Facebook (28-dic-2026):** la cifra del panel del creador ya reúne las dos redes; el cierre no suma Facebook aparte.
