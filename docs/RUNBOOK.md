@@ -183,7 +183,9 @@ Si `config/campanas/<id>/cierre.yaml` existe, `build_reporte.py` genera el infor
 2. **Cifras públicas:** `ig_interno.py`, `tiktok_sin_sesion.py videos` y `redes_internas.py` a una carpeta de crudos
    (`~/datos/crudos/creatorsway-reportes/cierre-AAAA-MM-DD/`, nombres `ig-*`, `tt-*`, `yt*`) y
    `python -m scripts.publicas_cierre <id> <fecha> <carpeta>`. La cifra pública solo se usa si es mayor.
-3. **Comentarios:** `ig_sin_sesion.py comentarios` y `python -m scripts.analizar_cierre <id> <com-*.json> <ttc-comentarios.json> --muestra`.
+3. **Comentarios:** `ig_sin_sesion.py comentarios` y `python -m scripts.analizar_cierre <id> <com-*.json> <ttc-comentarios.json> <sentimiento-<id>.json> --muestra`.
+   La **balanza** (positivo, neutro, negativo) sale antes de `python -m scripts.sentimiento_cierre <id> <com-*.json> <ttc-comentarios.json> <sentimiento-<id>.json>`
+   (Claude sin herramientas); revisar siempre a mano los negativos. Va en todas las vistas (pedido de Kevin, 28-dic-2026).
    **TikTok:** el navegador oculto da captcha; sí funciona `claude -p … --chrome` en el perfil Default, sin sesión, con
    `/api/comment/list/` desde la página del video (28-dic-2026: 20 videos, 671 comentarios). Trae comentarios principales, no
    respuestas. Fijar el navegador con `select_browser` y su deviceId, comprobado en `Local Extension Settings` del perfil.

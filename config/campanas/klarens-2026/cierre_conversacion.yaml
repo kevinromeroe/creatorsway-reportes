@@ -2,6 +2,35 @@
 vistas:
   todo:
     n: 1547
+    balanza:
+      p: 614
+      n: 828
+      x: 105
+    por_contenido:
+      almuerzos-fit:
+        p: 146
+        n: 259
+        x: 36
+      cheesecake:
+        p: 97
+        n: 119
+        x: 2
+      suero-costeno:
+        p: 59
+        n: 20
+        x: 6
+      ossobuco:
+        p: 50
+        n: 50
+        x: 5
+      rollo-navideno:
+        p: 58
+        n: 107
+        x: 8
+      torta-bunuelo:
+        p: 204
+        n: 273
+        x: 48
     duda_fuera: 36
     otros: 344
     citas:
@@ -25,39 +54,79 @@ vistas:
       label: Antojo y elogio a la receta
       n: 544
       share: 0.3516483516483517
+      balanza:
+        p: 466
+        n: 67
+        x: 11
     - k: humor
       label: Humor y detalles del video
       n: 225
       share: 0.14544279250161604
+      balanza:
+        p: 14
+        n: 202
+        x: 9
     - k: receta
       label: Preguntas sobre la receta
       n: 143
       share: 0.09243697478991597
+      balanza:
+        p: 16
+        n: 119
+        x: 8
     - k: salud
       label: Calorías y debate sobre si es fit
       n: 91
       share: 0.058823529411764705
+      balanza:
+        p: 9
+        n: 46
+        x: 36
     - k: duda_producto
       label: Qué es el suero costeño, dónde se consigue o con qué reemplazarlo
       n: 77
       share: 0.049773755656108594
+      balanza:
+        p: 3
+        n: 74
+        x: 0
     - k: dinamica
       label: Dinámica de emojis de las historias
       n: 47
       share: 0.030381383322559793
+      balanza:
+        p: 2
+        n: 45
+        x: 0
     - k: marca
       label: Elogios al suero y a KLAREN'S
       n: 43
       share: 0.027795733678086618
+      balanza:
+        p: 41
+        n: 2
+        x: 0
     - k: critica
       label: Prefieren otro suero o no les gusta este
       n: 15
       share: 0.009696186166774402
+      balanza:
+        p: 1
+        n: 6
+        x: 8
     - k: cocino
       label: Ya la prepararon
       n: 10
       share: 0.006464124111182934
+      balanza:
+        p: 6
+        n: 4
+        x: 0
     - k: compra
       label: Quieren comprar el plato ya hecho
       n: 8
       share: 0.005171299288946348
+      balanza:
+        p: 6
+        n: 2
+        x: 0

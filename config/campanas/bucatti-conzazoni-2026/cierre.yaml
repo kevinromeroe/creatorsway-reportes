@@ -89,7 +89,7 @@ textos:
     historias: Tres historias que generaron {bucatti_replies} respuestas y {bucatti_sticker} toques al sticker de la marca.
     comentarios:
       intro: >-
-        Leímos {bucatti_com_n} comentarios de Instagram y TikTok, casi todos de antojo. No alcanzan para sacar porcentajes; la conversación ocurrió en las respuestas a las historias.
+        Leímos {bucatti_com_n} comentarios de Instagram y TikTok, casi todos de antojo. Son pocos, porque la conversación ocurrió en las respuestas a las historias.
       puntos:
         - t: Ganas de prepararla
           d: Varios comentarios dicen que necesitan hacer la receta, sobre todo la ensalada de duraznos.

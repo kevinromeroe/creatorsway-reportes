@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """analizar_cierre.py — Clasifica los comentarios públicos de Instagram y TikTok de los informes de cierre.
 
-Uso:  python -m scripts.analizar_cierre <id> <com-<id>.json> <ttc-comentarios.json> [--muestra]
+Uso:  python -m scripts.analizar_cierre <id> <com-<id>.json> <ttc-comentarios.json> <sentimiento-<id>.json> [--muestra]
 Entradas (no se versionan): Instagram, salida de ig_sin_sesion.py (modo comentarios); TikTok, {id del video:
 {"comentarios": [{"t": texto, "l": me gusta, "c": es del creador}]}}, leído con Claude en Chrome. Escribe cierre_conversacion.yaml con cifras
 agregadas y las citas elegidas en cierre.yaml (`citas`), sin usuarios. No cuenta a los creadores ni a las marcas.
@@ -81,16 +81,26 @@ def unificar(ig: list[dict], tt: dict[str, dict], por: dict[str, dict]) -> list[
     return [{**c, "texto": " ".join(c["texto"].split())} for c in out if c["texto"].strip()]
 
 
-def resumir(coms: list[tuple[str, str]], nombres: dict[str, str], citas: list[dict]) -> dict:
-    c = Counter(t for t, _ in coms)
-    n = len(coms)
-    fuera = sum(t == "duda_producto" and bool(FUERA.search(norm(x)) or "🇺🇸" in x) for t, x in coms)
-    return {"n": n, "duda_fuera": fuera, "otros": c["otros"], "citas": citas,
-            "temas": [{"k": k, "label": nombres[k], "n": v, "share": v / n} for k, v in c.most_common() if k != "otros"]}
+def balanza(sentimientos) -> dict[str, int]:
+    c = Counter(sentimientos)
+    return {k: c[k] for k in ("p", "n", "x")}   # positivo, neutro, negativo
+
+
+def resumir(items: list[tuple[str, str, str, str]], nombres: dict[str, str], citas: list[dict]) -> dict:
+    """items: (tema, texto, sentimiento, contenido) de cada comentario."""
+    c = Counter(i[0] for i in items)
+    n = len(items)
+    fuera = sum(t == "duda_producto" and bool(FUERA.search(norm(x)) or "🇺🇸" in x) for t, x, _, _ in items)
+    return {"n": n, "balanza": balanza(i[2] for i in items),
+            "por_contenido": {s: balanza(i[2] for i in items if i[3] == s) for s in dict.fromkeys(i[3] for i in items)},
+            "duda_fuera": fuera, "otros": c["otros"], "citas": citas,
+            "temas": [{"k": k, "label": nombres[k], "n": v, "share": v / n, "balanza": balanza(i[2] for i in items if i[0] == k)}
+                      for k, v in c.most_common() if k != "otros"]}
 
 
 def main() -> int:
     cid, archivo_ig, archivo_tt = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
+    sentimiento = json.loads(Path(sys.argv[4]).read_text(encoding="utf-8"))
     cfg = yaml.safe_load((CAMPAIGNS_DIR / cid / "cierre.yaml").read_text(encoding="utf-8"))
     piezas = yaml.safe_load((CAMPAIGNS_DIR / cid / "cierre_datos.yaml").read_text(encoding="utf-8"))["piezas"]
     por = {p["codigo"]: p for p in piezas if p["red"] in ("ig", "tt")}
@@ -99,7 +109,7 @@ def main() -> int:
                     json.loads(archivo_tt.read_text(encoding="utf-8")), por)
     grupos: dict[str, list] = defaultdict(list)
     for c in coms:
-        item = (tema(c["texto"], cid), c["texto"])
+        item = (tema(c["texto"], cid), c["texto"], sentimiento[c["texto"]], c["pieza"]["contenido"])
         grupos["todo"].append(item)
         if len(cfg["marcas"]) > 1:
             grupos[c["pieza"]["marca"]].append(item)
@@ -115,10 +125,10 @@ def main() -> int:
         "# Generado por scripts/analizar_cierre.py — no editar a mano. Sin nombres de usuario.\n"
         + yaml.safe_dump({"vistas": vistas}, allow_unicode=True, sort_keys=False), encoding="utf-8")
     for g, v in vistas.items():
-        print(g, v["n"], {t["k"]: t["n"] for t in v["temas"]}, "otros", v["otros"], "dudas desde fuera", v["duda_fuera"])
+        print(g, v["n"], {t["k"]: t["n"] for t in v["temas"]}, "balanza", v["balanza"], "dudas desde fuera", v["duda_fuera"])
     if "--muestra" in sys.argv:
         por_tema = defaultdict(list)
-        for t, x in grupos["todo"]:
+        for t, x, _, _ in grupos["todo"]:
             por_tema[t].append(x[:88])
         for t, xs in por_tema.items():
             print(f"\n== {t} ({len(xs)})\n" + " · ".join(xs))

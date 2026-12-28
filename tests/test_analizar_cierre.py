@@ -1,7 +1,8 @@
 """Clasificación de comentarios de los informes de cierre: casos reales de Instagram y TikTok."""
 import unittest
 
-from scripts.analizar_cierre import FUERA, norm, tema, unificar
+from scripts.analizar_cierre import FUERA, norm, resumir, tema, unificar
+from scripts.sentimiento_cierre import leer_respuesta
 
 
 class Temas(unittest.TestCase):
@@ -24,6 +25,19 @@ class Temas(unittest.TestCase):
     def test_dudas_desde_fuera_de_colombia(self):
         self.assertTrue(FUERA.search(norm("No lo puedo hacer en el extranjero no encuentro el suero")))
         self.assertFalse(FUERA.search(norm("En Cali dónde puedo conseguir el suero")))
+
+
+class Balanza(unittest.TestCase):
+    def test_cuenta_el_sentimiento_en_total_por_tema_y_por_contenido(self):
+        items = [("antojo", "rico", "p", "a"), ("antojo", "uf", "p", "b"), ("salud", "no es fit", "x", "a"), ("otros", ".", "n", "a")]
+        r = resumir(items, {"antojo": "Antojo", "salud": "Salud"}, [])
+        self.assertEqual(r["balanza"], {"p": 2, "n": 1, "x": 1})
+        self.assertEqual(r["por_contenido"], {"a": {"p": 1, "n": 1, "x": 1}, "b": {"p": 1, "n": 0, "x": 0}})
+        self.assertEqual({t["k"]: t["balanza"] for t in r["temas"]}, {"antojo": {"p": 2, "n": 0, "x": 0}, "salud": {"p": 0, "n": 0, "x": 1}})
+
+    def test_solo_se_aceptan_etiquetas_validas(self):
+        self.assertEqual(leer_respuesta('Claro: {"0":"p","1":"z","7":"n","2":"x"}', 3), {0: "p", 2: "x"})
+        self.assertEqual(leer_respuesta("sin datos", 3), {})
 
 
 class Unificar(unittest.TestCase):

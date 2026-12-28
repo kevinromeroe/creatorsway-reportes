@@ -2,6 +2,43 @@
 vistas:
   todo:
     n: 198
+    balanza:
+      p: 97
+      n: 98
+      x: 3
+    por_contenido:
+      carne-papa:
+        p: 25
+        n: 28
+        x: 1
+      fundido-chorizo:
+        p: 7
+        n: 4
+        x: 0
+      arroz-leche:
+        p: 19
+        n: 10
+        x: 1
+      salmon:
+        p: 14
+        n: 24
+        x: 0
+      arepa:
+        p: 7
+        n: 1
+        x: 0
+      pollo:
+        p: 5
+        n: 3
+        x: 0
+      sorteo:
+        p: 6
+        n: 3
+        x: 0
+      galleta:
+        p: 14
+        n: 25
+        x: 1
     duda_fuera: 0
     otros: 30
     citas:
@@ -26,27 +63,55 @@ vistas:
       label: Antojo y elogio a la receta
       n: 87
       share: 0.4393939393939394
+      balanza:
+        p: 80
+        n: 6
+        x: 1
     - k: receta
       label: Preguntas sobre la receta
       n: 38
       share: 0.1919191919191919
+      balanza:
+        p: 4
+        n: 34
+        x: 0
     - k: compra
       label: 'Quieren comprar: precio y dónde conseguirlo'
       n: 20
       share: 0.10101010101010101
+      balanza:
+        p: 4
+        n: 16
+        x: 0
     - k: humor
       label: Humor y detalles del video
       n: 12
       share: 0.06060606060606061
+      balanza:
+        p: 1
+        n: 11
+        x: 0
     - k: marca
       label: Elogios a ILKO y sus productos
       n: 5
       share: 0.025252525252525252
+      balanza:
+        p: 5
+        n: 0
+        x: 0
     - k: cocino
       label: Ya la prepararon
       n: 4
       share: 0.020202020202020204
+      balanza:
+        p: 3
+        n: 1
+        x: 0
     - k: dinamica
       label: Participación en el sorteo
       n: 2
       share: 0.010101010101010102
+      balanza:
+        p: 0
+        n: 2
+        x: 0

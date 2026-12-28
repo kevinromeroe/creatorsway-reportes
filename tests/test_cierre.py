@@ -76,6 +76,13 @@ class Informes(unittest.TestCase):
         self.assertEqual(round(vs["conzazoni"]["kpi"]["pct"], 3), 0.994)
         self.assertEqual(round(vs["conzazoni"]["kpi"]["pct_observado"], 3), 0.954)
 
+    def test_todas_las_vistas_tienen_balanza_y_cuadra(self):
+        for d in self.d.values():
+            for k in d["vistas"]:
+                c = d["conv"][k]
+                self.assertEqual(sum(c["balanza"].values()), c["n"])
+                self.assertEqual(sum(sum(b.values()) for b in c["por_contenido"].values()), c["n"])
+
     def test_la_meta_se_muestra_una_vez_por_creadora(self):
         vs = self.d["bucatti-conzazoni-2026"]["vistas"]
         cs = {c["creador"]: c for c in vs["todo"]["kpi"]["creadores"]}

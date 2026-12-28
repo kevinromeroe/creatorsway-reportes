@@ -2,6 +2,47 @@
 vistas:
   todo:
     n: 121
+    balanza:
+      p: 100
+      n: 21
+      x: 0
+    por_contenido:
+      pasta-coliflor:
+        p: 21
+        n: 8
+        x: 0
+      pasta-limon:
+        p: 15
+        n: 2
+        x: 0
+      pasta-pesto:
+        p: 9
+        n: 3
+        x: 0
+      ensalada-pasta:
+        p: 9
+        n: 1
+        x: 0
+      montaditos:
+        p: 7
+        n: 0
+        x: 0
+      lasana:
+        p: 11
+        n: 0
+        x: 0
+      dip-tocineta:
+        p: 4
+        n: 0
+        x: 0
+      pimentones:
+        p: 6
+        n: 0
+        x: 0
+      ensalada-duraznos:
+        p: 18
+        n: 7
+        x: 0
     duda_fuera: 0
     otros: 10
     citas: []
@@ -10,24 +51,73 @@ vistas:
       label: Antojo y elogio a la receta
       n: 94
       share: 0.7768595041322314
+      balanza:
+        p: 92
+        n: 2
+        x: 0
     - k: receta
       label: Preguntas sobre la receta
       n: 10
       share: 0.08264462809917356
+      balanza:
+        p: 1
+        n: 9
+        x: 0
     - k: cocino
       label: Ya la prepararon
       n: 4
       share: 0.03305785123966942
+      balanza:
+        p: 4
+        n: 0
+        x: 0
     - k: compra
       label: Preguntan por marcas de utensilios
       n: 2
       share: 0.01652892561983471
+      balanza:
+        p: 2
+        n: 0
+        x: 0
     - k: humor
       label: Humor y detalles del video
       n: 1
       share: 0.008264462809917356
+      balanza:
+        p: 0
+        n: 1
+        x: 0
   conzazoni:
     n: 86
+    balanza:
+      p: 72
+      n: 14
+      x: 0
+    por_contenido:
+      pasta-coliflor:
+        p: 21
+        n: 8
+        x: 0
+      pasta-limon:
+        p: 15
+        n: 2
+        x: 0
+      pasta-pesto:
+        p: 9
+        n: 3
+        x: 0
+      ensalada-pasta:
+        p: 9
+        n: 1
+        x: 0
+      montaditos:
+        p: 7
+        n: 0
+        x: 0
+      lasana:
+        p: 11
+        n: 0
+        x: 0
     duda_fuera: 0
     otros: 6
     citas:
@@ -55,24 +145,61 @@ vistas:
       label: Antojo y elogio a la receta
       n: 66
       share: 0.7674418604651163
+      balanza:
+        p: 64
+        n: 2
+        x: 0
     - k: receta
       label: Preguntas sobre la receta
       n: 7
       share: 0.08139534883720931
+      balanza:
+        p: 1
+        n: 6
+        x: 0
     - k: cocino
       label: Ya la prepararon
       n: 4
       share: 0.046511627906976744
+      balanza:
+        p: 4
+        n: 0
+        x: 0
     - k: compra
       label: Preguntan por marcas de utensilios
       n: 2
       share: 0.023255813953488372
+      balanza:
+        p: 2
+        n: 0
+        x: 0
     - k: humor
       label: Humor y detalles del video
       n: 1
       share: 0.011627906976744186
+      balanza:
+        p: 0
+        n: 1
+        x: 0
   bucatti:
     n: 35
+    balanza:
+      p: 28
+      n: 7
+      x: 0
+    por_contenido:
+      dip-tocineta:
+        p: 4
+        n: 0
+        x: 0
+      pimentones:
+        p: 6
+        n: 0
+        x: 0
+      ensalada-duraznos:
+        p: 18
+        n: 7
+        x: 0
     duda_fuera: 0
     otros: 4
     citas:
@@ -96,7 +223,15 @@ vistas:
       label: Antojo y elogio a la receta
       n: 28
       share: 0.8
+      balanza:
+        p: 28
+        n: 0
+        x: 0
     - k: receta
       label: Preguntas sobre la receta
       n: 3
       share: 0.08571428571428572
+      balanza:
+        p: 0
+        n: 3
+        x: 0
