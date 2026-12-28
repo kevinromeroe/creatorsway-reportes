@@ -12,7 +12,7 @@ class Temas(unittest.TestCase):
                          ("El suero Klarens es el tapón del frasco🤤🤤", "marca"), ("exceso de sodio...", "salud"),
                          ("que le pasó al tenedor?", "humor"), ("La hice!!! 🙌 es deliciosa", "cocino"), ("@", "otros")],
         "ilko-2026": [("porfavor donde comprar los sartenes", "compra"), ("como se llama el sartén?", "compra"),
-                      ("DONDE CONSIGO LOS ZARTENES GRACIAS", "compra"), ("de dónde es la mezcla", "receta"),
+                      ("DONDE CONSIGO LOS ZARTENES GRACIAS", "compra"), ("de dónde es la mezcla", "receta"), ("en homecenter", "recomienda"), ("MercadoLibre", "recomienda"),
                       ("Vale ya aprendí ahora me falta conseguir a el esposo 😄", "humor")],
         "bucatti-conzazoni-2026": [("Se ve deli", "antojo"), ("El pollo lo sellaste y luego lo cocinaste en agua?", "receta")],
     }

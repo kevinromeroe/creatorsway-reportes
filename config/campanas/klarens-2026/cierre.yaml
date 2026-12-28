@@ -25,6 +25,9 @@ citas:
     - {tema: Elogio a la marca, texto: "Ese suero de klarens es delicioso 😋 lo digo yo que odiaba el suero costeño"}
     - {tema: Quieren comprarla hecha, texto: "Y esa torta de buñuelo porque no la veo en Rappi pues 🤔🫠😂"}
     - {tema: Ya la prepararon, texto: "La hice!!! 🙌 es deliciosa, háganla enserio no se arrepientén!!! 👏👏👏"}
+    - {tema: Orgullo, texto: "Valledupar no solo produce vallenato. Klarens, orgullo del Valle."}
+    - {tema: Quieren saber qué usar, texto: "Estoy en México. Por cuál se reemplaza el suero costeño?"}
+    - {tema: Tradición, texto: "El primer buñuelo nunca llega a la mesa, se lo come el que está en la cocina, y es una ley no escrita 🤭"}
 textos:   # {marcadores}: cifras que llena pipeline/metrics_cierre.py
   todo:
     titular: Casi *15 millones* de visualizaciones

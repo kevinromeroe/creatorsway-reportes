@@ -30,6 +30,7 @@ REGLAS = [   # (tema, patrón, campañas donde aplica o None = todas)
     ("duda_producto", rf"^(?!.*(jamas imagine|no hay necesidad|sabor colombiano|me pueden ordenar|mejorch))(?=.*({SUERO}))"
                       r".*(\?|reemplaz|remplaz|cambi|no (lo )?(tengo|hay|consig|existe|encuentr)|donde|lo mismo|es lo que|para los que|"
                       r"\bque es|que era|en (el )?lugar|sustitu|consig|consegu|a (que|q) se refiere|obligatorio|pude leer)", {"klarens-2026"}),
+    ("recomienda", r"homecenter|mercado ?libre", {"ilko-2026"}),
     ("compra", r"donde\b.*(sarten|zarten|olla)|(sarten|zarten).*donde se consig|como se llama el sarten", {"ilko-2026"}),
     ("compra", r"(precio|\bvale (la|esta|todo)\b|cuanto cuesta|que pre tiene|donde (puedo )?(compr|consig)|quiero esa tabla).*|necesit\w+ (este set|esas ollas|esa bateria)|\$ para la sarten", {"ilko-2026"}),
     ("compra", r"rappi|la quiero comprar|donde la (puedo|compr)|algun lugar|yo te la pago|quien me lo prepara|la puedo compar|mail one of these|necesito esa para manana", {"klarens-2026"}),
@@ -48,6 +49,7 @@ NOMBRES = {
                      "critica": "Prefieren otro suero o no les gusta este",
                      "compra": "Quieren comprar el plato ya hecho", "salud": "Calorías y debate sobre si es fit"},
     "ilko-2026": {"compra": "Quieren comprar: precio y dónde conseguirlo", "marca": "Elogios a ILKO y sus productos",
+                  "recomienda": "Le dicen a otros dónde comprar",
                   "dinamica": "Participación en el sorteo"},
     "bucatti-conzazoni-2026": {"compra": "Preguntan por marcas de utensilios"},
 }
@@ -113,14 +115,17 @@ def main() -> int:
         grupos["todo"].append(item)
         if len(cfg["marcas"]) > 1:
             grupos[c["pieza"]["marca"]].append(item)
-    textos = {c["texto"]: c for c in coms}
+    me_gusta = Counter()
+    for c in coms:
+        for g in ("todo", c["pieza"]["marca"]):
+            me_gusta[g] += c["me_gusta"]
     vistas = {}
     for g, items in grupos.items():
         citas = []
         for q in (cfg.get("citas") or {}).get(g, []):
-            c = textos[q["texto"]]      # la cita debe existir tal cual en los comentarios leídos
+            c = next(x for x in coms if q["texto"] in x["texto"])   # la cita (completa o un fragmento) debe existir tal cual
             citas.append({**q, "me_gusta": c["me_gusta"], "pieza": c["pieza"]["titulo"], "red": c["pieza"]["red"]})
-        vistas[g] = resumir(items, nombres, citas)
+        vistas[g] = {**resumir(items, nombres, citas), "me_gusta": me_gusta[g]}
     (CAMPAIGNS_DIR / cid / "cierre_conversacion.yaml").write_text(
         "# Generado por scripts/analizar_cierre.py — no editar a mano. Sin nombres de usuario.\n"
         + yaml.safe_dump({"vistas": vistas}, allow_unicode=True, sort_keys=False), encoding="utf-8")

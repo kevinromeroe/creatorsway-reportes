@@ -49,6 +49,22 @@ vistas:
       me_gusta: 94
       pieza: Torta de buñuelo y natilla
       red: ig
+    - tema: Orgullo
+      texto: Valledupar no solo produce vallenato. Klarens, orgullo del Valle.
+      me_gusta: 191
+      pieza: Cómo se fabrica el suero costeño
+      red: tt
+    - tema: Quieren saber qué usar
+      texto: Estoy en México. Por cuál se reemplaza el suero costeño?
+      me_gusta: 42
+      pieza: Torta de buñuelo y natilla
+      red: tt
+    - tema: Tradición
+      texto: El primer buñuelo nunca llega a la mesa, se lo come el que está en la
+        cocina, y es una ley no escrita 🤭
+      me_gusta: 12
+      pieza: Torta de buñuelo y natilla
+      red: ig
     temas:
     - k: antojo
       label: Antojo y elogio a la receta
@@ -130,3 +146,4 @@ vistas:
         p: 6
         n: 2
         x: 0
+    me_gusta: 12842

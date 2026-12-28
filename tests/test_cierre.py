@@ -81,6 +81,7 @@ class Informes(unittest.TestCase):
             for k in d["vistas"]:
                 c = d["conv"][k]
                 self.assertEqual(sum(c["balanza"].values()), c["n"])
+                self.assertGreater(c["me_gusta"], 0)
                 self.assertEqual(sum(sum(b.values()) for b in c["por_contenido"].values()), c["n"])
 
     def test_la_meta_se_muestra_una_vez_por_creadora(self):

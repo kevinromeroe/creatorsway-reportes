@@ -1,15 +1,15 @@
 # Generado por scripts/analizar_cierre.py — no editar a mano. Sin nombres de usuario.
 vistas:
   todo:
-    n: 121
+    n: 125
     balanza:
-      p: 100
-      n: 21
+      p: 101
+      n: 24
       x: 0
     por_contenido:
       pasta-coliflor:
         p: 21
-        n: 8
+        n: 9
         x: 0
       pasta-limon:
         p: 15
@@ -28,7 +28,7 @@ vistas:
         n: 0
         x: 0
       lasana:
-        p: 11
+        p: 12
         n: 0
         x: 0
       dip-tocineta:
@@ -37,28 +37,28 @@ vistas:
         x: 0
       pimentones:
         p: 6
-        n: 0
+        n: 1
         x: 0
       ensalada-duraznos:
         p: 18
-        n: 7
+        n: 8
         x: 0
     duda_fuera: 0
-    otros: 10
+    otros: 13
     citas: []
     temas:
     - k: antojo
       label: Antojo y elogio a la receta
-      n: 94
-      share: 0.7768595041322314
+      n: 95
+      share: 0.76
       balanza:
-        p: 92
+        p: 93
         n: 2
         x: 0
     - k: receta
       label: Preguntas sobre la receta
       n: 10
-      share: 0.08264462809917356
+      share: 0.08
       balanza:
         p: 1
         n: 9
@@ -66,7 +66,7 @@ vistas:
     - k: cocino
       label: Ya la prepararon
       n: 4
-      share: 0.03305785123966942
+      share: 0.032
       balanza:
         p: 4
         n: 0
@@ -74,7 +74,7 @@ vistas:
     - k: compra
       label: Preguntan por marcas de utensilios
       n: 2
-      share: 0.01652892561983471
+      share: 0.016
       balanza:
         p: 2
         n: 0
@@ -82,21 +82,22 @@ vistas:
     - k: humor
       label: Humor y detalles del video
       n: 1
-      share: 0.008264462809917356
+      share: 0.008
       balanza:
         p: 0
         n: 1
         x: 0
+    me_gusta: 142
   conzazoni:
-    n: 86
+    n: 88
     balanza:
-      p: 72
-      n: 14
+      p: 73
+      n: 15
       x: 0
     por_contenido:
       pasta-coliflor:
         p: 21
-        n: 8
+        n: 9
         x: 0
       pasta-limon:
         p: 15
@@ -115,11 +116,11 @@ vistas:
         n: 0
         x: 0
       lasana:
-        p: 11
+        p: 12
         n: 0
         x: 0
     duda_fuera: 0
-    otros: 6
+    otros: 7
     citas:
     - tema: Ya la prepararon
       texto: La acabo de hacer, qué cosa tan deliciosaaa, me encantan tus recetas
@@ -140,19 +141,35 @@ vistas:
       me_gusta: 81
       pieza: Pasta con salsa de coliflor
       red: tt
+    - tema: La cocina en su semana
+      texto: contigo las recetas me quedan perfectas, estoy tan asombrada de lo bien
+        que quedan, mi menú de la semana son tus videos
+      me_gusta: 0
+      pieza: Pasta al pesto futbolera
+      red: ig
+    - tema: Favorita
+      texto: Mi receta favorita de pasta
+      me_gusta: 4
+      pieza: Pasta al limón
+      red: ig
+    - tema: Ocasión de consumo
+      texto: 'Almuercito deli y partido : si acepto 🤩🤩'
+      me_gusta: 0
+      pieza: Pasta al pesto futbolera
+      red: ig
     temas:
     - k: antojo
       label: Antojo y elogio a la receta
-      n: 66
-      share: 0.7674418604651163
+      n: 67
+      share: 0.7613636363636364
       balanza:
-        p: 64
+        p: 65
         n: 2
         x: 0
     - k: receta
       label: Preguntas sobre la receta
       n: 7
-      share: 0.08139534883720931
+      share: 0.07954545454545454
       balanza:
         p: 1
         n: 6
@@ -160,7 +177,7 @@ vistas:
     - k: cocino
       label: Ya la prepararon
       n: 4
-      share: 0.046511627906976744
+      share: 0.045454545454545456
       balanza:
         p: 4
         n: 0
@@ -168,7 +185,7 @@ vistas:
     - k: compra
       label: Preguntan por marcas de utensilios
       n: 2
-      share: 0.023255813953488372
+      share: 0.022727272727272728
       balanza:
         p: 2
         n: 0
@@ -176,16 +193,17 @@ vistas:
     - k: humor
       label: Humor y detalles del video
       n: 1
-      share: 0.011627906976744186
+      share: 0.011363636363636364
       balanza:
         p: 0
         n: 1
         x: 0
+    me_gusta: 125
   bucatti:
-    n: 35
+    n: 37
     balanza:
       p: 28
-      n: 7
+      n: 9
       x: 0
     por_contenido:
       dip-tocineta:
@@ -194,14 +212,14 @@ vistas:
         x: 0
       pimentones:
         p: 6
-        n: 0
+        n: 1
         x: 0
       ensalada-duraznos:
         p: 18
-        n: 7
+        n: 8
         x: 0
     duda_fuera: 0
-    otros: 4
+    otros: 6
     citas:
     - tema: Intención de preparar
       texto: Necesito hacer esta ensalada 😍😍
@@ -218,11 +236,26 @@ vistas:
       me_gusta: 1
       pieza: Ensalada de duraznos
       red: ig
+    - tema: Ocasión de consumo
+      texto: Perfecta para el verano ❤️
+      me_gusta: 0
+      pieza: Ensalada de duraznos
+      red: ig
+    - tema: Antojo
+      texto: Que buena se ve esa ensalada 🥵
+      me_gusta: 1
+      pieza: Ensalada de duraznos
+      red: ig
+    - tema: Intención de preparar
+      texto: Ufff tengo que hacerlos
+      me_gusta: 0
+      pieza: Pimentones rellenos
+      red: ig
     temas:
     - k: antojo
       label: Antojo y elogio a la receta
       n: 28
-      share: 0.8
+      share: 0.7567567567567568
       balanza:
         p: 28
         n: 0
@@ -230,8 +263,9 @@ vistas:
     - k: receta
       label: Preguntas sobre la receta
       n: 3
-      share: 0.08571428571428572
+      share: 0.08108108108108109
       balanza:
         p: 0
         n: 3
         x: 0
+    me_gusta: 17

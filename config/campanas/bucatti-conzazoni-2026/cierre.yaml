@@ -36,10 +36,16 @@ citas:
     - {tema: Ya la prepararon, texto: "La acabo de hacer, qué cosa tan deliciosaaa, me encantan tus recetas ✨💗"}
     - {tema: Cambia de opinión, texto: "Soy toda una señora que no gusta del coliflor. Sin embargo tu receta se vé tan rica que lo haré y le daré una oportunidad!! 🙌"}
     - {tema: Producción cuidada, texto: "Pau, fuera de la deliciosa receta que nos compartes te felicito por el esfuerzo que haces por hacernos videos bonitos, que estética tan linda y el juego de colores 10/10 💚"}
+    - {tema: La cocina en su semana, texto: "contigo las recetas me quedan perfectas, estoy tan asombrada de lo bien que quedan, mi menú de la semana son tus videos"}
+    - {tema: Favorita, texto: "Mi receta favorita de pasta"}
+    - {tema: Ocasión de consumo, texto: "Almuercito deli y partido : si acepto 🤩🤩"}
   bucatti:
     - {tema: Intención de preparar, texto: "Necesito hacer esta ensalada 😍😍"}
     - {tema: Ocasión de consumo, texto: "😮😍 Lo tenemos que probar viendooooo partidos"}
     - {tema: Conversación de producto, texto: "Mejor que el vinagre balsámico, la reducción de balsámico con miel."}
+    - {tema: Ocasión de consumo, texto: "Perfecta para el verano ❤️"}
+    - {tema: Antojo, texto: "Que buena se ve esa ensalada 🥵"}
+    - {tema: Intención de preparar, texto: "Ufff tengo que hacerlos"}
 textos:
   todo:
     titular: "*{todo_v}* visualizaciones con recetas que se pueden hacer hoy"
@@ -62,10 +68,12 @@ textos:
     historias: Las historias generaron {conzazoni_replies} respuestas, mucho más que los comentarios públicos.
     comentarios:
       intro: >-
-        Leímos {conzazoni_com_n} comentarios de Instagram y TikTok. Son pocos, así que los usamos como señales.
+        Leímos {conzazoni_com_n} comentarios de Instagram y TikTok. Hay antojo, personas que ya cocinaron la receta y una conversación todavía más grande en las historias.
       puntos:
         - t: La gente cocina la receta
           d: "{conzazoni_com_cocino} comentarios cuentan que ya la prepararon y que les funcionó, todos en recetas de Paulina."
+        - t: Paulina conversa con su gente
+          d: En la pasta con coliflor respondió a cinco comentarios de TikTok, desde qué hacer con la salsa hasta dónde compró la repisa.
         - t: Curiosidad por los utensilios
           d: Preguntan qué marca de ollas, sartenes y procesador usa Paulina, y dónde compra el parmesano. Hay espacio para alianzas entre marcas.
         - t: La conversación está en privado
@@ -89,12 +97,14 @@ textos:
     historias: Tres historias que generaron {bucatti_replies} respuestas y {bucatti_sticker} toques al sticker de la marca.
     comentarios:
       intro: >-
-        Leímos {bucatti_com_n} comentarios de Instagram y TikTok, casi todos de antojo. Son pocos, porque la conversación ocurrió en las respuestas a las historias.
+        Leímos {bucatti_com_n} comentarios de Instagram y TikTok, casi todos de antojo. La conversación más grande ocurrió en las respuestas a las historias.
       puntos:
         - t: Ganas de prepararla
           d: Varios comentarios dicen que necesitan hacer la receta, sobre todo la ensalada de duraznos.
         - t: "{bucatti_replies} respuestas en historias"
           d: Más de diez veces los comentarios públicos. Ahí está la conversación de la marca.
+        - t: Camila responde
+          d: En la ensalada de duraznos contestó a ocho comentarios de TikTok y propuso reemplazos para el jamón serrano y la rúgula.
         - t: Ideas para el producto
           d: Una persona propuso la reducción de balsámico con miel y otras preguntan cómo cambiar la rúgula o el jamón serrano. Son ideas para las próximas recetas.
     aprendizajes_intro: Lo que conviene repetir y ajustar para Bucatti.

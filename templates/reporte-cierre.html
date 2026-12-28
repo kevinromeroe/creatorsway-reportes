@@ -67,6 +67,7 @@ i.p{background:var(--pos)} i.n{background:var(--neu)} i.x{background:var(--neg)}
 .bal-r strong{font-size:15px;line-height:1.3} .bal-r small{display:block;font-size:13px;font-weight:400}
 .leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
 .leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.card>.tops:last-child{margin-bottom:0}
 .tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-bottom:20px}
 .tops div{background:var(--fondo);border-radius:16px;padding:16px;display:grid;gap:4px;align-content:start}
 .tops div:first-child{background:var(--amarillo)}
@@ -163,6 +164,15 @@ function balanza(k){
   const t=B.x?`${n(B.p/B.x)} comentarios positivos por cada negativo`:`${n(B.p)} comentarios positivos y ninguno negativo`;
   return sh('Balanza de comentarios',`Así reaccionó la gente en ${n(C.n)} comentarios de Instagram y TikTok.`)+`<section class="card bal"><h3>${t}</h3>${segs(B)}<div class="bal-n">${SEN.map(([q,l])=>`<div style="border-color:var(--${{p:'pos',n:'neu',x:'neg'}[q]})"><b class="num">${P[q]} %</b><span>${l} · ${n(B[q])}</span></div>`).join('')}</div></section>`;
 }
+/* tamaño de la conversación: comentarios que reportan las redes + respuestas a historias */
+function tamano(k){
+  const C=D.conv[k],V=D.vistas[k];if(!C)return '';const total=V.comments+V.replies;
+  return sh('El tamaño de la conversación','No todo pasa en los comentarios: la gente también responde historias, apoya lo que otros escriben y comparte.')+`<section class="card">${tops([
+    V.replies?['Conversación total',n(total),'Comentarios y respuestas',`${n(V.comments)} comentarios y ${n(V.replies)} respuestas a historias`]:['Comentarios',n(V.comments),'En todas las redes','Los que reportan las plataformas'],
+    ['Apoyo a los comentarios',n(C.me_gusta),'Me gusta',`Los que recibieron los ${n(C.n)} comentarios que leímos`],
+    ['Lo mostraron a otros',n(V.shares),'Veces compartido','Suma de todas las publicaciones'],
+    ['Se lo llevaron para después',n(V.saves),'Guardados','Suma de todas las publicaciones']])}</section>`;
+}
 function balanzaContenidos(k){
   const C=D.conv[k];if(!C)return '';
   const P=D.vistas[k].contenidos.filter(c=>C.por_contenido[c.slug]).map(c=>({t:c.t,b:C.por_contenido[c.slug]})).map(c=>({...c,n:c.b.p+c.b.n+c.b.x})).sort((x,y)=>y.n-x.n);
@@ -188,9 +198,9 @@ function marcas(){
 const pie=()=>`<footer class="foot"><div class="foot-top"><span>Fuente: base consolidada de CreatorsWay con los paneles de los creadores (corte ${fecha(D.corte_base)}) y cifras públicas leídas por Datalítica el ${fecha(D.corte)}; entre las dos se usa la mayor. Las visualizaciones incluyen reproducciones repetidas y algunas cifras vienen redondeadas por la plataforma. El alcance suma cada publicación y no equivale a personas únicas. Interacciones: me gusta, comentarios, compartidos y guardados, más las de las historias${D.vistas.todo.redes.some(r=>r.red==='yt')?'; no incluyen YouTube':''}.</span><img src="../assets/logo-creatorsway-negro.png" alt="CreatorsWay"></div>
 <div class="legal"><p><strong>© ${new Date().getFullYear()} Datalítica Colombia S.A.S.</strong> · NIT 901.957.313-6 · Todos los derechos reservados. Reporte confidencial preparado para CreatorsWay y ${D.marcas.map(m=>esc(m.nombre)).join(' y ')}; su reproducción o distribución sin autorización está prohibida (Ley 23 de 1982).</p><nav aria-label="Información legal"><a href="../legal/terminos.html">Términos y condiciones de uso</a><a href="../legal/datos-personales.html">Política de tratamiento de datos personales</a><a href="../legal/datos-personales.html#aviso">Aviso de privacidad</a><a href="../legal/datos-personales.html#cookies">Cookies</a><a href="mailto:comercial@datalitica.com.co">comercial@datalitica.com.co</a></nav></div></footer>`;
 const VISTAS={
-  resumen:()=>D.marcas.length>1?impacto('todo')+marcas()+meta('todo')+canales('todo')+estrellas('todo')+balanza('todo'):impacto('todo')+canales('todo')+estrellas('todo')+balanza('todo')+conversacion('todo')+shorts('todo')+aprendizajes('todo'),
+  resumen:()=>D.marcas.length>1?impacto('todo')+marcas()+meta('todo')+canales('todo')+estrellas('todo')+tamano('todo')+balanza('todo'):impacto('todo')+canales('todo')+estrellas('todo')+tamano('todo')+balanza('todo')+conversacion('todo')+shorts('todo')+aprendizajes('todo'),
   detalle:()=>sh('Todos los contenidos',T.todo.detalle)+piezas('todo')+balanza('todo')+balanzaContenidos('todo')+historias('todo')+detalle('todo')};
-D.marcas.length>1&&D.marcas.forEach(m=>VISTAS[m.id]=()=>impacto(m.id)+meta(m.id)+canales(m.id)+estrellas(m.id)+piezas(m.id)+balanza(m.id)+conversacion(m.id)+balanzaContenidos(m.id)+historias(m.id)+aprendizajes(m.id)+detalle(m.id));
+D.marcas.length>1&&D.marcas.forEach(m=>VISTAS[m.id]=()=>impacto(m.id)+meta(m.id)+canales(m.id)+estrellas(m.id)+piezas(m.id)+tamano(m.id)+balanza(m.id)+conversacion(m.id)+balanzaContenidos(m.id)+historias(m.id)+aprendizajes(m.id)+detalle(m.id));
 window.REPORT_TABS=D.tabs.map(t=>t.id);
 document.getElementById('nav').innerHTML=D.tabs.map(t=>`<button type="button" id="tab-${t.id}" data-go="${t.id}">${esc(t.label)}</button>`).join('');
 document.getElementById('period').textContent=D.periodo.texto;

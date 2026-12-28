@@ -20,6 +20,9 @@ citas:
     - {tema: Ahorra para comprarlo, texto: "Ya lo guarde para cuando tenga $ para la sartén y para el salmón, toca aguantar el antojo x un buen tiempo 😂"}
     - {tema: Intención de compra, texto: "Delicioso 😋 donde se consiguen los sartenes muchas gracias"}
     - {tema: Nostalgia, texto: "A mi me daban pura aguapanela con ducales"}
+    - {tema: Elogio al producto, texto: "Esa olla se ve súper, no se pega nada"}
+    - {tema: Humor, texto: "Vale ya aprendí ahora me falta conseguir a el esposo 😄"}
+    - {tema: Ya la prepararon, texto: "Lo hice y la verdad queda delicioso yo le coloque un poco de queso parmesano y wooooo delicioso 😋"}
 textos:
   todo:
     titular: Más de *2,3 millones* de visualizaciones para la cocina ILKO
@@ -40,6 +43,9 @@ textos:
         - t: "{todo_com_compra} comentarios piden el producto"
           d: >-
             Diecisiete preguntan el precio, el nombre o dónde comprar los sartenes, la olla o la batería. Los otros tres quieren las ollas o ahorran para tenerlas. Salmón en crema reunió 12 de los 20.
+        - t: La audiencia vende por la marca
+          d: >-
+            Cuando alguien preguntó en TikTok dónde comprar el sartén, {todo_com_recomienda} respuestas de otras personas dieron la pista: Homecenter y MercadoLibre.
         - t: La galleta en sartén pide más instrucciones
           d: >-
             La gente pregunta cantidades, tiempo y temperatura. La duda sobre el fuego (bajo, medio o alto) recibió 211 me gusta en Instagram.
