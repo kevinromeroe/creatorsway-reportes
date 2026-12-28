@@ -174,6 +174,23 @@ El Excel trae una fila por acción contratada (también las no ejecutadas) en la
 6. **Pruebas:** `tests/test_premier.py`. Build, revisión en local, PDF y subida como en la sección A.
 7. **Pendientes:** lo que falta confirmar con la agencia queda en `Dashboard Comapan/CreatorsWay-<marca>/PENDIENTES.md`; al resolverlo se actualizan la tabla de validación, `publicas.yaml`, `campana.yaml` y las pruebas.
 
+## G. Informe de cierre (KLAREN'S, ILKO, Bucatti y Conzazoni 2026)
+
+Si `config/campanas/<id>/cierre.yaml` existe, `build_reporte.py` genera el informe de cierre (`pipeline/metrics_cierre.py` +
+`templates/reporte-cierre.html`) en lugar del reporte de seguimiento. `campana.yaml` y `metricas.yaml` de KLAREN'S se conservan.
+
+1. **Base del cliente** en `~/datos/clientes/creatorsway/<id>/insumos/`: `python -m scripts.importar_cierre <id> "<Excel>"`.
+2. **Cifras públicas:** `ig_interno.py`, `tiktok_sin_sesion.py videos` y `redes_internas.py` a una carpeta de crudos
+   (`~/datos/crudos/creatorsway-reportes/cierre-AAAA-MM-DD/`, nombres `ig-*`, `tt-*`, `yt*`) y
+   `python -m scripts.publicas_cierre <id> <fecha> <carpeta>`. La cifra pública solo se usa si es mayor.
+3. **Comentarios:** `ig_sin_sesion.py comentarios` y `python -m scripts.analizar_cierre <id> <com-*.json> <ttc-comentarios.json> --muestra`.
+   **TikTok:** el navegador oculto da captcha; sí funciona `claude -p … --chrome` en el perfil Default, sin sesión, con
+   `/api/comment/list/` desde la página del video (28-dic-2026: 20 videos, 671 comentarios). Trae comentarios principales, no
+   respuestas. Fijar el navegador con `select_browser` y su deviceId, comprobado en `Local Extension Settings` del perfil.
+4. **Textos** en `cierre.yaml`, con `{marcadores}` que se llenan desde los datos. Build, pruebas y revisión de Kevin.
+
+**Me gusta de Instagram y Facebook (28-dic-2026):** la cifra del panel del creador ya reúne las dos redes; el cierre no suma Facebook aparte.
+
 ## EMV y ROI
 
 Están apagados (`emv: null` en `cliente.yaml`, `pago_cop: null` en la campaña). Se activan cuando se tenga el pago de la marca y el benchmark de EMV acordado para ella.

@@ -1,0 +1,75 @@
+# Informe de cierre 2026 (reemplaza en el sitio al corte del 6-dic; campana.yaml y metricas.yaml quedan como historia).
+titulo: Juan Food Time
+marcas: [{id: klarens, nombre: KLAREN'S, logo: assets/logo-klarens-sin-fondo.png}]
+creadores: [{id: juan-food-time, nombre: Juan Food Time, avatar: assets/klarens-2026/avatar-juanfoodtime.jpg}]
+periodo: {desde: 2026-07-09, hasta: 2026-12-22, texto: Jul a dic 2026}
+corte: 2026-12-26
+tabs: [{id: resumen, label: Resumen}, {id: detalle, label: Contenidos y detalle}]
+contenidos:
+  almuerzos-fit: {excel: 20 almuerzos que parecen fat pero son fit}
+  cheesecake: {excel: Cheesecake de bocadillo con queso}
+  suero-costeno: {excel: Cómo se fabrica el suero costeño}
+  ossobuco: {excel: Ossobuco con puré}
+  rollo-navideno: {excel: Rollo navideño}
+  torta-bunuelo: {excel: Torta de buñuelo y natilla}
+  canastas-papa: {excel: Canastas de papa rellenas}
+tiktok:   # contenido -> id del video (los enlaces vt.tiktok.com no lo traen)
+  almuerzos-fit: "7660564488902561042"
+  cheesecake: "7677264111243136263"
+  suero-costeno: "7690249495988178184"
+  ossobuco: "7696194345472445714"
+  rollo-navideno: "7714375156205964551"
+  torta-bunuelo: "7718821881863785746"
+citas:
+  todo:
+    - {tema: Elogio a la marca, texto: "Ese suero de klarens es delicioso 😋 lo digo yo que odiaba el suero costeño"}
+    - {tema: Quieren comprarla hecha, texto: "Y esa torta de buñuelo porque no la veo en Rappi pues 🤔🫠😂"}
+    - {tema: Ya la prepararon, texto: "La hice!!! 🙌 es deliciosa, háganla enserio no se arrepientén!!! 👏👏👏"}
+textos:   # {marcadores}: cifras que llena pipeline/metrics_cierre.py
+  todo:
+    titular: Casi *15 millones* de visualizaciones
+    bajada: >-
+      Seis contenidos principales, nueve historias y siete Shorts de bonificación llevaron el suero costeño de KLAREN'S a recetas
+      que la gente guardó {todo_saves} veces.
+    canales: >-
+      Instagram y Facebook concentraron el {todo_ig_pct} de las visualizaciones y TikTok el {todo_tt_pct}.
+    estrellas: >-
+      20 almuerzos fit y la torta de buñuelo y natilla reunieron el {todo_top2_pct} de todas las visualizaciones.
+    youtube: >-
+      Siete Shorts que no estaban en el paquete y que sumaron {todo_yt_v} visualizaciones a la campaña.
+    historias: Nueve historias, con {todo_sticker} toques en stickers.
+    detalle: Los siete contenidos, de mayor a menor número de visualizaciones, con todos sus canales.
+    comentarios:
+      intro: >-
+        Leímos y clasificamos {todo_com_n} comentarios de Instagram y TikTok en los seis contenidos principales. La receta antoja, y el suero despierta curiosidad.
+      puntos:
+        - t: "{todo_com_duda_producto} comentarios preguntan por el suero costeño"
+          d: >-
+            Qué es, dónde se consigue o con qué reemplazarlo. Al menos {todo_com_fuera} vienen de personas que dicen estar fuera de Colombia:
+            España, México, Estados Unidos, Argentina, Perú, Ecuador y Costa Rica, entre otros.
+        - t: La torta de buñuelo creó ganas de comprar
+          d: >-
+            El comentario que pregunta por qué no está en Rappi recibió 532 me gusta.
+        - t: El humor hace conversación
+          d: >-
+            El tenedor doblado, el celular en la nevera y los «550 segundos» reunieron {todo_com_humor} comentarios y las mayores reacciones.
+        - t: "{todo_com_marca} elogios al suero frente a {todo_com_critica} críticas"
+          d: >-
+            La mayoría de quienes hablan de la marca la recomiendan. Los demás prefieren otro suero o cuestionan que sea el tradicional.
+        - t: El debate sobre si es fit pesa
+          d: >-
+            {todo_com_salud} comentarios hablan de calorías, sodio o grasa, sobre todo en 20 almuerzos fit.
+    aprendizajes_intro: Lo que esta campaña enseña sobre qué contenido le funciona a KLAREN'S.
+    aprendizajes:
+      - t: Las recetas para guardar ganan
+        d: >-
+          20 almuerzos fit sumó {todo_almuerzos_fit_saves} guardados, más de la mitad de toda la campaña. Una receta útil sigue trabajando después de publicada.
+      - t: La temporada multiplica
+        d: >-
+          La torta de buñuelo y natilla llegó a {todo_torta_bunuelo_v} de visualizaciones en dos semanas. Unir el suero a una tradición colombiana abre conversación.
+      - t: Cocinar rinde más que mostrar la planta
+        d: >-
+          El video de fabricación tuvo {todo_suero_costeno_v} visualizaciones y {todo_suero_costeno_saves} guardados. En cambio, reunió muchos de los elogios directos a la marca.
+      - t: Falta explicar el producto
+        d: >-
+          Decir en cada receta qué es el suero, dónde comprarlo y qué usar si no se consigue responde la duda de producto más repetida.

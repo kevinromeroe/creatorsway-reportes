@@ -1,0 +1,102 @@
+# Generado por scripts/analizar_cierre.py — no editar a mano. Sin nombres de usuario.
+vistas:
+  todo:
+    n: 121
+    duda_fuera: 0
+    otros: 10
+    citas: []
+    temas:
+    - k: antojo
+      label: Antojo y elogio a la receta
+      n: 94
+      share: 0.7768595041322314
+    - k: receta
+      label: Preguntas sobre la receta
+      n: 10
+      share: 0.08264462809917356
+    - k: cocino
+      label: Ya la prepararon
+      n: 4
+      share: 0.03305785123966942
+    - k: compra
+      label: Preguntan por marcas de utensilios
+      n: 2
+      share: 0.01652892561983471
+    - k: humor
+      label: Humor y detalles del video
+      n: 1
+      share: 0.008264462809917356
+  conzazoni:
+    n: 86
+    duda_fuera: 0
+    otros: 6
+    citas:
+    - tema: Ya la prepararon
+      texto: La acabo de hacer, qué cosa tan deliciosaaa, me encantan tus recetas
+        ✨💗
+      me_gusta: 0
+      pieza: Pasta al limón
+      red: ig
+    - tema: Cambia de opinión
+      texto: Soy toda una señora que no gusta del coliflor. Sin embargo tu receta
+        se vé tan rica que lo haré y le daré una oportunidad!! 🙌
+      me_gusta: 13
+      pieza: Pasta con salsa de coliflor
+      red: ig
+    - tema: Producción cuidada
+      texto: Pau, fuera de la deliciosa receta que nos compartes te felicito por el
+        esfuerzo que haces por hacernos videos bonitos, que estética tan linda y el
+        juego de colores 10/10 💚
+      me_gusta: 81
+      pieza: Pasta con salsa de coliflor
+      red: tt
+    temas:
+    - k: antojo
+      label: Antojo y elogio a la receta
+      n: 66
+      share: 0.7674418604651163
+    - k: receta
+      label: Preguntas sobre la receta
+      n: 7
+      share: 0.08139534883720931
+    - k: cocino
+      label: Ya la prepararon
+      n: 4
+      share: 0.046511627906976744
+    - k: compra
+      label: Preguntan por marcas de utensilios
+      n: 2
+      share: 0.023255813953488372
+    - k: humor
+      label: Humor y detalles del video
+      n: 1
+      share: 0.011627906976744186
+  bucatti:
+    n: 35
+    duda_fuera: 0
+    otros: 4
+    citas:
+    - tema: Intención de preparar
+      texto: Necesito hacer esta ensalada 😍😍
+      me_gusta: 1
+      pieza: Ensalada de duraznos
+      red: ig
+    - tema: Ocasión de consumo
+      texto: 😮😍 Lo tenemos que probar viendooooo partidos
+      me_gusta: 0
+      pieza: Dip de tocineta y cebolla caramelizada
+      red: ig
+    - tema: Conversación de producto
+      texto: Mejor que el vinagre balsámico, la reducción de balsámico con miel.
+      me_gusta: 1
+      pieza: Ensalada de duraznos
+      red: ig
+    temas:
+    - k: antojo
+      label: Antojo y elogio a la receta
+      n: 28
+      share: 0.8
+    - k: receta
+      label: Preguntas sobre la receta
+      n: 3
+      share: 0.08571428571428572

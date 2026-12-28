@@ -1,0 +1,107 @@
+# Bucatti y Conzazoni: un solo informe, una sección independiente por marca.
+titulo: Paulina y Camila Arias
+marcas:
+  - {id: conzazoni, nombre: Conzazoni, logo: assets/logo-conzazoni.png}
+  - {id: bucatti, nombre: Bucatti, logo: assets/logo-bucatti.png}
+creadores:
+  - {id: paulina, nombre: "Paulina, A la Fresca", avatar: assets/bucatti-conzazoni-2026/avatar-paulina.jpg}
+  - {id: camila-arias, nombre: Camila Arias, avatar: assets/bucatti-conzazoni-2026/avatar-camila-arias.jpg}
+periodo: {desde: 2026-05-01, hasta: 2026-08-31, texto: May a ago 2026}
+corte: 2026-12-26
+metas:   # KPI mensual × 3 meses (hoja KPI)
+  - {marca: conzazoni, creador: paulina, meta: 120000}
+  - {marca: conzazoni, creador: camila-arias, meta: 87000}
+  - {marca: bucatti, creador: camila-arias, meta: 87000}
+tabs: [{id: resumen, label: Resumen}, {id: conzazoni, label: Conzazoni}, {id: bucatti, label: Bucatti}]
+piezas:   # fila de la base -> contenido (une el reel con su réplica) y, si el enlace es corto, id del video
+  CW-01: {contenido: pasta-coliflor, titulo: Pasta con salsa de coliflor, codigo: "7642392151036267794"}
+  CW-02: {contenido: pasta-coliflor, titulo: Pasta con salsa de coliflor}
+  CW-04: {contenido: pasta-limon, titulo: Pasta al limón}
+  CW-05: {contenido: pasta-pesto, titulo: Pasta al pesto futbolera, codigo: "7656510123958914322"}
+  CW-06: {contenido: pasta-pesto, titulo: Pasta al pesto futbolera}
+  CW-08: {contenido: ensalada-pasta, titulo: Ensalada de pasta y pollo, codigo: "7678853657022041352"}
+  CW-09: {contenido: ensalada-pasta, titulo: Ensalada de pasta y pollo}
+  CW-11: {contenido: montaditos, titulo: Montaditos de pasta}
+  CW-12: {contenido: montaditos, titulo: Montaditos de pasta}
+  CW-15: {contenido: lasana, titulo: Lasaña de la abuela Jose}
+  CW-16: {contenido: lasana, titulo: Lasaña de la abuela Jose}
+  CW-17: {contenido: dip-tocineta, titulo: Dip de tocineta y cebolla caramelizada}
+  CW-18: {contenido: dip-tocineta, titulo: Dip de tocineta y cebolla caramelizada}
+  CW-20: {contenido: ensalada-duraznos, titulo: Ensalada de duraznos}
+  CW-21: {contenido: pimentones, titulo: Pimentones rellenos}
+  CW-22: {contenido: pimentones, titulo: Pimentones rellenos}
+  CW-23: {contenido: ensalada-duraznos, titulo: Ensalada de duraznos}
+citas:
+  conzazoni:
+    - {tema: Ya la prepararon, texto: "La acabo de hacer, qué cosa tan deliciosaaa, me encantan tus recetas ✨💗"}
+    - {tema: Cambia de opinión, texto: "Soy toda una señora que no gusta del coliflor. Sin embargo tu receta se vé tan rica que lo haré y le daré una oportunidad!! 🙌"}
+    - {tema: Producción cuidada, texto: "Pau, fuera de la deliciosa receta que nos compartes te felicito por el esfuerzo que haces por hacernos videos bonitos, que estética tan linda y el juego de colores 10/10 💚"}
+  bucatti:
+    - {tema: Intención de preparar, texto: "Necesito hacer esta ensalada 😍😍"}
+    - {tema: Ocasión de consumo, texto: "😮😍 Lo tenemos que probar viendooooo partidos"}
+    - {tema: Conversación de producto, texto: "Mejor que el vinagre balsámico, la reducción de balsámico con miel."}
+textos:
+  todo:
+    titular: "*{todo_v}* visualizaciones con recetas que se pueden hacer hoy"
+    bajada: >-
+      Dos creadoras y 25 acciones para dos marcas. El alcance total fue de {todo_alcance}, el {todo_kpi_pct} de la suma de las metas.
+    canales: >-
+      TikTok aportó el {todo_tt_pct} de las visualizaciones y siguió creciendo mucho después de publicar.
+    estrellas: Los tres contenidos más vistos de las dos marcas.
+    meta: Meta de alcance de tres meses por creadora y marca.
+  conzazoni:
+    resumen: >-
+      Paulina superó su meta. Camila quedó por debajo con el alcance reportado, aunque su ensalada de pasta es hoy el contenido más visto de las dos marcas.
+    titular: "Pasta Conzazoni: *{conzazoni_v}* visualizaciones"
+    bajada: >-
+      Seis recetas y cinco acciones en historias de Paulina y Camila Arias. El alcance reportado fue de {conzazoni_alcance}, el {conzazoni_kpi_pct} de la meta: faltaron {conzazoni_kpi_brecha}.
+    meta: >-
+      El alcance es el que mostraban los paneles al capturarlos. No incluye el crecimiento posterior de TikTok: la ensalada de pasta pasó allí de 8.589 a {conzazoni_ensalada_pasta_tt_v} visualizaciones.
+    canales: Los reels aportaron el {conzazoni_ig_pct} de las visualizaciones y TikTok el {conzazoni_tt_pct}.
+    estrellas: Ensalada fría, limón y coliflor, tres formas distintas de comer pasta, fueron las más vistas.
+    historias: Las historias generaron {conzazoni_replies} respuestas, mucho más que los comentarios públicos.
+    comentarios:
+      intro: >-
+        Leímos {conzazoni_com_n} comentarios de Instagram y TikTok. Son pocos, así que los usamos como señales.
+      puntos:
+        - t: La gente cocina la receta
+          d: "{conzazoni_com_cocino} comentarios cuentan que ya la prepararon y que les funcionó, todos en recetas de Paulina."
+        - t: Curiosidad por los utensilios
+          d: Preguntan qué marca de ollas, sartenes y procesador usa Paulina, y dónde compra el parmesano. Hay espacio para alianzas entre marcas.
+        - t: La conversación está en privado
+          d: "Las historias recibieron {conzazoni_replies} respuestas. Camila concentró 500 de ellas."
+    aprendizajes_intro: Lo que conviene repetir y ajustar para Conzazoni.
+    aprendizajes:
+      - t: Pasta en frío y para llevar
+        d: "La ensalada de pasta y pollo tuvo {conzazoni_ensalada_pasta_v} visualizaciones y {conzazoni_ensalada_pasta_saves} guardados: resuelve el almuerzo."
+      - t: Pocos ingredientes, resultado seguro
+        d: "La pasta al limón, lista muy rápido, logró {conzazoni_pasta_limon_v} visualizaciones y comentarios de personas que ya la hicieron."
+      - t: Medir más tarde
+        d: TikTok siguió sumando meses después. Conviene capturar el alcance al publicar, a los 30 días y al cierre.
+  bucatti:
+    resumen: Camila superó la meta de alcance. La ensalada de duraznos con vinagre balsámico concentró más de la mitad de las visualizaciones.
+    titular: "Bucatti superó su meta: *{bucatti_kpi_pct}*"
+    bajada: >-
+      Tres recetas y tres historias de Camila Arias alcanzaron {bucatti_alcance}, {bucatti_kpi_brecha} más que la meta, y sumaron {bucatti_v} visualizaciones.
+    meta: El alcance es el que mostraban los paneles al capturarlos.
+    canales: TikTok fue el canal con más visualizaciones, con el {bucatti_tt_pct}. Las historias aportaron el {bucatti_st_pct}.
+    estrellas: La ensalada de duraznos reunió el {bucatti_ensalada_duraznos_pct} de las visualizaciones de la marca.
+    historias: Tres historias que generaron {bucatti_replies} respuestas y {bucatti_sticker} toques al sticker de la marca.
+    comentarios:
+      intro: >-
+        Leímos {bucatti_com_n} comentarios de Instagram y TikTok, casi todos de antojo. No alcanzan para sacar porcentajes; la conversación ocurrió en las respuestas a las historias.
+      puntos:
+        - t: Ganas de prepararla
+          d: Varios comentarios dicen que necesitan hacer la receta, sobre todo la ensalada de duraznos.
+        - t: "{bucatti_replies} respuestas en historias"
+          d: Más de diez veces los comentarios públicos. Ahí está la conversación de la marca.
+        - t: Ideas para el producto
+          d: Una persona propuso la reducción de balsámico con miel y otras preguntan cómo cambiar la rúgula o el jamón serrano. Son ideas para las próximas recetas.
+    aprendizajes_intro: Lo que conviene repetir y ajustar para Bucatti.
+    aprendizajes:
+      - t: El balsámico como ingrediente especial
+        d: "La ensalada de duraznos sumó {bucatti_ensalada_duraznos_saves} guardados. Una receta fácil que parece de ocasión especial hace brillar el producto."
+      - t: Historias que invitan a responder
+        d: La historia del 17 de mayo generó 330 respuestas. Ese formato merece repetirse con un enlace de compra.
+      - t: Recetas para momentos concretos
+        d: El dip para ver partidos y los pimentones para llevar muestran usos claros, pero se vieron menos. Conviene probarlos con un gancho visual más fuerte.

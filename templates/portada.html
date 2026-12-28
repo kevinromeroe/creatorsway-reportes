@@ -56,7 +56,7 @@ const short=v=>v>=1e6?(v/1e6).toLocaleString('es-CO',{minimumFractionDigits:2,ma
 const pct=(v,d=0)=>(v*100).toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d})+' %';
 document.getElementById('y').textContent=new Date().getFullYear();
 document.getElementById('camps').innerHTML=D.campanas.map(c=>`<a class="card camp" href="${esc(c.id)}/">
-  <div class="camp-h"><span class="avs">${c.avatares.map(a=>`<img src="${esc(a)}" alt="">`).join('')}</span><span class="jft">${esc(c.quien)}</span><span>×</span><img class="logo${c.logo_ancho?' wide':''}" src="${esc(c.logo)}" alt="${esc(c.marca)}"></div>
+  <div class="camp-h"><span class="avs">${c.avatares.map(a=>`<img src="${esc(a)}" alt="">`).join('')}</span><span class="jft">${esc(c.quien)}</span><span>×</span>${(c.logos||[{src:c.logo,alt:c.marca}]).map(l=>`<img class="logo${c.logo_ancho?' wide':''}" src="${esc(l.src)}" alt="${esc(l.alt)}">`).join('')}</div>
   <p>${esc(c.resumen)}</p>
   <div class="camp-n">${c.cifras.map(([v,k])=>`<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>
   <div class="camp-f"><span>${esc(c.periodo)}</span><span class="go">Ver reporte</span></div></a>`).join('');

@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Informe de cierre 2026</title>
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+
+/* Diseño aprobado (2026-11-05): barra superior negra con el menú del reporte; fondo gris cálido con tarjetas
+   blancas muy redondeadas; amarillo CreatorsWay para lo activo y la cifra principal; negro y amarillo para las redes. */
+:root{
+  --fondo:#F2F2EF; --tarjeta:#FFFFFF; --negro:#000000; --barra:#0A0A0A;
+  --amarillo:#E3E935; --amarillo-suave:#F4F7B8; --pista:#ECECE8; --linea:#ECECE8; --gris-tabla:#D9D9D9;
+  --klarens:#0B1F8F; --ig:#0A0A0A; --tt:#E3E935; --fb:#1877F2;
+  --sube:#2F7A3B; --sube-bg:#E5F1E6; --baja:#C2410C; --baja-bg:#FBE9DF; --media-bg:#F0F0EC;
+  --sombra:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.04);
+  --r:22px; --f:"Plus Jakarta Sans",system-ui,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--negro);font:400 15px/1.5 var(--f)}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums}
+
+/* barra superior */
+.top{position:sticky;top:0;z-index:9;background:var(--barra);color:#fff;padding-top:env(safe-area-inset-top,0px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:28px;padding-block:14px}
+.top .cw{height:34px;width:auto;flex:0 0 auto}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0}
+.nav button{flex:0 0 auto;background:transparent;border:0;color:#E8E8E8;font:500 14px var(--f);padding:10px 16px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.nav button:hover{background:#1C1C1C;color:#fff}
+.nav button.on{background:var(--amarillo);color:#000;font-weight:700}
+.nav button:focus-visible{outline:2px solid var(--amarillo);outline-offset:2px}
+.nav svg{width:16px;height:16px}
+.top-r{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.period{border:1px solid #333;border-radius:12px;padding:9px 14px;font-size:14px;white-space:nowrap}
+.btn.yel{background:#000;color:#fff;border:1px solid #3A3A3A;padding:10px 16px;font-size:14px}
+.btn.yel:hover{background:#1C1C1C}
+.title h1{display:flex;align-items:center;flex-wrap:wrap;gap:.12em .3em}
+.title h1 .tlogo{height:2.4em;width:auto}
+.title h1 .x{line-height:1}
+.tabhead{display:flex;align-items:center;gap:12px}
+.tabhead h2{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.tabhead span.s{font-size:15px}
+.pbadge{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:0 0 auto}
+.pbadge svg{width:22px;height:22px}
+.pbadge.ig{background:radial-gradient(circle at 30% 107%,#FDF497 0%,#FD5949 45%,#D6249F 60%,#285AEB 90%)}
+.pbadge.tt{background:#000}
+.pbadge.fb{background:var(--fb)}
+.fill.fb{background:var(--fb)}
+.sbar .fb{background:var(--fb)}
+.aprox{font-size:12px;font-weight:600;margin-left:4px}
+.pbadge.tt svg{filter:drop-shadow(-1px -1px 0 #25F4EE) drop-shadow(1px 1px 0 #FE2C55)}
+.sec-t{display:grid;gap:4px;margin-top:12px}
+.sec-t h2{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.sec-t p{font-size:15px;max-width:72ch}
+.kpi .ins{font-size:13px;line-height:1.45;border-top:1px solid var(--linea);padding-top:10px;margin-top:2px}
+.kpi.hi .ins{border-top-color:rgba(0,0,0,.18)}
+.kpi .ins b{font-weight:800}
+.callout{display:block;font-size:14px;line-height:1.55}
+.callout b{font-weight:800}
+.foot{display:grid;gap:14px}
+.foot-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.legal{border-top:1px solid #D6D6D2;padding-top:14px;display:grid;gap:8px;font-size:12.5px;line-height:1.5}
+.legal nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.legal a{color:#000;text-decoration:underline;text-underline-offset:2px}
+
+/* página */
+.page{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.wrap > *{min-width:0}
+.title{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;margin-bottom:8px}
+.title h1{font-size:clamp(30px,4vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.title h1 .jft{background:var(--amarillo);padding:0 .14em;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.title h1 .kl{color:var(--klarens)}
+.title .sub{font-size:16px;margin-top:8px;max-width:70ch}
+.title-r{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.title-r img{height:52px;width:auto}
+.btn{background:#000;color:#fff;border:0;border-radius:12px;padding:13px 20px;font:700 15px var(--f);cursor:pointer;display:inline-flex;gap:8px;align-items:center;text-decoration:none}
+.btn.ghost{background:#fff;color:#000;box-shadow:var(--sombra)}
+.btn:focus-visible{outline:2px solid #000;outline-offset:2px}
+
+.card{background:var(--tarjeta);border-radius:var(--r);box-shadow:var(--sombra);padding:26px}
+.card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.card-h h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.card-h p{font-size:14px;margin-top:4px}
+.legend{display:flex;gap:16px;font-size:13px;flex:0 0 auto}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.legend i.tt,.dot.tt{box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+
+/* cifras */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.kpi{display:grid;gap:14px;align-content:start}
+.kpi .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kpi .k{font-size:15px;font-weight:500}
+.kpi .ic{width:36px;height:36px;border-radius:10px;background:var(--fondo);display:grid;place-items:center;flex:0 0 auto}
+.kpi .ic svg{width:16px;height:16px}
+.kpi .v{font-size:clamp(28px,2.6vw,38px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.kpi .d{font-size:13px}
+.kpi.hi{background:var(--amarillo)}
+.kpi.hi .ic{background:rgba(255,255,255,.55)}
+
+.duo{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.chart{position:relative}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) 96px;gap:20px;align-items:center;padding:14px 0;border-top:1px solid var(--linea)}
+.cname{display:flex;gap:12px;align-items:center;min-width:0}
+.cname > div{min-width:0}
+.thumb{flex:0 0 auto;display:block;width:46px;height:82px;border-radius:10px;overflow:hidden;background:var(--pista)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb:focus-visible{outline:2px solid #000;outline-offset:2px}
+.title h1 .tavatar{width:2.2em;height:2.2em;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--linea)}
+.cname strong{display:block;font-weight:700;font-size:15px;line-height:1.3}
+.cname span{font-size:13px}
+.bars{display:grid;gap:5px}
+.b{display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:10px;align-items:center;font-size:13px;font-weight:600}
+.b .track{height:10px;border-radius:99px;background:var(--pista)}
+.b .fill{height:100%;border-radius:99px}
+.fill.ig{background:var(--ig)} .fill.tt{background:var(--tt)}
+.b:focus-visible{outline:2px solid #000;outline-offset:3px;border-radius:6px}
+.er{justify-self:end;display:grid;justify-items:end;gap:5px}
+.er .v{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--media-bg);white-space:nowrap}
+.pill.alta{background:var(--sube-bg);color:var(--sube)}
+.pill.baja{background:var(--baja-bg);color:var(--baja)}
+.tip{position:absolute;pointer-events:none;background:#000;color:#fff;font-size:13px;line-height:1.45;padding:8px 12px;border-radius:10px;white-space:nowrap;z-index:2}
+
+.share{display:grid;gap:18px}
+.srow{display:grid;gap:8px}
+.srow .t{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.srow .t b{font-weight:700}
+.sbar{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px;background:#fff}
+.sbar .ig{background:var(--ig)} .sbar .tt{background:var(--tt)}
+.callout{background:var(--fondo);border-radius:16px;padding:16px 18px;margin:20px 0 0;display:block}
+.callout b{font-weight:700}
+.callout span{font-size:14px}
+
+.finds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.find{display:grid;gap:10px;align-content:start}
+.find .v{font-size:42px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.find h3{font-size:17px;font-weight:700;line-height:1.3}
+.find p{font-size:14px}
+.find.hi{background:#000;color:#fff}
+.find.hi .v{color:var(--amarillo)}
+
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.quote{margin:0;display:grid;gap:10px;align-content:start}
+.quote .qt{font-size:12px;font-weight:700;background:var(--fondo);border-radius:999px;padding:3px 10px;justify-self:start}
+.quote blockquote{margin:0;font-size:17px;font-weight:600;line-height:1.4}
+.quote figcaption{font-size:13px}
+.duo.inner{gap:32px}
+.nets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.net-h{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.badge{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 13px var(--f);flex:0 0 auto}
+.badge.ig{background:var(--ig);color:#fff} .badge.tt{background:var(--tt);color:#000}
+.net-h strong{font-size:17px;display:block}
+.net-h span{font-size:13px}
+.net-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}
+.net-g div{display:grid;gap:2px}
+.net-g .v{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.net-g .k{font-size:13px}
+
+/* comparación de una pieza */
+.vs{display:grid;gap:16px}
+.vsr{display:grid;gap:8px}
+.vsr .t{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;font-size:14px;align-items:baseline}
+.vsr .t .a{font-weight:800;font-size:17px}
+.vsr .t .m{font-weight:600;text-align:center}
+.vsr .t .z{font-weight:800;font-size:17px;text-align:right}
+.note{font-size:15px;line-height:1.6}
+.facts{display:grid;gap:10px;margin-top:18px}
+.facts div{display:flex;justify-content:space-between;gap:12px;background:var(--fondo);border-radius:12px;padding:10px 14px;font-size:14px}
+.facts b{font-weight:800;white-space:nowrap}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+
+.tbl{overflow-x:auto;border-radius:14px;border:1px solid var(--linea)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:14px}
+th,td{padding:12px 14px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th.l,td.l{text-align:left}
+thead th{background:var(--gris-tabla);font-weight:700;font-size:13px}
+tbody td{border-top:1px solid var(--linea)}
+tbody tr.hl td{background:var(--amarillo-suave)}
+tfoot td{font-weight:800;border-top:2px solid #000}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.mini{display:inline-block;height:6px;border-radius:99px;background:#000;vertical-align:middle;margin-left:8px}
+.hand{display:block;font-size:11.5px}
+
+.stories{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+.sfigs{display:grid;gap:12px}
+.sfigs div{background:var(--fondo);border-radius:16px;padding:14px 16px;display:grid;gap:2px}
+.sfigs div:first-child{background:var(--amarillo)}
+.sfigs .v{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.sfigs span{font-size:13px}
+
+.foot{font-size:13px;padding-top:8px}
+.foot img{height:16px;width:auto}
+
+@media (max-width:1000px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi.hi{grid-column:1 / -1}
+  .duo,.nets,.finds,.quotes{grid-template-columns:minmax(0,1fr)}
+    .period{display:none}
+  .btn.yel{padding:9px 12px}
+}
+@media (max-width:640px){
+  .crow{grid-template-columns:minmax(0,1fr) auto;gap:10px 14px}
+  .crow .bars{grid-column:1 / -1;grid-row:2}
+  .stories{grid-template-columns:minmax(0,1fr)}
+  .card{padding:20px}
+  .net-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top-in{gap:16px}
+    .top .cw{height:26px}
+}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top{position:static}
+  .btn,.tip{display:none!important}
+  .card,.kpi,.find{break-inside:avoid}
+  .page{padding-block:16px 0}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Informe de cierre: mismo sistema visual aprobado, con la narrativa impacto → canales → contenidos → audiencia → aprendizajes. */
+:root{--st:#A3A39C;--yt:#D92D20}
+.fill.st,.sbar .st{background:var(--st)} .fill.yt,.sbar .yt{background:var(--yt)}
+.title h1 .tlogo{height:1.9em}
+.hero{background:#000;color:#fff;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center;padding:38px}
+.hero h2{font-size:clamp(32px,4.6vw,58px);font-weight:800;line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+.hero h2 em{font-style:normal;color:var(--amarillo)}
+.hero p{font-size:16px;margin-top:16px;max-width:56ch;color:#E6E6E2}
+.hero dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
+.hero dl div{border-top:1px solid #3A3A3A;padding-top:12px}
+.hero dt{font-size:13px;color:#CFCFCA}
+.hero dd{margin:2px 0 0;font-size:28px;font-weight:800;letter-spacing:-.02em}
+.stars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.star{padding:0;overflow:hidden;display:grid;grid-template-columns:132px minmax(0,1fr);text-decoration:none}
+.star .ph{background:var(--pista);min-height:220px}
+.star .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.star .tx{padding:20px;display:grid;gap:8px;align-content:start}
+.star h3{font-size:17px;font-weight:700;line-height:1.25}
+.star .v{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.star small{font-size:13px;line-height:1.45}
+.split{height:26px;border-radius:8px}
+.canal{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;margin-top:22px}
+.canal div{display:grid;gap:2px;align-content:start}
+.canal b{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.canal span{font-size:13px}
+.canal .nm{font-weight:700;font-size:14px}
+.kp{display:grid;gap:18px}
+.kp .t{display:flex;justify-content:space-between;gap:12px;font-size:15px;flex-wrap:wrap}
+.meta{position:relative;height:18px;background:var(--pista);border-radius:6px}
+.meta i{position:absolute;top:0;bottom:0;left:0;background:#000;border-radius:6px 0 0 6px}
+.meta i.es{background:repeating-linear-gradient(135deg,#000 0 3px,#B9B9B2 3px 6px);border-radius:0}
+.meta u{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--baja)}
+.kp small{font-size:13px}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.learn .card{display:grid;gap:8px;align-content:start}
+.learn h3{font-size:18px;font-weight:700;line-height:1.3}
+.learn .card:first-child{background:var(--amarillo)}
+.quote blockquote{overflow-wrap:anywhere}
+.marcas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.marca{display:grid;gap:14px;align-content:start}
+.marca img{height:84px;width:auto;justify-self:start}
+.marca .big{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.marca button{justify-self:start}
+@media (max-width:1000px){.hero,.stars,.marcas{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.hero{padding:26px 22px}.star{grid-template-columns:104px minmax(0,1fr)}.star .ph{min-height:180px}}
+@media print{.star,.marca,.learn .card,.quote{break-inside:avoid}.sec-t{break-after:avoid}.hero{padding:28px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <img class="cw" src="../assets/logo-creatorsway-blanco.png" alt="CreatorsWay">
+  <nav class="nav" id="nav" aria-label="Secciones del informe"></nav>
+  <div class="top-r"><span class="period" id="period"></span><a class="btn yel" id="pdf" href="pdf/resumen.pdf" download>↓ Descargar PDF</a></div>
+</div></header>
+<main class="page"><div class="wrap" id="view"></div></main>
+<script>
+const D={"id":"ilko-2026","tipo":"cierre","titulo":"Recetas by Alexa","marcas":[{"id":"ilko","nombre":"ILKO","logo":"assets/logo-ilko.png"}],"creadores":[{"id":"recetas-by-alexa","nombre":"Recetas by Alexa","avatar":"assets/ilko-2026/avatar-recetasbyalexa.jpg"}],"periodo":{"desde":"2026-05-22","hasta":"2026-12-17","texto":"May a dic 2026"},"agencia":"CreatorsWay","vistas":{"todo":{"n":25,"v":2372918,"alcance":826615,"i":197920,"saves":56734,"shares":38443,"comments":265,"replies":0,"sticker":451,"newf":2473,"alcance_completo":false,"sin_vistas":0,"redes":[{"red":"ig","nombre":"Reels","n":8,"v":1215901,"alcance":816450,"n_alcance":8,"i":95909,"newf":1418},{"red":"tt","nombre":"TikTok","n":8,"v":1129752,"alcance":0,"n_alcance":0,"i":101901,"newf":1055},{"red":"st","nombre":"Historias","n":9,"v":27265,"alcance":10165,"n_alcance":4,"i":110,"newf":0}],"contenidos":[{"slug":"carne-papa","t":"Carne con crema de papa","marca":"ilko","creador":"recetas-by-alexa","f":"22 may","img":"assets/ilko-2026/cierre-carne-papa.jpg","v":863425,"alcance":299581,"i":94979,"saves":25600,"shares":22700,"comments":62,"redes":[{"red":"ig","url":"https://www.instagram.com/reel/DYpbKAOxyS3/","v":374225,"alcance":299581,"i":48052,"likes":25117,"comments":35,"shares":10700,"saves":12200,"newf":427},{"red":"tt","url":"https://www.tiktok.com/@recetasbyalexa/video/7642754053058923797","v":489200,"alcance":null,"i":46927,"likes":21500,"comments":27,"shares":12000,"saves":13400,"newf":458}]},{"slug":"salmon","t":"Salmón en crema","marca":"ilko","creador":"recetas-by-alexa","f":"10 sep","img":"assets/ilko-2026/cierre-salmon.jpg","v":717474,"alcance":233982,"i":26533,"saves":8356,"shares":6091,"comments":48,"redes":[{"red":"ig","url":"https://www.instagram.com/reel/DdHKQ67R3KA/","v":416974,"alcance":233982,"i":12392,"likes":5957,"comments":35,"shares":2700,"saves":3700,"newf":581},{"red":"tt","url":"https://www.tiktok.com/@recetasbyalexa/video/7684045141610368277","v":300500,"alcance":null,"i":14141,"likes":6081,"comments":13,"shares":3391,"saves":4656,"newf":432}]},{"slug":"galleta","t":"Galleta en sartén","marca":"ilko","creador":"recetas-by-alexa","f":"12 dic","img":"assets/ilko-2026/cierre-galleta.jpg","v":616370,"alcance":209309,"i":69579,"saves":20500,"shares":8632,"comments":70,"redes":[{"red":"ig","url":"https://www.instagram.com/reel/Dg2m1CaRTPa/","v":299070,"alcance":209309,"i":29809,"likes":15777,"comments":32,"shares":4800,"saves":9200,"newf":248},{"red":"tt","url":"https://www.tiktok.com/@recetasbyalexa/video/7718800233261436161","v":317300,"alcance":null,"i":39770,"likes":24600,"comments":38,"shares":3832,"saves":11300,"newf":119}]},{"slug":"arroz-leche","t":"Arroz con leche","marca":"ilko","creador":"recetas-by-alexa","f":"22 jul","img":"assets/ilko-2026/cierre-arroz-leche.jpg","v":54585,"alcance":30092,"i":3215,"saves":1158,"shares":535,"comments":40,"redes":[{"red":"ig","url":"https://www.instagram.com/reel/DbGi3jUxuAl/","v":48777,"alcance":30092,"i":2924,"likes":1307,"comments":35,"shares":482,"saves":1100,"newf":101},{"red":"tt","url":"https://www.tiktok.com/@recetasbyalexa/video/7720328726461811974","v":5808,"alcance":null,"i":291,"likes":175,"comments":5,"shares":53,"saves":58,"newf":7}]},{"slug":"pollo","t":"Pollo con champiñones y tocineta","marca":"ilko","creador":"recetas-by-alexa","f":"27 oct","img":"assets/ilko-2026/cierre-pollo.jpg","v":37047,"alcance":20083,"i":1515,"saves":594,"shares":229,"comments":9,"redes":[{"red":"ig","url":"https://www.instagram.com/reel/DfA3BOZuJPj/","v":30695,"alcance":20083,"i":1198,"likes":533,"comments":7,"shares":205,"saves":453,"newf":38},{"red":"tt","url":"https://www.tiktok.com/@recetasbyalexa/video/7701471896029728020","v":6352,"alcance":null,"i":317,"likes":150,"comments":2,"shares":24,"saves":141,"newf":12}]},{"slug":"fundido-chorizo","t":"Fundido de chorizo","marca":"ilko","creador":"recetas-by-alexa","f":"27 jun","img":"assets/ilko-2026/cierre-fundido-chorizo.jpg","v":22365,"alcance":3685,"i":845,"saves":238,"shares":118,"comments":12,"redes":[{"red":"ig","url":"https://www.instagram.com/reel/DaGOli3xduJ/","v":14823,"alcance":3685,"i":529,"likes":303,"comments":10,"shares":73,"saves":143,"newf":4},{"red":"tt","url":"https://www.tiktok.com/@recetasbyalexa/video/7656127488749227285","v":7542,"alcance":null,"i":316,"likes":174,"comments":2,"shares":45,"saves":95,"newf":16}]},{"slug":"arepa","t":"Arepa","marca":"ilko","creador":"recetas-by-alexa","f":"25 sep","img":"assets/ilko-2026/cierre-arepa.jpg","v":20415,"alcance":11487,"i":609,"saves":155,"shares":65,"comments":11,"redes":[{"red":"ig","url":"https://www.instagram.com/reel/Ddt-eyGx_Fg/","v":18097,"alcance":11487,"i":525,"likes":321,"comments":11,"shares":58,"saves":135,"newf":14},{"red":"tt","url":"https://www.tiktok.com/@recetasbyalexa/video/7689526165798686004","v":2318,"alcance":null,"i":84,"likes":57,"comments":0,"shares":7,"saves":20,"newf":11}]},{"slug":"sorteo","t":"Sorteo de ollas","marca":"ilko","creador":"recetas-by-alexa","f":"3 dic","img":"assets/ilko-2026/cierre-sorteo.jpg","v":13972,"alcance":8231,"i":535,"saves":133,"shares":73,"comments":13,"redes":[{"red":"ig","url":"https://www.instagram.com/reel/DggWlLVtLzS/","v":13240,"alcance":8231,"i":480,"likes":278,"comments":13,"shares":71,"saves":118,"newf":5},{"red":"tt","url":"https://www.tiktok.com/@recetasbyalexa/video/7717692304580037909","v":732,"alcance":null,"i":55,"likes":38,"comments":0,"shares":2,"saves":15,"newf":0}]}],"historias":[{"t":"Premio ILKO","marca":"ilko","creador":"recetas-by-alexa","fecha":"2026-05-23","f":"23 may","v":2329,"alcance":null,"alcance_estimado":null,"inter":12,"replies":null,"sticker":62,"visits":14},{"t":"Set de ollas · 1","marca":"ilko","creador":"recetas-by-alexa","fecha":"2026-05-30","f":"30 may","v":3365,"alcance":null,"alcance_estimado":null,"inter":14,"replies":null,"sticker":95,"visits":7},{"t":"Set de ollas · 2","marca":"ilko","creador":"recetas-by-alexa","fecha":"2026-05-30","f":"30 may","v":2917,"alcance":2496,"alcance_estimado":null,"inter":9,"replies":null,"sticker":51,"visits":14},{"t":"Granito Menta","marca":"ilko","creador":"recetas-by-alexa","fecha":"2026-06-19","f":"19 jun","v":5142,"alcance":null,"alcance_estimado":null,"inter":15,"replies":null,"sticker":71,"visits":14},{"t":"Sartenes ILKO","marca":"ilko","creador":"recetas-by-alexa","fecha":"2026-06-27","f":"27 jun","v":2691,"alcance":null,"alcance_estimado":null,"inter":6,"replies":null,"sticker":34,"visits":12},{"t":"Batería de acero","marca":"ilko","creador":"recetas-by-alexa","fecha":"2026-07-20","f":"20 jul","v":2865,"alcance":2416,"alcance_estimado":null,"inter":12,"replies":null,"sticker":89,"visits":9},{"t":"Sorteo de ollas","marca":"ilko","creador":"recetas-by-alexa","fecha":"2026-12-03","f":"3 dic","v":2087,"alcance":null,"alcance_estimado":null,"inter":9,"replies":null,"sticker":17,"visits":24},{"t":"Set verde olivo · 1","marca":"ilko","creador":"recetas-by-alexa","fecha":"2026-12-12","f":"12 dic","v":3220,"alcance":2870,"alcance_estimado":null,"inter":14,"replies":null,"sticker":7,"visits":4},{"t":"Set verde olivo · 2","marca":"ilko","creador":"recetas-by-alexa","fecha":"2026-12-12","f":"12 dic","v":2649,"alcance":2383,"alcance_estimado":null,"inter":19,"replies":null,"sticker":25,"visits":10}],"kpi":null}},"conv":{"todo":{"n":198,"duda_fuera":0,"otros":30,"citas":[{"tema":"Ahorra para comprarlo","texto":"Ya lo guarde para cuando tenga $ para la sartén y para el salmón, toca aguantar el antojo x un buen tiempo 😂","me_gusta":0,"pieza":"Salmón en crema","red":"ig"},{"tema":"Intención de compra","texto":"Delicioso 😋 donde se consiguen los sartenes muchas gracias","me_gusta":0,"pieza":"Salmón en crema","red":"tt"},{"tema":"Nostalgia","texto":"A mi me daban pura aguapanela con ducales","me_gusta":2277,"pieza":"Galleta en sartén","red":"tt"}],"temas":[{"k":"antojo","label":"Antojo y elogio a la receta","n":87,"share":0.4393939393939394},{"k":"receta","label":"Preguntas sobre la receta","n":38,"share":0.1919191919191919},{"k":"compra","label":"Quieren comprar: precio y dónde conseguirlo","n":20,"share":0.10101010101010101},{"k":"humor","label":"Humor y detalles del video","n":12,"share":0.06060606060606061},{"k":"marca","label":"Elogios a ILKO y sus productos","n":5,"share":0.025252525252525252},{"k":"cocino","label":"Ya la prepararon","n":4,"share":0.020202020202020204},{"k":"dinamica","label":"Participación en el sorteo","n":2,"share":0.010101010101010102}]}},"textos":{"todo":{"titular":"Más de *2,3 millones* de visualizaciones para la cocina ILKO","bajada":"Resultados acumulados de las publicaciones con métricas disponibles de la embajaduría de Alexa con ILKO: ocho reels, ocho TikToks y nueve cuadros de historias. Las recetas se guardaron 56.734 veces.","canales":"Los reels sumaron 1,22 M visualizaciones y TikTok 1,13 M. Las historias aportaron 451 toques en stickers.","estrellas":"Carne con crema de papa, salmón en crema y galleta en sartén reunieron el 93 % de las visualizaciones.","historias":"Nueve cuadros publicados en siete fechas. Cuatro de los nueve tienen dato de alcance. En el último, 14 de los 25 toques fueron a ILKO y 11 a The Kitchen Brothers.","detalle":"Las ocho recetas, de mayor a menor número de visualizaciones, en Instagram y TikTok.","comentarios":{"intro":"Leímos y clasificamos 198 comentarios de Instagram y TikTok. Son pocos, así que sirven como señales y no como porcentajes, pero una señal es muy clara: hay gente que quiere comprar.","puntos":[{"t":"20 comentarios piden el producto","d":"Diecisiete preguntan el precio, el nombre o dónde comprar los sartenes, la olla o la batería. Los otros tres quieren las ollas o ahorran para tenerlas. Salmón en crema reunió 12 de los 20."},{"t":"La galleta en sartén pide más instrucciones","d":"La gente pregunta cantidades, tiempo y temperatura. La duda sobre el fuego (bajo, medio o alto) recibió 211 me gusta en Instagram."},{"t":"El sartén se luce cuando es protagonista","d":"Los elogios hablan de lo bonito del sartén y de que «no se pega nada»: la prueba en cámara convence."},{"t":"La nostalgia conecta más que nada","d":"«A mí me daban pura aguapanela con ducales», sobre la galleta de la infancia de Alexa, tuvo 2.277 me gusta en TikTok: el comentario más votado de la embajaduría."}]},"aprendizajes_intro":"Lo que enseñan estos resultados sobre el contenido de ILKO.","aprendizajes":[{"t":"Convertir el interés en ventas","d":"Ya hay personas preguntando precio y dónde comprar. Un enlace, un código de Alexa y la referencia del producto en cada receta permitirían atender ese interés y medirlo."},{"t":"Platos que se antojan a primera vista","d":"Las tres más vistas son una carne gratinada, un salmón en crema y una galleta caliente con helado: platos cremosos que se entienden sin explicación. Es el formato con más potencial."},{"t":"Dos canales que se complementan","d":"Cada receta tuvo vida propia en TikTok: la galleta llegó allí a 317.300 visualizaciones y la carne a 489.200. Publicar en las dos redes amplía el resultado de una misma receta."},{"t":"Un sorteo más fácil","d":"El sorteo de diciembre pedía cocinar, grabar y publicar un reel, y tuvo 14 mil visualizaciones. Una mecánica de un solo paso, sumada a una receta fuerte, puede atraer más participación."}]}},"corte":"2026-12-28","corte_base":"2026-12-26","unidad_historias":"cuadros de historias","tabs":[{"id":"resumen","label":"Resumen"},{"id":"detalle","label":"Contenidos y detalle"}]};
+const nf=new Intl.NumberFormat('es-CO');
+const n=v=>v==null?'—':nf.format(Math.round(v));
+const short=v=>v==null?'—':v>=1e6?(v/1e6).toLocaleString('es-CO',{minimumFractionDigits:2,maximumFractionDigits:2})+' M':v>=1e4?Math.round(v/1e3).toLocaleString('es-CO')+' mil':n(v);
+const pct=(v,d=0)=>(v*100).toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d})+' %';
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fecha=iso=>{const [y,m,d]=iso.split('-').map(Number);return `${d} de ${MESES[m-1]} de ${y}`;};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RED={ig:'Instagram y Facebook',tt:'TikTok',st:'Historias',yt:'YouTube Shorts'};
+const T=D.textos,CR=Object.fromEntries(D.creadores.map(c=>[c.id,c.nombre])),MK=Object.fromEntries(D.marcas.map(m=>[m.id,m]));
+const sh=(t,p)=>`<div class="sec-t"><h2>${esc(t)}</h2>${p?`<p>${esc(p)}</p>`:''}</div>`;
+const nota=t=>t?`<p class="callout">${esc(t)}</p>`:'';
+const cab=()=>`<div class="title"><h1>${D.creadores.map(c=>c.avatar?`<img class="tavatar" src="../${esc(c.avatar)}" alt="">`:'').join('')}<span class="jft">${esc(D.titulo)}</span><span class="x">×</span>${D.marcas.map(m=>`<img class="tlogo" src="../${esc(m.logo)}" alt="${esc(m.nombre)}">`).join('')}</h1></div>`;
+
+function impacto(k){
+  const V=D.vistas[k],X=T[k];
+  const c=[['Visualizaciones',n(V.v)],V.alcance_completo?['Alcance sumado',n(V.alcance)]:['Alcance de los reels',n(V.redes.find(r=>r.red==='ig').alcance)],['Interacciones',n(V.i)],['Guardados',n(V.saves)],['Compartidos',n(V.shares)],['Publicaciones',n(V.n)]];
+  return `<section class="card hero"><div><h2>${esc(X.titular).replace(/\*(.+?)\*/g,'<em>$1</em>')}</h2><p>${esc(X.bajada)}</p></div><dl>${c.map(([a,b])=>`<div><dt>${a}</dt><dd class="num">${b}</dd></div>`).join('')}</dl></section>`;
+}
+function canales(k){
+  const V=D.vistas[k];
+  return sh('Dónde se vio la campaña',T[k].canales)+`<section class="card"><div class="sbar split" role="img" aria-label="Reparto de las visualizaciones por canal">${V.redes.map(r=>`<div class="${r.red}" style="width:${r.v/V.v*100}%"></div>`).join('')}</div>
+  <div class="canal">${V.redes.map(r=>`<div><span class="nm"><i class="dot" style="background:var(--${r.red})"></i>${RED[r.red]}</span><b class="num">${short(r.v)}</b><span>${pct(r.v/V.v)} de las visualizaciones · ${r.n} ${r.red==='st'?D.unidad_historias:r.red==='yt'?'Shorts':r.red==='ig'?'reels':'videos'}</span><span>${r.n_alcance===r.n?`${short(r.alcance)} de alcance`:r.n_alcance?`${short(r.alcance)} de alcance en ${r.n_alcance} de ${r.n}`:'Sin dato de alcance'}</span></div>`).join('')}</div></section>`;
+}
+function meta(k){
+  const K=D.vistas[k].kpi;if(!K)return '';
+  const mx=Math.max(...K.filas.map(f=>Math.max(f.alcance,f.meta)))*1.04;
+  return sh('Alcance frente a la meta',T[k].meta)+`<section class="card kp">${K.filas.map(f=>`<div><div class="t"><b>${esc(CR[f.creador])}${D.marcas.length>1&&k==='todo'?' · '+esc(MK[f.marca].nombre):''}</b><span class="num"><b>${pct(f.pct,1)}</b> · ${n(f.alcance)} de ${n(f.meta)}</span></div><div class="meta"><i style="width:${(f.alcance-f.estimado)/mx*100}%"></i>${f.estimado?`<i class="es" style="left:${(f.alcance-f.estimado)/mx*100}%;width:${f.estimado/mx*100}%"></i>`:''}<u style="left:${f.meta/mx*100}%"></u></div>${f.estimado?`<small>${n(f.estimado)} de este alcance (zona rayada) es estimado: dos historias del 17 de mayo no muestran el dato en el panel. Sin esa parte, el resultado es ${pct(f.pct_observado,1)}.</small>`:''}</div>`).join('')}
+  <small>La línea naranja marca la meta de los tres meses. El alcance suma cada publicación; una persona puede contarse en varias.</small></section>`;
+}
+function estrellas(k){
+  const V=D.vistas[k],P=V.contenidos.filter(c=>c.v).slice(0,3);
+  return sh('Los contenidos que más rindieron',T[k].estrellas)+`<section class="stars">${P.map(c=>`<a class="card star" href="${esc((c.redes.find(r=>r.red==='ig')||c.redes[0]).url)}" target="_blank" rel="noopener"><div class="ph">${c.img?`<img src="../${esc(c.img)}" alt="">`:''}</div><div class="tx"><h3>${esc(c.t)}</h3><span class="v num">${short(c.v)}</span><small>visualizaciones, ${pct(c.v/V.v)} del total${k==='todo'&&D.marcas.length>1?` · ${esc(MK[c.marca].nombre)}`:''}</small><small><b>${n(c.saves)}</b> guardados<br><b>${n(c.shares)}</b> compartidos</small></div></a>`).join('')}</section>`;
+}
+function piezas(k){
+  const V=D.vistas[k],mx=Math.max(...V.contenidos.flatMap(c=>c.redes.map(r=>r.v||0)));
+  return `<section class="card"><div class="card-h"><div><h2>Visualizaciones por contenido</h2><p>Cada contenido con sus publicaciones. A la derecha, el total.</p></div><div class="legend">${V.redes.filter(r=>r.red!=='st').map(r=>`<span><i style="background:var(--${r.red})"></i>${RED[r.red]}</span>`).join('')}</div></div>${V.contenidos.map(c=>`<div class="crow"><div class="cname">${c.img?`<a class="thumb" href="${esc(c.redes[0].url)}" target="_blank" rel="noopener" aria-label="Ver ${esc(c.t)}"><img src="../${esc(c.img)}" alt=""></a>`:''}<div><strong>${esc(c.t)}</strong><span>${c.f||''}${D.creadores.length>1?' · '+esc(CR[c.creador]):''}</span></div></div><div class="bars">${c.redes.map(r=>`<div class="b"><div class="track"><div class="fill ${r.red}" style="width:${(r.v||0)/mx*100}%"></div></div><span class="num">${short(r.v)}</span></div>`).join('')}</div><div class="er"><span class="v num">${short(c.v)}</span></div></div>`).join('')}</section>`;
+}
+function shorts(k){
+  const Y=D.vistas[k].redes.find(r=>r.red==='yt');if(!Y)return '';
+  const P=D.vistas[k].contenidos.map(c=>({t:c.t,...(c.redes.find(r=>r.red==='yt')||{})})).filter(c=>c.v).sort((a,b)=>b.v-a.v),mx=P[0].v;
+  return sh('YouTube Shorts: valor agregado',T[k].youtube)+`<section class="card"><div class="stories"><div class="sfigs"><div><span class="v num">${n(Y.v)}</span><span>visualizaciones adicionales</span></div><div><span class="v num">${Y.n}</span><span>Shorts bonificados</span></div><div><span class="v num">${n(Y.newf)}</span><span>suscriptores nuevos para el creador</span></div></div><div class="share">${P.map(p=>`<div class="srow"><div class="t"><b><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.t)}</a></b><span class="num">${n(p.v)}</span></div><div class="sbar" style="background:var(--pista)"><div class="yt" style="width:${p.v/mx*100}%"></div></div></div>`).join('')}</div></div></section>`;
+}
+function historias(k){
+  const V=D.vistas[k],H=V.historias;if(!H.length)return '';
+  const rep=H.some(h=>h.replies!=null),al=H.some(h=>h.alcance_estimado);
+  return sh('Historias',T[k].historias)+`<section class="card"><div class="tbl"><table><thead><tr><th>Historia</th><th>Fecha</th><th>Visualizaciones</th><th>Alcance</th><th>Interacciones</th>${rep?'<th>Respuestas</th>':''}<th>Toques al sticker</th></tr></thead><tbody>${H.map(h=>`<tr><td><strong>${esc(h.t)}</strong>${D.creadores.length>1?`<span class="hand">${esc(CR[h.creador])}</span>`:''}</td><td>${h.f}</td><td class="num">${n(h.v)}</td><td class="num">${n(h.alcance)}${h.alcance_estimado?'<span class="aprox">≈</span>':''}</td><td class="num">${n(h.inter)}</td>${rep?`<td class="num">${n(h.replies)}</td>`:''}<td class="num">${n(h.sticker)}</td></tr>`).join('')}</tbody></table></div>${al?nota('≈ Alcance estimado a partir de las visualizaciones.'):''}</section>`;
+}
+function barras(C){const mx=Math.max(...C.temas.map(t=>t.share));return `<div class="share">${C.temas.map(t=>`<div class="srow"><div class="t"><b>${esc(t.label)}</b><span class="num">${n(t.n)}${C.n>=300?' · '+pct(t.share):''}</span></div><div class="sbar" style="background:var(--pista)"><div style="width:${t.share/mx*100}%;background:#000"></div></div></div>`).join('')}</div>`;}
+function conversacion(k){
+  const C=D.conv[k],X=T[k].comentarios;if(!C||!X)return '';
+  return sh('Qué dijo la audiencia',X.intro)+`<div class="duo"><section class="card"><div class="card-h"><div><h2>De qué hablan los comentarios</h2><p>${n(C.n)} comentarios del público en Instagram y TikTok, por tema${C.otros?`. ${n(C.otros)} no tienen un tema claro`:''}.</p></div></div>${barras(C)}</section>
+  <section class="card"><div class="card-h"><div><h2>Lo que nos dejan</h2></div></div><div class="facts" style="margin-top:0">${X.puntos.map(p=>`<div style="display:block"><b style="white-space:normal">${esc(p.t)}</b><br>${esc(p.d)}</div>`).join('')}</div></section></div>
+  ${C.citas.length?`<section class="quotes" aria-label="Comentarios destacados">${C.citas.map(q=>`<figure class="card quote"><span class="qt">${esc(q.tema)}</span><blockquote>“${esc(q.texto)}”</blockquote><figcaption>${esc(q.pieza)}, ${q.red==='tt'?'TikTok':'Instagram'}${q.me_gusta?` · ${n(q.me_gusta)} me gusta`:''}</figcaption></figure>`).join('')}</section>`:''}`;
+}
+const aprendizajes=k=>sh('Aprendizajes y oportunidades',T[k].aprendizajes_intro)+`<section class="learn">${T[k].aprendizajes.map(a=>`<article class="card"><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p></article>`).join('')}</section>`;
+function detalle(k){
+  const V=D.vistas[k];
+  return sh('Detalle por publicación','Todas las cifras de cada publicación, para consultar.')+`<section class="card"><div class="tbl"><table><thead><tr><th>Contenido</th><th class="l">Canal</th><th>Visualizaciones</th><th>Alcance</th><th>Me gusta</th><th>Comentarios</th><th>Compartidos</th><th>Guardados</th><th class="l">Enlace</th></tr></thead><tbody>${V.contenidos.map(c=>c.redes.map((r,j)=>`<tr><td>${j?'':`<strong>${esc(c.t)}</strong>`}</td><td class="l"><span class="dot" style="background:var(--${r.red})"></span>${RED[r.red]}</td><td class="num">${n(r.v)}</td><td class="num">${n(r.alcance)}</td><td class="num">${n(r.likes)}</td><td class="num">${n(r.comments)}</td><td class="num">${n(r.shares)}</td><td class="num">${n(r.saves)}</td><td class="l">${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">Ver</a>`:''}</td></tr>`).join('')).join('')}</tbody></table></div>${nota('— significa que la plataforma no muestra el dato. Las visualizaciones de los reels incluyen Facebook.')}</section>`;
+}
+function marcas(){
+  return sh('Dos marcas, dos lecturas','Cada marca tiene su propia sección, con sus cifras, sus contenidos y sus aprendizajes.')+`<section class="marcas">${D.marcas.map(m=>{const V=D.vistas[m.id];return `<article class="card marca"><img src="../${esc(m.logo)}" alt="${esc(m.nombre)}"><span class="big num">${pct(V.kpi.pct,1)}</span><p>de la meta de alcance: ${n(V.kpi.alcance)} de ${n(V.kpi.meta)}.</p><p>${esc(T[m.id].resumen)}</p><button class="btn" type="button" data-go="${m.id}">Ver ${esc(m.nombre)}</button></article>`;}).join('')}</section>`;
+}
+const pie=()=>`<footer class="foot"><div class="foot-top"><span>Fuente: base consolidada de CreatorsWay con los paneles de los creadores (corte ${fecha(D.corte_base)}) y cifras públicas leídas por Datalítica el ${fecha(D.corte)}; entre las dos se usa la mayor. Las visualizaciones incluyen reproducciones repetidas y algunas cifras vienen redondeadas por la plataforma. El alcance suma cada publicación y no equivale a personas únicas. Interacciones: me gusta, comentarios, compartidos y guardados, más las de las historias${D.vistas.todo.redes.some(r=>r.red==='yt')?'; no incluyen YouTube':''}.</span><img src="../assets/logo-creatorsway-negro.png" alt="CreatorsWay"></div>
+<div class="legal"><p><strong>© ${new Date().getFullYear()} Datalítica Colombia S.A.S.</strong> · NIT 901.957.313-6 · Todos los derechos reservados. Reporte confidencial preparado para CreatorsWay y ${D.marcas.map(m=>esc(m.nombre)).join(' y ')}; su reproducción o distribución sin autorización está prohibida (Ley 23 de 1982).</p><nav aria-label="Información legal"><a href="../legal/terminos.html">Términos y condiciones de uso</a><a href="../legal/datos-personales.html">Política de tratamiento de datos personales</a><a href="../legal/datos-personales.html#aviso">Aviso de privacidad</a><a href="../legal/datos-personales.html#cookies">Cookies</a><a href="mailto:comercial@datalitica.com.co">comercial@datalitica.com.co</a></nav></div></footer>`;
+const VISTAS={
+  resumen:()=>D.marcas.length>1?impacto('todo')+marcas()+meta('todo')+canales('todo')+estrellas('todo'):impacto('todo')+canales('todo')+estrellas('todo')+conversacion('todo')+shorts('todo')+aprendizajes('todo'),
+  detalle:()=>sh('Todos los contenidos',T.todo.detalle)+piezas('todo')+historias('todo')+detalle('todo')};
+D.marcas.length>1&&D.marcas.forEach(m=>VISTAS[m.id]=()=>impacto(m.id)+meta(m.id)+canales(m.id)+estrellas(m.id)+piezas(m.id)+conversacion(m.id)+historias(m.id)+aprendizajes(m.id)+detalle(m.id));
+window.REPORT_TABS=D.tabs.map(t=>t.id);
+document.getElementById('nav').innerHTML=D.tabs.map(t=>`<button type="button" id="tab-${t.id}" data-go="${t.id}">${esc(t.label)}</button>`).join('');
+document.getElementById('period').textContent=D.periodo.texto;
+document.title=`Informe de cierre 2026 · ${D.titulo} × ${D.marcas.map(m=>m.nombre).join(' y ')}`;
+function go(id){
+  if(!window.REPORT_TABS.includes(id)) id='resumen';
+  document.getElementById('view').innerHTML=cab()+VISTAS[id]()+pie();
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  document.getElementById('pdf').href=`pdf/${id}.pdf`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;history.replaceState(null,'','#'+b.dataset.go);go(b.dataset.go);window.scrollTo(0,0);});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+go(location.hash.slice(1));
+</script>
+<script async src="/gc.js"></script></body>
+</html>

@@ -1,0 +1,63 @@
+# Generado por scripts/analizar_cierre.py — no editar a mano. Sin nombres de usuario.
+vistas:
+  todo:
+    n: 1547
+    duda_fuera: 36
+    otros: 344
+    citas:
+    - tema: Elogio a la marca
+      texto: Ese suero de klarens es delicioso 😋 lo digo yo que odiaba el suero costeño
+      me_gusta: 9
+      pieza: 20 almuerzos que parecen fat pero son fit
+      red: ig
+    - tema: Quieren comprarla hecha
+      texto: Y esa torta de buñuelo porque no la veo en Rappi pues 🤔🫠😂
+      me_gusta: 532
+      pieza: Torta de buñuelo y natilla
+      red: ig
+    - tema: Ya la prepararon
+      texto: La hice!!! 🙌 es deliciosa, háganla enserio no se arrepientén!!! 👏👏👏
+      me_gusta: 94
+      pieza: Torta de buñuelo y natilla
+      red: ig
+    temas:
+    - k: antojo
+      label: Antojo y elogio a la receta
+      n: 544
+      share: 0.3516483516483517
+    - k: humor
+      label: Humor y detalles del video
+      n: 225
+      share: 0.14544279250161604
+    - k: receta
+      label: Preguntas sobre la receta
+      n: 143
+      share: 0.09243697478991597
+    - k: salud
+      label: Calorías y debate sobre si es fit
+      n: 91
+      share: 0.058823529411764705
+    - k: duda_producto
+      label: Qué es el suero costeño, dónde se consigue o con qué reemplazarlo
+      n: 77
+      share: 0.049773755656108594
+    - k: dinamica
+      label: Dinámica de emojis de las historias
+      n: 47
+      share: 0.030381383322559793
+    - k: marca
+      label: Elogios al suero y a KLAREN'S
+      n: 43
+      share: 0.027795733678086618
+    - k: critica
+      label: Prefieren otro suero o no les gusta este
+      n: 15
+      share: 0.009696186166774402
+    - k: cocino
+      label: Ya la prepararon
+      n: 10
+      share: 0.006464124111182934
+    - k: compra
+      label: Quieren comprar el plato ya hecho
+      n: 8
+      share: 0.005171299288946348

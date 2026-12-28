@@ -23,7 +23,7 @@ BASE = os.environ.get("PDF_BASE_URL", "http://localhost:8000")
 
 
 def campaigns() -> list[str]:
-    return sorted(p.name for p in (ROOT / "config" / "campanas").iterdir() if (p / "campana.yaml").exists())
+    return sorted(p.name for p in (ROOT / "config" / "campanas").iterdir() if (p / "campana.yaml").exists() or (p / "cierre.yaml").exists())
 
 
 def render(ids: list[str]) -> None:

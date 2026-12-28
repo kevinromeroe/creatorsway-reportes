@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Reporte de contenido</title>
+<title>Informe de cierre 2026</title>
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
+
 /* Diseño aprobado (2026-11-05): barra superior negra con el menú del reporte; fondo gris cálido con tarjetas
    blancas muy redondeadas; amarillo CreatorsWay para lo activo y la cifra principal; negro y amarillo para las redes. */
 :root{
@@ -232,274 +232,143 @@ tfoot td{font-weight:800;border-top:2px solid #000}
   .page{padding-block:16px 0}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Informe de cierre: mismo sistema visual aprobado, con la narrativa impacto → canales → contenidos → audiencia → aprendizajes. */
+:root{--st:#A3A39C;--yt:#D92D20}
+.fill.st,.sbar .st{background:var(--st)} .fill.yt,.sbar .yt{background:var(--yt)}
+.title h1 .tlogo{height:1.9em}
+.hero{background:#000;color:#fff;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center;padding:38px}
+.hero h2{font-size:clamp(32px,4.6vw,58px);font-weight:800;line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+.hero h2 em{font-style:normal;color:var(--amarillo)}
+.hero p{font-size:16px;margin-top:16px;max-width:56ch;color:#E6E6E2}
+.hero dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
+.hero dl div{border-top:1px solid #3A3A3A;padding-top:12px}
+.hero dt{font-size:13px;color:#CFCFCA}
+.hero dd{margin:2px 0 0;font-size:28px;font-weight:800;letter-spacing:-.02em}
+.stars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.star{padding:0;overflow:hidden;display:grid;grid-template-columns:132px minmax(0,1fr);text-decoration:none}
+.star .ph{background:var(--pista);min-height:220px}
+.star .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.star .tx{padding:20px;display:grid;gap:8px;align-content:start}
+.star h3{font-size:17px;font-weight:700;line-height:1.25}
+.star .v{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.star small{font-size:13px;line-height:1.45}
+.split{height:26px;border-radius:8px}
+.canal{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;margin-top:22px}
+.canal div{display:grid;gap:2px;align-content:start}
+.canal b{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.canal span{font-size:13px}
+.canal .nm{font-weight:700;font-size:14px}
+.kp{display:grid;gap:18px}
+.kp .t{display:flex;justify-content:space-between;gap:12px;font-size:15px;flex-wrap:wrap}
+.meta{position:relative;height:18px;background:var(--pista);border-radius:6px}
+.meta i{position:absolute;top:0;bottom:0;left:0;background:#000;border-radius:6px 0 0 6px}
+.meta i.es{background:repeating-linear-gradient(135deg,#000 0 3px,#B9B9B2 3px 6px);border-radius:0}
+.meta u{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--baja)}
+.kp small{font-size:13px}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.learn .card{display:grid;gap:8px;align-content:start}
+.learn h3{font-size:18px;font-weight:700;line-height:1.3}
+.learn .card:first-child{background:var(--amarillo)}
+.quote blockquote{overflow-wrap:anywhere}
+.marcas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.marca{display:grid;gap:14px;align-content:start}
+.marca img{height:84px;width:auto;justify-self:start}
+.marca .big{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.marca button{justify-self:start}
+@media (max-width:1000px){.hero,.stars,.marcas{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.hero{padding:26px 22px}.star{grid-template-columns:104px minmax(0,1fr)}.star .ph{min-height:180px}}
+@media print{.star,.marca,.learn .card,.quote{break-inside:avoid}.sec-t{break-after:avoid}.hero{padding:28px}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="top-in">
-    <img class="cw" src="../assets/logo-creatorsway-blanco.png" alt="CreatorsWay">
-    <nav class="nav" id="nav" aria-label="Secciones del reporte"></nav>
-    <div class="top-r"><span class="period" id="period"></span><a class="btn yel" id="pdf" href="pdf/resumen.pdf" download>↓ Descargar PDF</a></div>
-  </div>
-</header>
+<header class="top"><div class="top-in">
+  <img class="cw" src="../assets/logo-creatorsway-blanco.png" alt="CreatorsWay">
+  <nav class="nav" id="nav" aria-label="Secciones del informe"></nav>
+  <div class="top-r"><span class="period" id="period"></span><a class="btn yel" id="pdf" href="pdf/resumen.pdf" download>↓ Descargar PDF</a></div>
+</div></header>
 <main class="page"><div class="wrap" id="view"></div></main>
-
 <script>
-const D={"id":"klarens-2026","marca":{"nombre":"KLAREN'S","handle":"klarenscol","logo":"assets/logo-klarens-sin-fondo.png"},"creador":{"nombre":"Juan Food Time","avatar":"assets/klarens-2026/avatar-juanfoodtime.jpg"},"periodo":"Jul a oct 2026","textos":{"subtitulo":"Cuatro recetas en Instagram y TikTok y siete historias, del 9 de julio al 13 de octubre de 2026.","redes":{"titulo":"TikTok trae público nuevo","texto":"el 80 % de quienes vieron los videos no seguía a Juan. Instagram interactuó más, con 16,7 % frente a 14,7 % de TikTok."},"historias":"La mención directa es la que lleva tráfico a la marca"},"agencia":"CreatorsWay","totals":{"views_all":8718628,"reach_all":5432236,"inter_all":812553,"views":8025029,"reach":4829239,"inter":808648,"er":0.15696323996389494,"saves":219742,"shares":141701,"newf_ig":7384,"saves_share_inter":0.2898921258606383},"insights":{"views_per_reach":1.2767147819056461,"fb_views":1783212,"fb_share_meta":0.36312571921602677,"tt_reach_share":0.5650579729021488,"inter_per_100":15.696323996389495,"newf_best_piece":"20 almuerzos fit","newf_best_share":0.9209100758396533,"top_piece":"20 almuerzos fit","top_vs_second":2.6571743488007185,"second_piece":"Cheesecake","low_piece":"Suero costeño","low_is_last_in_both":true,"ig_wins_er":3,"tt_wins_er_pieces":["Suero costeño"],"n_pieces":4},"conv":{"n":1293,"total":1568,"coverage":0.8246173469387755,"temas":[{"k":"antojo","label":"Antojo y elogio","n":287,"share":0.2219644238205723},{"k":"humor","label":"Humor y detalles del video","n":291,"share":0.22505800464037123},{"k":"marca","label":"El suero y la marca","n":186,"share":0.14385150812064965},{"k":"fit","label":"Debate sobre si es fit","n":125,"share":0.09667440061871617},{"k":"receta","label":"Preguntas y adaptaciones de la receta","n":118,"share":0.09126063418406806},{"k":"etiqueta","label":"Etiquetan a otra persona","n":37,"share":0.028615622583139984},{"k":"otros","label":"Otros","n":249,"share":0.1925754060324826}],"tono":{"positivo":65,"negativo":31,"duda":58,"neutro":12,"neg_autenticidad":24,"neg_salud":7,"duda_fuera":16},"opinion_pos":0.6770833333333334,"fit_top_piece":"20 almuerzos fit","fit_top_share":0.96,"marca_top_piece":"Suero costeño","marca_top_share":0.6397058823529411,"redes":{"fb":{"n":157,"total":169,"temas":[{"k":"antojo","label":"Antojo y elogio","n":21,"share":0.1337579617834395},{"k":"humor","label":"Humor y detalles del video","n":33,"share":0.21019108280254778},{"k":"marca","label":"El suero y la marca","n":19,"share":0.12101910828025478},{"k":"fit","label":"Debate sobre si es fit","n":6,"share":0.03821656050955414},{"k":"receta","label":"Preguntas y adaptaciones de la receta","n":16,"share":0.10191082802547771},{"k":"etiqueta","label":"Etiquetan a otra persona","n":23,"share":0.1464968152866242},{"k":"otros","label":"Otros","n":39,"share":0.2484076433121019}],"tono":{"duda":7,"duda_fuera":3,"neutro":4,"negativo":2,"neg_autenticidad":1,"positivo":4,"neg_salud":1}},"ig":{"n":548,"total":769,"temas":[{"k":"antojo","label":"Antojo y elogio","n":156,"share":0.2846715328467153},{"k":"humor","label":"Humor y detalles del video","n":138,"share":0.2518248175182482},{"k":"marca","label":"El suero y la marca","n":75,"share":0.13686131386861314},{"k":"fit","label":"Debate sobre si es fit","n":44,"share":0.08029197080291971},{"k":"receta","label":"Preguntas y adaptaciones de la receta","n":35,"share":0.06386861313868614},{"k":"etiqueta","label":"Etiquetan a otra persona","n":8,"share":0.014598540145985401},{"k":"otros","label":"Otros","n":92,"share":0.1678832116788321}],"tono":{"negativo":17,"neg_salud":4,"positivo":26,"duda":25,"duda_fuera":8,"neutro":3,"neg_autenticidad":13}},"tt":{"n":588,"total":630,"temas":[{"k":"antojo","label":"Antojo y elogio","n":110,"share":0.1870748299319728},{"k":"humor","label":"Humor y detalles del video","n":120,"share":0.20408163265306123},{"k":"marca","label":"El suero y la marca","n":92,"share":0.1564625850340136},{"k":"fit","label":"Debate sobre si es fit","n":75,"share":0.12755102040816327},{"k":"receta","label":"Preguntas y adaptaciones de la receta","n":67,"share":0.11394557823129252},{"k":"etiqueta","label":"Etiquetan a otra persona","n":6,"share":0.01020408163265306},{"k":"otros","label":"Otros","n":118,"share":0.20068027210884354}],"tono":{"duda":26,"positivo":35,"negativo":12,"neg_salud":2,"duda_fuera":5,"neutro":5,"neg_autenticidad":10}}},"destacados":[{"texto":"el tenedor sacó un dedo para no quemarse","me_gusta":2052,"red":"tt","pieza":"20 almuerzos fit","tema":"Humor y detalles del video"},{"texto":"Valledupar no solo produce vallenato. Klarens, orgullo del Valle.","me_gusta":183,"red":"tt","pieza":"Suero costeño","tema":"El suero y la marca"},{"texto":"Jajajaja súper saludable con exceso de grasas saturadas","me_gusta":307,"red":"tt","pieza":"20 almuerzos fit","tema":"Debate sobre si es fit"}]},"insIg":{"top_piece":"20 almuerzos fit","top_share_views":0.5549897890243283,"views_per_reach":1.4889825412687538,"saves_share":0.2870547186940597,"er_diff_pts":1.8272677549556693,"reach_vs_other":-0.23027008208736444,"inter_vs_other":-55255,"views_vs_other":13217,"n_alta":3,"low_piece":"Suero costeño","low_er":0.04135103119399812,"comments":769,"comments_share":0.0021885200879961523,"wins_vs_other":["20 almuerzos fit","Cheesecake","Ossobuco"],"watch_best_piece":"20 almuerzos fit","watch_best_s":17,"watch_best_is_newf_best":true,"newf_top_piece":"20 almuerzos fit","newf_top_share":0.9211595773503116,"newf_top":6800},"insTt":{"top_piece":"20 almuerzos fit","top_share_views":0.642198888995922,"views_per_reach":1.1412708883025506,"saves_share":0.29234397517177607,"er_diff_pts":-1.8272677549556693,"reach_vs_other":0.29915698575393046,"inter_vs_other":55255,"views_vs_other":-13217,"n_alta":2,"low_piece":"Suero costeño","low_er":0.06027760641579272,"comments":641,"comments_share":0.0015763561335254798,"wins_vs_other":["Suero costeño"],"dur_min":43.13,"dur_max":74.27,"shortest":"20 almuerzos fit","longest":"Suero costeño","shortest_is_top":true,"longest_is_low":true,"women_max_piece":"20 almuerzos fit","women_max":0.66,"women_min_piece":"Suero costeño","women_min":0.45},"insFb":{"top_piece":"20 almuerzos fit","top_share_views":0.5061591106385556,"share_meta":0.36312571921602677,"over_ig":[],"top_meta_piece":"Cheesecake","top_meta_share":0.48586323873276177,"shares_share":0.08195911918633357,"ig_er_views":0.11235078818116737,"comments":169},"nets":{"ig":{"v":3127517,"i":351379,"s":100865,"shares":74742,"likes":175003,"comments":769,"r":2100439,"er":0.16728836209954204,"likes_aprox":false,"newf":7382,"watch_s":15.25},"tt":{"v":3114300,"i":406634,"s":118877,"shares":62809,"likes":224307,"comments":641,"r":2728800,"er":0.14901568454998534,"likes_aprox":false,"non_followers":0.7975,"women":0.54,"men":0.4575,"new_viewers":0.0625,"dur_s":57.385},"fb":{"v":1783212,"i":50635,"s":0,"shares":4150,"likes":46316,"comments":169,"r":null,"er":0.02839538989194779,"likes_aprox":true}},"netList":["ig","tt","fb"],"share":[{"k":"Visualizaciones","vals":{"ig":3127517,"tt":3114300,"fb":1783212}},{"k":"Alcance","vals":{"ig":2100439,"tt":2728800}},{"k":"Interacciones","vals":{"ig":351379,"tt":406634,"fb":50635}},{"k":"Comentarios","vals":{"ig":769,"tt":641,"fb":169}},{"k":"Compartidos","vals":{"ig":74742,"tt":62809,"fb":4150}}],"pieces":[{"slug":"almuerzos-fit","t":"20 almuerzos que parecen fat pero son fit","s":"20 almuerzos fit","fecha":"2026-07-09","f":"9 de julio","collab":null,"nota":"La pieza más fuerte de la campaña: generó el 71 % de todas las interacciones. En TikTok se guardó casi el doble de lo que se compartió (92.551 guardados contra 48.500 compartidos).","ig":{"net":"ig","url":"https://www.instagram.com/reel/DalBzN8R7F5/","v":1735740,"r":1216627,"likes":113461,"comments":391,"shares":58081,"s":74900,"i":246833,"er":0.2028830528995329,"er_base":"alcance","likes_aprox":false,"watch_s":17,"newf":6800},"tt":{"net":"tt","url":"https://vt.tiktok.com/ZSp2mj6Nq/","v":2000000,"r":1700000,"likes":156900,"comments":341,"shares":48700,"s":92975,"i":298916,"er":0.17583294117647058,"er_base":"alcance","likes_aprox":false,"dur_s":43.13,"non_followers":0.86,"women":0.66,"men":0.34,"new_viewers":0.1,"returning":0.9},"fb":{"net":"fb","url":"https://www.facebook.com/reel/1010693765049546","v":902589,"r":null,"likes":27300,"comments":81,"shares":2497,"s":0,"i":29878,"er":0.03310255276764951,"er_base":"visualizaciones","likes_aprox":true},"v":4638329,"i":575627,"r":2916627,"i_rt":545749,"sv":167875,"sh":109278,"img":"assets/klarens-2026/almuerzos-fit.jpg","er":0.18711648764137478,"lvl":"alta","best":true,"share_inter":0.7118387728653258},{"slug":"cheesecake","t":"Cheesecake de bocadillo con queso","s":"Cheesecake","fecha":"2026-08-23","f":"23 de agosto","collab":null,"nota":"Segunda mejor pieza. Mantiene una tasa alta (13,3 %) con un postre que usa el producto como ingrediente principal.","ig":{"net":"ig","url":"https://www.instagram.com/reel/DcY5_btRhPG/","v":578500,"r":389666,"likes":33357,"comments":217,"shares":11222,"s":14800,"i":59596,"er":0.15294123685412636,"er_base":"alcance","likes_aprox":false,"watch_s":15,"newf":283},"tt":{"net":"tt","url":"https://vt.tiktok.com/ZSp2mBNdD/","v":620400,"r":585100,"likes":41600,"comments":170,"shares":11200,"s":17507,"i":70477,"er":0.12045291403178944,"er_base":"alcance","likes_aprox":false,"dur_s":57.37,"non_followers":0.78,"women":0.55,"men":0.45,"new_viewers":0.05,"returning":0.95},"fb":{"net":"fb","url":"https://www.facebook.com/reel/1072008728719076","v":546687,"r":null,"likes":10000,"comments":60,"shares":950,"s":0,"i":11010,"er":0.020139494811473476,"er_base":"visualizaciones","likes_aprox":true},"v":1745587,"i":141083,"r":974766,"i_rt":130073,"sv":32307,"sh":23372,"img":"assets/klarens-2026/cheesecake.jpg","er":0.13344023078359318,"lvl":"alta","best":false,"share_inter":0.17446775358375957},{"slug":"suero-costeno","t":"Cómo se fabrica el suero costeño","s":"Suero costeño","fecha":"2026-09-27","f":"27 de septiembre","collab":null,"nota":"El único video de proceso de planta. Tuvo la tasa más baja (5,1 %) y casi no se guardó: al público le sirve más una receta que pueda hacer en casa.","ig":{"net":"ig","url":"https://www.instagram.com/reel/DdzAwpCx5al/","v":276884,"r":164615,"likes":5947,"comments":82,"shares":413,"s":365,"i":6807,"er":0.04135103119399812,"er_base":"alcance","likes_aprox":false,"watch_s":14,"newf":154},"tt":{"net":"tt","url":"https://vt.tiktok.com/ZSp2aT1k8/","v":181800,"r":162100,"likes":8907,"comments":75,"shares":364,"s":425,"i":9771,"er":0.06027760641579272,"er_base":"alcance","likes_aprox":false,"dur_s":74.27,"non_followers":0.81,"women":0.45,"men":0.54,"new_viewers":0.06,"returning":0.94},"fb":{"net":"fb","url":"https://www.facebook.com/reel/1598567345083231","v":62224,"r":null,"likes":951,"comments":10,"shares":15,"s":0,"i":976,"er":0.015685266135253277,"er_base":"visualizaciones","likes_aprox":false},"v":520908,"i":17554,"r":326715,"i_rt":16578,"sv":790,"sh":792,"img":"assets/klarens-2026/suero-costeno.jpg","er":0.050741471925072314,"lvl":"baja","best":false,"share_inter":0.021707838268319467},{"slug":"ossobuco","t":"Ossobuco con puré","s":"Ossobuco","fecha":"2026-10-13","f":"13 de octubre","collab":"@charliepessellini","nota":"Colaboración con @charliepessellini. Duplicó las visualizaciones de la pieza anterior y recuperó una tasa alta (10,7 %).","ig":{"net":"ig","url":"https://www.instagram.com/reel/DecQ04yxnfm/","v":536393,"r":329531,"likes":22238,"comments":79,"shares":5026,"s":10800,"i":38143,"er":0.11574935286816718,"er_base":"alcance","likes_aprox":false,"watch_s":15,"newf":145},"tt":{"net":"tt","url":"https://vt.tiktok.com/ZSp2agTLL/","v":312100,"r":281600,"likes":16900,"comments":55,"shares":2545,"s":7970,"i":27470,"er":0.09754971590909091,"er_base":"alcance","likes_aprox":false,"dur_s":54.77,"non_followers":0.74,"women":0.5,"men":0.5,"new_viewers":0.04,"returning":0.96},"fb":{"net":"fb","url":"https://www.facebook.com/reel/1055885497485358","v":271712,"r":null,"likes":8065,"comments":18,"shares":688,"s":0,"i":8771,"er":0.032280502885408076,"er_base":"visualizaciones","likes_aprox":false},"v":1120205,"i":74384,"r":611131,"i_rt":65613,"sv":18770,"sh":8259,"img":"assets/klarens-2026/ossobuco.jpg","er":0.10736323308750496,"lvl":"alta","best":false,"share_inter":0.09198563528259515}],"stories":[{"name":"Mención a @klarenscol","fecha":"2026-07-09","f":"9 jul","views":218823,"viewers":195452,"inter":1315,"likes":1034,"replies":78,"shares":203,"sticker":1337,"visits":440,"newf":2,"followers":0.997,"sticker_handle":"klarenscol","brand_sticker":1337,"top":true},{"name":"Contenido KLAREN'S","fecha":"2026-07-27","f":"27 jul","views":80529,"viewers":64754,"inter":140,"likes":133,"replies":5,"shares":2,"sticker":null,"visits":100,"newf":0,"followers":0.973,"sticker_handle":null,"brand_sticker":null,"top":false},{"name":"Contenido KLAREN'S","fecha":"2026-09-02","f":"2 sep","views":102493,"viewers":86513,"inter":1295,"likes":831,"replies":160,"shares":304,"sticker":131,"visits":318,"newf":0,"followers":0.995,"sticker_handle":"klarenscol","brand_sticker":131,"top":false},{"name":"Evento, historia 1","fecha":"2026-09-21","f":"21 sep","views":85350,"viewers":73120,"inter":389,"likes":217,"replies":169,"shares":3,"sticker":null,"visits":75,"newf":0,"followers":0.994,"sticker_handle":null,"brand_sticker":null,"top":false},{"name":"Evento, historia 2","fecha":"2026-09-21","f":"21 sep","views":75683,"viewers":66326,"inter":266,"likes":250,"replies":12,"shares":4,"sticker":215,"visits":54,"newf":0,"followers":0.962,"sticker_handle":"charliepessellini","brand_sticker":null,"top":false},{"name":"Evento, historia 3","fecha":"2026-09-21","f":"21 sep","views":66647,"viewers":60598,"inter":217,"likes":207,"replies":8,"shares":2,"sticker":null,"visits":44,"newf":0,"followers":0.993,"sticker_handle":null,"brand_sticker":null,"top":false},{"name":"Evento, historia 4","fecha":"2026-09-21","f":"21 sep","views":64074,"viewers":56234,"inter":283,"likes":271,"replies":2,"shares":10,"sticker":null,"visits":83,"newf":0,"followers":0.992,"sticker_handle":null,"brand_sticker":null,"top":false}],"storiesTotal":{"views":693599,"viewers":602997,"inter":3905,"sticker":1683,"visits":1114,"newf":2,"brand_sticker":1468,"top_sticker_share":0.9107629427792916,"top_f":"9 jul","event":{"f":"21 sep","n":4,"views":291754,"brand_sticker":0}},"hallazgos":[{"v":0.7118387728653258,"titulo":"Una receta concentró la campaña","texto":"20 almuerzos fit sumó 4,6 M de visualizaciones y 574.400 interacciones entre Instagram, TikTok y Facebook. El formato de lista con recetas útiles es el que conviene repetir."},{"v":0.2898921258606383,"titulo":"La gente guarda las recetas","texto":"En Instagram y TikTok, 29 de cada 100 interacciones fueron guardados. En TikTok, 20 almuerzos fit tuvo 92.551 guardados frente a 48.500 compartidos: el producto queda en la lista de compras."},{"v":0.050741471925072314,"titulo":"El video de planta rindió menos","texto":"Cómo se fabrica el suero costeño tuvo la tasa más baja y solo 770 guardados. Las tres recetas superan el 10 %: al público le sirve más cocinar con el producto que ver cómo se hace."}],"tabs":["resumen","instagram","tiktok","facebook"],"pago":null,"fuente":"Informe KLAREN'S — métricas de contenido.xlsx","importado":"2026-12-06","publicasCapturado":"2026-12-06","pdfBase":"pdf"};
+const D={"id":"klarens-2026","tipo":"cierre","titulo":"Juan Food Time","marcas":[{"id":"klarens","nombre":"KLAREN'S","logo":"assets/logo-klarens-sin-fondo.png"}],"creadores":[{"id":"juan-food-time","nombre":"Juan Food Time","avatar":"assets/klarens-2026/avatar-juanfoodtime.jpg"}],"periodo":{"desde":"2026-07-09","hasta":"2026-12-22","texto":"Jul a dic 2026"},"agencia":"CreatorsWay","vistas":{"todo":{"n":28,"v":14994854,"alcance":9361352,"i":1161837,"saves":316832,"shares":222388,"comments":2509,"replies":456,"sticker":1814,"newf":10625,"alcance_completo":true,"sin_vistas":0,"redes":[{"red":"ig","nombre":"Reels","n":6,"v":8730206,"alcance":3978515,"n_alcance":6,"i":580775,"newf":10599},{"red":"tt","nombre":"TikTok","n":6,"v":4933400,"alcance":4452900,"n_alcance":6,"i":576598,"newf":0},{"red":"st","nombre":"Historias","n":9,"v":785724,"alcance":683637,"n_alcance":9,"i":4464,"newf":26},{"red":"yt","nombre":"YouTube Shorts","n":7,"v":545524,"alcance":246300,"n_alcance":7,"i":0,"newf":918}],"contenidos":[{"slug":"almuerzos-fit","t":"20 almuerzos que parecen fat pero son fit","marca":"klarens","creador":"juan-food-time","f":"9 jul","img":"assets/klarens-2026/cierre-almuerzos-fit.jpg","v":4727850,"alcance":2982454,"i":546841,"saves":168815,"shares":105900,"comments":732,"redes":[{"red":"ig","url":"https://www.instagram.com/reel/DalBzN8R7F5/","v":2652717,"alcance":1245854,"i":247586,"likes":114294,"comments":392,"shares":57100,"saves":75800,"newf":6882},{"red":"tt","url":"https://vt.tiktok.com/ZSp2mj6Nq/","v":2000000,"alcance":1700000,"i":299255,"likes":157100,"comments":340,"shares":48800,"saves":93015,"newf":null},{"red":"yt","url":"https://www.youtube.com/shorts/ThpOlK6J2II","v":75133,"alcance":36600,"i":null,"likes":null,"comments":null,"shares":null,"saves":null,"newf":142}]},{"slug":"torta-bunuelo","t":"Torta de buñuelo y natilla","marca":"klarens","creador":"juan-food-time","f":"13 dic","img":"assets/klarens-2026/cierre-torta-bunuelo.jpg","v":3991808,"alcance":2360475,"i":258640,"saves":59615,"shares":64900,"comments":811,"redes":[{"red":"ig","url":"https://www.instagram.com/juanfoodtime/reel/Dg5T6aGha0i/","v":2891074,"alcance":1317275,"i":164710,"likes":81514,"comments":596,"shares":45300,"saves":37300,"newf":2027},{"red":"tt","url":"https://www.tiktok.com/@juanfoodtime/video/7718821881863785746","v":1000000,"alcance":997100,"i":93930,"likes":51800,"comments":215,"shares":19600,"saves":22315,"newf":null},{"red":"yt","url":"https://www.youtube.com/shorts/3JvM59H29hE","v":100734,"alcance":46100,"i":null,"likes":3343,"comments":null,"shares":null,"saves":null,"newf":145}]},{"slug":"cheesecake","t":"Cheesecake de bocadillo con queso","marca":"klarens","creador":"juan-food-time","f":"23 ago","img":"assets/klarens-2026/cierre-cheesecake.jpg","v":1833065,"alcance":1052431,"i":136027,"saves":34124,"shares":23400,"comments":398,"redes":[{"red":"ig","url":"https://www.instagram.com/reel/DcY5_btRhPG/","v":1142126,"alcance":436031,"i":65434,"likes":36405,"comments":229,"shares":12200,"saves":16600,"newf":340},{"red":"tt","url":"https://vt.tiktok.com/ZSp2mBNdD/","v":623000,"alcance":585100,"i":70593,"likes":41700,"comments":169,"shares":11200,"saves":17524,"newf":null},{"red":"yt","url":"https://www.youtube.com/shorts/SDQf2KMcJV8","v":67939,"alcance":31300,"i":null,"likes":3618,"comments":null,"shares":null,"saves":null,"newf":192}]},{"slug":"rollo-navideno","t":"Rollo navideño","marca":"klarens","creador":"juan-food-time","f":"1 dic","img":"assets/klarens-2026/cierre-rollo-navideno.jpg","v":1781170,"alcance":1198930,"i":128250,"saves":32607,"shares":19900,"comments":256,"redes":[{"red":"ig","url":"https://www.instagram.com/juanfoodtime/reel/DgaarD7RAC4/","v":804601,"alcance":405930,"i":50623,"likes":27287,"comments":136,"shares":8700,"saves":14500,"newf":954},{"red":"tt","url":"https://www.tiktok.com/@juanfoodtime/video/7714375156205964551","v":813900,"alcance":727000,"i":77627,"likes":48200,"comments":120,"shares":11200,"saves":18107,"newf":null},{"red":"yt","url":"https://www.youtube.com/shorts/MB-xX6aTcsk","v":162669,"alcance":66000,"i":null,"likes":2892,"comments":null,"shares":null,"saves":null,"newf":175}]},{"slug":"ossobuco","t":"Ossobuco con puré","marca":"klarens","creador":"juan-food-time","f":"13 oct","img":"assets/klarens-2026/cierre-ossobuco.jpg","v":1269223,"alcance":719110,"i":71065,"saves":20870,"shares":7596,"comments":154,"redes":[{"red":"ig","url":"https://www.instagram.com/reel/DecQ04yxnfm/","v":900580,"alcance":408810,"i":45748,"likes":27445,"comments":103,"shares":5300,"saves":12900,"newf":242},{"red":"tt","url":"https://vt.tiktok.com/ZSp2agTLL/","v":312100,"alcance":281600,"i":25317,"likes":15000,"comments":51,"shares":2296,"saves":7970,"newf":null},{"red":"yt","url":"https://www.youtube.com/shorts/CjRSy5duNVY","v":56543,"alcance":28700,"i":null,"likes":2519,"comments":null,"shares":null,"saves":null,"newf":122}]},{"slug":"suero-costeno","t":"Cómo se fabrica el suero costeño","marca":"klarens","creador":"juan-food-time","f":"27 sep","img":"assets/klarens-2026/cierre-suero-costeno.jpg","v":567618,"alcance":346915,"i":16550,"saves":801,"shares":692,"comments":158,"redes":[{"red":"ig","url":"https://www.instagram.com/reel/DdzAwpCx5al/","v":339108,"alcance":164615,"i":6674,"likes":5900,"comments":82,"shares":327,"saves":365,"newf":154},{"red":"tt","url":"https://vt.tiktok.com/ZSp2aT1k8/","v":184400,"alcance":162100,"i":9876,"likes":8999,"comments":76,"shares":365,"saves":436,"newf":null},{"red":"yt","url":"https://www.youtube.com/shorts/3QONKjWDQek","v":44110,"alcance":20200,"i":null,"likes":1452,"comments":null,"shares":null,"saves":null,"newf":45}]},{"slug":"canastas-papa","t":"Canastas de papa rellenas","marca":"klarens","creador":"juan-food-time","f":null,"img":"assets/klarens-2026/cierre-canastas-papa.jpg","v":38396,"alcance":17400,"i":0,"saves":0,"shares":0,"comments":0,"redes":[{"red":"yt","url":"https://www.youtube.com/shorts/V0wai7ndtfU","v":38396,"alcance":17400,"i":null,"likes":1616,"comments":null,"shares":null,"saves":null,"newf":97}]}],"historias":[{"t":"Mención a @klarenscol","marca":"klarens","creador":"juan-food-time","fecha":"2026-07-09","f":"9 jul","v":218823,"alcance":195452,"alcance_estimado":null,"inter":1315,"replies":78,"sticker":1337,"visits":440},{"t":"Contenido KLAREN'S","marca":"klarens","creador":"juan-food-time","fecha":"2026-07-27","f":"27 jul","v":80529,"alcance":64754,"alcance_estimado":null,"inter":140,"replies":5,"sticker":null,"visits":100},{"t":"Contenido KLAREN'S","marca":"klarens","creador":"juan-food-time","fecha":"2026-09-02","f":"2 sep","v":102493,"alcance":86513,"alcance_estimado":null,"inter":1295,"replies":160,"sticker":131,"visits":318},{"t":"Evento KLAREN'S - secuencia original","marca":"klarens","creador":"juan-food-time","fecha":"2026-09-21","f":"21 sep","v":85350,"alcance":73120,"alcance_estimado":null,"inter":389,"replies":169,"sticker":null,"visits":75},{"t":"Evento KLAREN'S - secuencia original","marca":"klarens","creador":"juan-food-time","fecha":"2026-09-21","f":"21 sep","v":75683,"alcance":66326,"alcance_estimado":null,"inter":266,"replies":12,"sticker":215,"visits":54},{"t":"Evento KLAREN'S - secuencia original","marca":"klarens","creador":"juan-food-time","fecha":"2026-09-21","f":"21 sep","v":66647,"alcance":60598,"alcance_estimado":null,"inter":217,"replies":8,"sticker":null,"visits":44},{"t":"Evento KLAREN'S - secuencia original","marca":"klarens","creador":"juan-food-time","fecha":"2026-09-21","f":"21 sep","v":64074,"alcance":56234,"alcance_estimado":null,"inter":283,"replies":2,"sticker":null,"visits":83},{"t":"Milhoja de papa con suero costeño","marca":"klarens","creador":"juan-food-time","fecha":"2026-12-03","f":"3 dic","v":69554,"alcance":61008,"alcance_estimado":null,"inter":430,"replies":17,"sticker":83,"visits":436},{"t":"Historia con bolsa de Klarens","marca":"klarens","creador":"juan-food-time","fecha":"2026-12-22","f":"22 dic","v":22571,"alcance":19632,"alcance_estimado":null,"inter":129,"replies":5,"sticker":48,"visits":153}],"kpi":null}},"conv":{"todo":{"n":1547,"duda_fuera":36,"otros":344,"citas":[{"tema":"Elogio a la marca","texto":"Ese suero de klarens es delicioso 😋 lo digo yo que odiaba el suero costeño","me_gusta":9,"pieza":"20 almuerzos que parecen fat pero son fit","red":"ig"},{"tema":"Quieren comprarla hecha","texto":"Y esa torta de buñuelo porque no la veo en Rappi pues 🤔🫠😂","me_gusta":532,"pieza":"Torta de buñuelo y natilla","red":"ig"},{"tema":"Ya la prepararon","texto":"La hice!!! 🙌 es deliciosa, háganla enserio no se arrepientén!!! 👏👏👏","me_gusta":94,"pieza":"Torta de buñuelo y natilla","red":"ig"}],"temas":[{"k":"antojo","label":"Antojo y elogio a la receta","n":544,"share":0.3516483516483517},{"k":"humor","label":"Humor y detalles del video","n":225,"share":0.14544279250161604},{"k":"receta","label":"Preguntas sobre la receta","n":143,"share":0.09243697478991597},{"k":"salud","label":"Calorías y debate sobre si es fit","n":91,"share":0.058823529411764705},{"k":"duda_producto","label":"Qué es el suero costeño, dónde se consigue o con qué reemplazarlo","n":77,"share":0.049773755656108594},{"k":"dinamica","label":"Dinámica de emojis de las historias","n":47,"share":0.030381383322559793},{"k":"marca","label":"Elogios al suero y a KLAREN'S","n":43,"share":0.027795733678086618},{"k":"critica","label":"Prefieren otro suero o no les gusta este","n":15,"share":0.009696186166774402},{"k":"cocino","label":"Ya la prepararon","n":10,"share":0.006464124111182934},{"k":"compra","label":"Quieren comprar el plato ya hecho","n":8,"share":0.005171299288946348}]}},"textos":{"todo":{"titular":"Casi *15 millones* de visualizaciones","bajada":"Seis contenidos principales, nueve historias y siete Shorts de bonificación llevaron el suero costeño de KLAREN'S a recetas que la gente guardó 316.832 veces.","canales":"Instagram y Facebook concentraron el 58 % de las visualizaciones y TikTok el 33 %.","estrellas":"20 almuerzos fit y la torta de buñuelo y natilla reunieron el 58 % de todas las visualizaciones.","youtube":"Siete Shorts que no estaban en el paquete y que sumaron 546 mil visualizaciones a la campaña.","historias":"Nueve historias, con 1.814 toques en stickers.","detalle":"Los siete contenidos, de mayor a menor número de visualizaciones, con todos sus canales.","comentarios":{"intro":"Leímos y clasificamos 1.547 comentarios de Instagram y TikTok en los seis contenidos principales. La receta antoja, y el suero despierta curiosidad.","puntos":[{"t":"77 comentarios preguntan por el suero costeño","d":"Qué es, dónde se consigue o con qué reemplazarlo. Al menos 36 vienen de personas que dicen estar fuera de Colombia: España, México, Estados Unidos, Argentina, Perú, Ecuador y Costa Rica, entre otros."},{"t":"La torta de buñuelo creó ganas de comprar","d":"El comentario que pregunta por qué no está en Rappi recibió 532 me gusta."},{"t":"El humor hace conversación","d":"El tenedor doblado, el celular en la nevera y los «550 segundos» reunieron 225 comentarios y las mayores reacciones."},{"t":"43 elogios al suero frente a 15 críticas","d":"La mayoría de quienes hablan de la marca la recomiendan. Los demás prefieren otro suero o cuestionan que sea el tradicional."},{"t":"El debate sobre si es fit pesa","d":"91 comentarios hablan de calorías, sodio o grasa, sobre todo en 20 almuerzos fit."}]},"aprendizajes_intro":"Lo que esta campaña enseña sobre qué contenido le funciona a KLAREN'S.","aprendizajes":[{"t":"Las recetas para guardar ganan","d":"20 almuerzos fit sumó 168.815 guardados, más de la mitad de toda la campaña. Una receta útil sigue trabajando después de publicada."},{"t":"La temporada multiplica","d":"La torta de buñuelo y natilla llegó a 3,99 M de visualizaciones en dos semanas. Unir el suero a una tradición colombiana abre conversación."},{"t":"Cocinar rinde más que mostrar la planta","d":"El video de fabricación tuvo 568 mil visualizaciones y 801 guardados. En cambio, reunió muchos de los elogios directos a la marca."},{"t":"Falta explicar el producto","d":"Decir en cada receta qué es el suero, dónde comprarlo y qué usar si no se consigue responde la duda de producto más repetida."}]}},"corte":"2026-12-28","corte_base":"2026-12-26","unidad_historias":"historias","tabs":[{"id":"resumen","label":"Resumen"},{"id":"detalle","label":"Contenidos y detalle"}]};
 const nf=new Intl.NumberFormat('es-CO');
-const short=v=>v>=1e6?(v/1e6).toLocaleString('es-CO',{minimumFractionDigits:2,maximumFractionDigits:2})+' M':v>=1e4?Math.round(v/1e3).toLocaleString('es-CO')+' K':nf.format(Math.round(v));
-const pct=(v,d=1)=>(v*100).toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d})+' %';
+const n=v=>v==null?'—':nf.format(Math.round(v));
+const short=v=>v==null?'—':v>=1e6?(v/1e6).toLocaleString('es-CO',{minimumFractionDigits:2,maximumFractionDigits:2})+' M':v>=1e4?Math.round(v/1e3).toLocaleString('es-CO')+' mil':n(v);
+const pct=(v,d=0)=>(v*100).toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d})+' %';
 const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const fechaLarga=iso=>{const [y,m,d]=String(iso).split('-').map(Number);return `${d} de ${MESES[m-1]} de ${y}`;};
-const pctAuto=v=>pct(v,v>=.1?0:1);
+const fecha=iso=>{const [y,m,d]=iso.split('-').map(Number);return `${d} de ${MESES[m-1]} de ${y}`;};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const LVL={alta:'Alta',media:'Media',baja:'Baja'};
-const NET={ig:'Instagram',tt:'TikTok',fb:'Facebook'};
-const IC={
- eye:'<path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="currentColor"/>',
- users:'<circle cx="6" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 14c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4M11 3.2a2.4 2.4 0 010 4.6M12.5 10.3c1.3.5 2 1.8 2 3.7" fill="none" stroke="currentColor" stroke-width="1.5"/>',
- heart:'<path d="M8 14S1.5 10 1.5 5.6A3.3 3.3 0 018 4a3.3 3.3 0 016.5 1.6C14.5 10 8 14 8 14z" fill="none" stroke="currentColor" stroke-width="1.5"/>',
- rate:'<path d="M2 13L6 8l3 3 5-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
- plus:'<circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v6M5 8h6" stroke="currentColor" stroke-width="1.5"/>',
- save:'<path d="M4 1.8h8v12.4L8 11l-4 3.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
- tap:'<path d="M6 7V3a1.3 1.3 0 012.6 0v4l3.4.8a1.5 1.5 0 011.1 1.7L12.5 14H6.8L3.6 10a1.2 1.2 0 011.8-1.5L6 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>',
- ig:'<rect x="1.5" y="1.5" width="13" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="11.9" cy="4.1" r=".9" fill="currentColor"/>',
- fb:'<path d="M9.2 15V8.6h2.1l.3-2.5H9.2V4.5c0-.7.2-1.2 1.2-1.2h1.3V1.1c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H4.5v2.5h2.1V15z" fill="currentColor"/>',
- tt:'<path d="M8.6 1.5h2.3c.2 1.4 1.2 2.4 2.6 2.6v2.3c-1 0-1.9-.3-2.6-.8v4.6a3.6 3.6 0 11-3.6-3.6c.2 0 .4 0 .6.1v2.3a1.4 1.4 0 10.7 1.2z" fill="currentColor"/>',
- grid:'<rect x="1" y="1" width="6" height="6" rx="1" fill="currentColor"/><rect x="9" y="1" width="6" height="6" rx="1" fill="currentColor"/><rect x="1" y="9" width="6" height="6" rx="1" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor"/>'
-};
-const svg=k=>`<svg viewBox="0 0 16 16" aria-hidden="true">${IC[k]}</svg>`;
-const kpi=(k,v,d,ic,hi)=>`<article class="card kpi${hi?' hi':''}"><div class="row"><span class="k">${k}</span><span class="ic">${svg(ic)}</span></div><span class="v num">${v}</span><span class="d">${d}</span></article>`;
-const pill=l=>`<span class="pill ${l}">${LVL[l]}</span>`;
-const lvl=er=>er>=.10?'alta':er<.06?'baja':'media';
+const RED={ig:'Instagram y Facebook',tt:'TikTok',st:'Historias',yt:'YouTube Shorts'};
+const T=D.textos,CR=Object.fromEntries(D.creadores.map(c=>[c.id,c.nombre])),MK=Object.fromEntries(D.marcas.map(m=>[m.id,m]));
+const sh=(t,p)=>`<div class="sec-t"><h2>${esc(t)}</h2>${p?`<p>${esc(p)}</p>`:''}</div>`;
+const nota=t=>t?`<p class="callout">${esc(t)}</p>`:'';
+const cab=()=>`<div class="title"><h1>${D.creadores.map(c=>c.avatar?`<img class="tavatar" src="../${esc(c.avatar)}" alt="">`:'').join('')}<span class="jft">${esc(D.titulo)}</span><span class="x">×</span>${D.marcas.map(m=>`<img class="tlogo" src="../${esc(m.logo)}" alt="${esc(m.nombre)}">`).join('')}</h1></div>`;
 
-function header(){
-  return `<div class="title"><h1>${D.creador.avatar?`<img class="tavatar" src="../${esc(D.creador.avatar)}" alt="">`:''}<span class="jft">${esc(D.creador.nombre)}</span><span class="x">×</span><img class="tlogo" src="../${esc(D.marca.logo)}" alt="${esc(D.marca.nombre)}"></h1></div>`;
+function impacto(k){
+  const V=D.vistas[k],X=T[k];
+  const c=[['Visualizaciones',n(V.v)],V.alcance_completo?['Alcance sumado',n(V.alcance)]:['Alcance de los reels',n(V.redes.find(r=>r.red==='ig').alcance)],['Interacciones',n(V.i)],['Guardados',n(V.saves)],['Compartidos',n(V.shares)],['Publicaciones',n(V.n)]];
+  return `<section class="card hero"><div><h2>${esc(X.titular).replace(/\*(.+?)\*/g,'<em>$1</em>')}</h2><p>${esc(X.bajada)}</p></div><dl>${c.map(([a,b])=>`<div><dt>${a}</dt><dd class="num">${b}</dd></div>`).join('')}</dl></section>`;
 }
-const LEGAL=`<div class="legal">
-  <p><strong>© ${new Date().getFullYear()} Datalítica Colombia S.A.S.</strong> · NIT 901.957.313-6 · Todos los derechos reservados. Reporte confidencial preparado para CreatorsWay y ${esc(D.marca.nombre)}; su reproducción o distribución sin autorización está prohibida (Ley 23 de 1982).</p>
-  <nav aria-label="Información legal"><a href="../legal/terminos.html">Términos y condiciones de uso</a><a href="../legal/datos-personales.html">Política de tratamiento de datos personales</a><a href="../legal/datos-personales.html#aviso">Aviso de privacidad</a><a href="../legal/datos-personales.html#cookies">Cookies</a><a href="mailto:comercial@datalitica.com.co">comercial@datalitica.com.co</a></nav>
-</div>`;
-const footer=()=>`<footer class="foot"><div class="foot-top"><span>Fuente: informe del creador (Instagram Insights y TikTok Studio), con visualizaciones, me gusta, comentarios y compartidos de Instagram, TikTok y Facebook actualizados a las cifras públicas${D.publicasCapturado?' al '+fechaLarga(D.publicasCapturado):''}; alcance, guardados y audiencia tal como vienen en el informe; comentarios públicos de las publicaciones.</span><img src="../assets/logo-creatorsway-negro.png" alt="CreatorsWay"></div>${LEGAL}</footer>`;
-const tabhead=(k,s)=>`<div class="tabhead"><span class="pbadge ${k}">${svg(k)}</span><h2>${NET[k]}</h2><span class="s">${s}</span></div>`;
-const legend=ks=>`<div class="legend">${ks.map(k=>`<span><i class="${k}" style="background:var(--${k})"></i>${NET[k]}</span>`).join('')}</div>`;
-const insight=(t,b)=>`<p class="callout">${t?`<b>${t}:</b> `:''}${b}</p>`;
-const sh=(t,p)=>`<div class="sec-t"><h2>${t}</h2>${p?`<p>${p}</p>`:''}</div>`;
-const dec=(v,d=1)=>v.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
-
-/* barras de visualizaciones por pieza: una o las dos redes */
-function piecesChart(ks){
-  const P=D.pieces,max=Math.max(...P.flatMap(p=>ks.map(k=>p[k].v)));
-  const bar=(k,o)=>`<div class="b" tabindex="0" data-tip="${NET[k]}: ${nf.format(o.v)} visualizaciones, ${nf.format(o.i)} interacciones, ${nf.format(o.s)} guardados"><div class="track"><div class="fill ${k}" style="width:${(o.v/max*100).toFixed(1)}%"></div></div><span class="num">${short(o.v)}</span></div>`;
-  const soloFb=ks.length===1&&ks[0]==='fb';
-  return `<div class="chart" id="chart">${P.map(p=>{const er=ks.length>1?p.er:p[ks[0]].er,l=ks.length>1?p.lvl:lvl(er);
-    const href=(ks.length>1?p.ig.url:p[ks[0]].url)||'';
-    const th=p.img?`<a class="thumb" href="${esc(href)}" target="_blank" rel="noopener" aria-label="Ver ${esc(p.s)}"><img src="../${esc(p.img)}" alt="" loading="eager"></a>`:'';
-    return `<div class="crow"><div class="cname">${th}<div><strong>${esc(p.t)}</strong><span>${p.f}${p.collab?', con '+esc(p.collab):''}</span></div></div><div class="bars">${ks.map(k=>bar(k,p[k])).join('')}</div><div class="er"><span class="v num">${pct(er)}</span>${soloFb?'':pill(l)}</div></div>`;}).join('')}<div class="tip" id="tip" hidden></div></div>`;
+function canales(k){
+  const V=D.vistas[k];
+  return sh('Dónde se vio la campaña',T[k].canales)+`<section class="card"><div class="sbar split" role="img" aria-label="Reparto de las visualizaciones por canal">${V.redes.map(r=>`<div class="${r.red}" style="width:${r.v/V.v*100}%"></div>`).join('')}</div>
+  <div class="canal">${V.redes.map(r=>`<div><span class="nm"><i class="dot" style="background:var(--${r.red})"></i>${RED[r.red]}</span><b class="num">${short(r.v)}</b><span>${pct(r.v/V.v)} de las visualizaciones · ${r.n} ${r.red==='st'?D.unidad_historias:r.red==='yt'?'Shorts':r.red==='ig'?'reels':'videos'}</span><span>${r.n_alcance===r.n?`${short(r.alcance)} de alcance`:r.n_alcance?`${short(r.alcance)} de alcance en ${r.n_alcance} de ${r.n}`:'Sin dato de alcance'}</span></div>`).join('')}</div></section>`;
 }
-
-/* ---------- conversación (comentarios) ---------- */
-const NETL={ig:'Instagram',tt:'TikTok',fb:'Facebook'};
-const temaBars=(temas,color)=>{const mx=Math.max(...temas.map(t=>t.share));
-  return `<div class="share">${temas.map(t=>`<div class="srow"><div class="t"><b>${esc(t.label)}</b><span class="num">${nf.format(t.n)} · ${pct(t.share,0)}</span></div><div class="sbar" style="background:var(--pista)"><div style="width:${t.share/mx*100}%;background:${color}"></div></div></div>`).join('')}</div>`;};
-const tonoBars=t=>{const rows=[['Positivos',t.positivo,'var(--sube)'],['Negativos',t.negativo,'var(--baja)'],['Dudas: qué es, dónde se consigue, con qué reemplazarlo',t.duda,'#9A9A95']];const mx=Math.max(...rows.map(r=>r[1]));
-  return `<div class="share">${rows.map(r=>`<div class="srow"><div class="t"><b>${r[0]}</b><span class="num">${nf.format(r[1])}</span></div><div class="sbar" style="background:var(--pista)"><div style="width:${r[1]/mx*100}%;background:${r[2]}"></div></div></div>`).join('')}</div>`;};
-function convResumen(){
-  const C=D.conv;if(!C)return '';const T=C.tono,th=Object.fromEntries(C.temas.map(t=>[t.k,t]));
-  const quotes=C.destacados.map(q=>`<figure class="card quote"><span class="qt">${esc(q.tema)}</span><blockquote>“${esc(q.texto)}”</blockquote><figcaption class="num">${nf.format(q.me_gusta)} me gusta · ${NETL[q.red]} · ${esc(q.pieza)}</figcaption></figure>`).join('');
-  return sh('Lo que dice la gente',`Leímos ${nf.format(C.n)} comentarios de las ${D.pieces.length*D.netList.length} publicaciones (el ${pct(C.coverage,0)} de los que reportan las plataformas) y los clasificamos por tema.`)+
-  `<div class="duo">
-    <section class="card"><div class="card-h"><div><h2>Temas de la conversación</h2><p>Comentarios y respuestas, por tema principal</p></div></div>${temaBars(C.temas,'#000')}
-      ${insight('',`${pct(th.antojo.share,0)} es antojo y elogio, y otro ${pct(th.humor.share,0)} reacciona a los detalles del video, como el tenedor o el celular en la nevera: esos comentarios son los que más me gusta reciben. El ${pct(C.fit_top_share,0)} del debate sobre si la comida es fit se dio en ${esc(C.fit_top_piece)}.`)}</section>
-    <section class="card"><div class="card-h"><div><h2>El suero y ${esc(D.marca.nombre)}</h2><p>${nf.format(T.positivo+T.negativo+T.duda+T.neutro)} comentarios que hablan del suero o de la marca</p></div></div>${tonoBars(T)}
-      ${insight(`${C.opinion_pos>=.6?'2 de cada 3':pct(C.opinion_pos,0)} opiniones son positivas`,`de las ${T.negativo} críticas, ${T.neg_autenticidad} cuestionan que sea suero costeño auténtico y ${T.neg_salud} señalan los sellos de advertencia. ${esc(C.marca_top_piece)} fue la pieza con más conversación de marca: el ${pct(C.marca_top_share,0)} de sus comentarios habla del suero.`)}
-      <p class="callout"><b>${nf.format(T.duda)} dudas sobre el producto:</b> ${nf.format(T.duda_fuera)} vienen de fuera de Colombia y preguntan qué es el suero costeño o con qué reemplazarlo.</p></section>
-  </div>
-  <section class="quotes" aria-label="Comentarios destacados">${quotes}</section>`;
+function meta(k){
+  const K=D.vistas[k].kpi;if(!K)return '';
+  const mx=Math.max(...K.filas.map(f=>Math.max(f.alcance,f.meta)))*1.04;
+  return sh('Alcance frente a la meta',T[k].meta)+`<section class="card kp">${K.filas.map(f=>`<div><div class="t"><b>${esc(CR[f.creador])}${D.marcas.length>1&&k==='todo'?' · '+esc(MK[f.marca].nombre):''}</b><span class="num"><b>${pct(f.pct,1)}</b> · ${n(f.alcance)} de ${n(f.meta)}</span></div><div class="meta"><i style="width:${(f.alcance-f.estimado)/mx*100}%"></i>${f.estimado?`<i class="es" style="left:${(f.alcance-f.estimado)/mx*100}%;width:${f.estimado/mx*100}%"></i>`:''}<u style="left:${f.meta/mx*100}%"></u></div>${f.estimado?`<small>${n(f.estimado)} de este alcance (zona rayada) es estimado: dos historias del 17 de mayo no muestran el dato en el panel. Sin esa parte, el resultado es ${pct(f.pct_observado,1)}.</small>`:''}</div>`).join('')}
+  <small>La línea naranja marca la meta de los tres meses. El alcance suma cada publicación; una persona puede contarse en varias.</small></section>`;
 }
-function convRed(k){
-  const C=D.conv;if(!C||!C.redes[k])return '';const R=C.redes[k],o=k==='tt'?'ig':k==='ig'?'tt':'ig',O=C.redes[o];
-  const so=Object.fromEntries(O.temas.map(t=>[t.k,t.share]));
-  const mas=R.temas.filter(t=>!['otros','etiqueta'].includes(t.k)).map(t=>({...t,d:t.share-(so[t.k]||0)})).sort((a,b)=>b.d-a.d).filter(t=>t.d>0.02).slice(0,2);
-  const T=R.tono,opin=(T.positivo||0)+(T.negativo||0);
-  const txt=mas.length?`Frente a ${NETL[o]}, aquí hay más ${mas.map(t=>`${t.label.toLowerCase()} (${pct(t.share,0)} contra ${pct(so[t.k]||0,0)})`).join(' y ')}.`:'';
-  return sh(`Conversación en ${NETL[k]}`,`${nf.format(R.n)} comentarios leídos de ${nf.format(R.total)} que reporta la plataforma.`)+
-  `<section class="card"><div class="duo inner">
-    <div><div class="card-h"><div><h2>Temas</h2></div></div>${temaBars(R.temas,`var(--${k})`)}</div>
-    <div><div class="card-h"><div><h2>El suero y ${esc(D.marca.nombre)}</h2></div></div>${tonoBars({positivo:T.positivo||0,negativo:T.negativo||0,duda:T.duda||0})}</div>
-  </div>${insight('',`${txt} Sobre la marca: ${T.positivo||0} opiniones positivas y ${T.negativo||0} negativas${opin?` (${pct((T.positivo||0)/opin,0)} positivas)`:''}, y ${T.duda||0} dudas sobre el producto.`)}</section>`;
+function estrellas(k){
+  const V=D.vistas[k],P=V.contenidos.filter(c=>c.v).slice(0,3);
+  return sh('Los contenidos que más rindieron',T[k].estrellas)+`<section class="stars">${P.map(c=>`<a class="card star" href="${esc((c.redes.find(r=>r.red==='ig')||c.redes[0]).url)}" target="_blank" rel="noopener"><div class="ph">${c.img?`<img src="../${esc(c.img)}" alt="">`:''}</div><div class="tx"><h3>${esc(c.t)}</h3><span class="v num">${short(c.v)}</span><small>visualizaciones, ${pct(c.v/V.v)} del total${k==='todo'&&D.marcas.length>1?` · ${esc(MK[c.marca].nombre)}`:''}</small><small><b>${n(c.saves)}</b> guardados<br><b>${n(c.shares)}</b> compartidos</small></div></a>`).join('')}</section>`;
 }
-
-/* ---------- resumen ---------- */
-function vResumen(){
-  const T=D.totals,P=D.pieces,I=D.insights,N=D.nets;
-  const kpiI=(k,v,d,ic,ins,hi)=>`<article class="card kpi${hi?' hi':''}"><div class="row"><span class="k">${k}</span><span class="ic">${svg(ic)}</span></div><span class="v num">${v}</span><span class="d">${d}</span><p class="ins">${ins}</p></article>`;
-  const share=D.share.map(s=>{const ks=Object.keys(s.vals),tot=ks.reduce((a,k)=>a+s.vals[k],0);
-    return `<div class="srow"><div class="t"><b>${s.k}${ks.length<D.netList.length?' <span class="aprox">(sin Facebook)</span>':''}</b><span class="num">${ks.map(k=>Math.round(s.vals[k]/tot*100)+' %').join(' · ')}</span></div><div class="sbar">${ks.map(k=>`<div class="${k}" style="width:${s.vals[k]/tot*100}%"></div>`).join('')}</div></div>`;}).join('');
-  let det='';
-  P.forEach(p=>D.netList.forEach((k,j)=>{const o=p[k],fb=k==='fb';det+=`<tr class="${p.best?'hl':''}"><td>${j?'':`<strong>${esc(p.t)}</strong>`}</td><td class="l"><span class="dot ${k}" style="background:var(--${k})"></span>${NET[k]}</td><td class="num">${nf.format(o.v)}</td><td class="num">${fb?'—':nf.format(o.r)}</td><td class="num">${nf.format(o.i)}${o.likes_aprox?'<span class="aprox">≈</span>':''}</td><td class="num">${fb?'—':pct(o.er)}</td><td class="num">${fb?'—':nf.format(o.s)}</td></tr>`;}));
-  const ttw=I.tt_wins_er_pieces;
-  return header()+
-  sh('La campaña en cifras','Qué tanto se vio el contenido, cuánta gente lo vio y cómo reaccionó. Debajo de cada cifra, lo que significa.')+
-  `<section class="kpis" aria-label="Resumen de la campaña">${
-    kpiI('Visualizaciones',short(T.views_all),`Instagram, TikTok y Facebook, e historias`,'eye',`<b>${short(I.fb_views)}</b> llegaron por Facebook: el ${pct(I.fb_share_meta,0)} de lo que se vio en Meta.`,1)+
-    kpiI('Alcance',short(T.reach_all),'Instagram y TikTok, sumado por pieza (Facebook no lo publica)','users',`TikTok aportó el <b>${pct(I.tt_reach_share,0)}</b> del alcance de las recetas.`)+
-    kpiI('Interacciones',nf.format(T.inter_all),'Me gusta, comentarios, compartidos y guardados en las 3 redes','heart',`En Instagram y TikTok, <b>${pct(T.saves_share_inter,0)}</b> fueron guardados: la gente se lleva la receta.`)+
-    kpiI('Tasa de interacción',pct(T.er),'Interacciones ÷ alcance, Instagram y TikTok','rate',`Por cada 100 cuentas alcanzadas hubo <b>${Math.round(I.inter_per_100)} interacciones</b>.`)+
-    kpiI('Seguidores nuevos',nf.format(T.newf_ig),'En Instagram','plus',`El <b>${pct(I.newf_best_share,0)}</b> llegó con ${esc(I.newf_best_piece)}.`)}</section>
-  ${sh('Pieza por pieza y red por red','Cuál receta funcionó mejor y qué aportó cada plataforma.')}
-  <div class="duo">
-    <section class="card"><div class="card-h"><div><h2>Visualizaciones por pieza</h2><p>A la derecha, la tasa de interacción de cada receta en Instagram y TikTok.</p></div>${legend(D.netList)}</div>${piecesChart(D.netList)}
-      ${insight('',`${esc(I.top_piece)} tuvo ${dec(I.top_vs_second)} veces las visualizaciones de ${esc(I.second_piece)}, la segunda pieza. ${esc(I.low_piece)} fue la de menos visualizaciones${I.low_is_last_in_both?' en todas las redes':''}: el formato de receta útil supera al video de proceso.`)}</section>
-    <section class="card"><div class="card-h"><div><h2>Resultados por red</h2><p>Participación de cada red en el total</p></div></div>
-      <div class="share">${legend(D.netList)}${share}</div>
-      ${insight(esc(D.textos.redes.titulo),esc(D.textos.redes.texto))}</section>
-  </div>
-  ${convResumen()}
-  ${sh('Hallazgos','Lo que la marca debería llevarse de esta campaña.')}
-  <section class="finds" aria-label="Hallazgos">${D.hallazgos.map((h,i)=>`<article class="card find${i?'':' hi'}"><span class="v num">${pctAuto(h.v)}</span><h3>${esc(h.titulo)}</h3><p>${esc(h.texto)}</p></article>`).join('')}</section>
-  ${sh('Detalle','Todas las cifras por pieza y por red, para consultar.')}
-  <section class="card"><div class="card-h"><div><h2>Detalle por pieza y red</h2><p>Resaltada, la pieza con mejor resultado. Facebook no publica alcance ni guardados (—); sus reacciones desde 10 mil vienen abreviadas (≈). Alcance, tasa y guardados del total: Instagram y TikTok.</p></div></div>
-    <div class="tbl"><table><thead><tr><th>Pieza</th><th class="l">Red</th><th>Visualizaciones</th><th>Alcance</th><th>Interacciones</th><th>Tasa</th><th>Guardados</th></tr></thead><tbody>${det}</tbody>
-    <tfoot><tr><td>Total</td><td></td><td class="num">${nf.format(T.views)}</td><td class="num">${nf.format(T.reach)}</td><td class="num">${nf.format(T.inter)}</td><td class="num">${pct(T.er)}</td><td class="num">${nf.format(T.saves)}</td></tr></tfoot></table></div>
-    ${insight('',`Instagram tuvo mejor tasa de interacción en ${I.ig_wins_er} de las ${I.n_pieces} piezas${ttw.length?`; TikTok solo ganó en ${ttw.map(esc).join(' y ')}`:''}. TikTok compensa con más alcance: llega a más cuentas, aunque reaccionan menos.`)}</section>
-  ${footer()}`;
+function piezas(k){
+  const V=D.vistas[k],mx=Math.max(...V.contenidos.flatMap(c=>c.redes.map(r=>r.v||0)));
+  return `<section class="card"><div class="card-h"><div><h2>Visualizaciones por contenido</h2><p>Cada contenido con sus publicaciones. A la derecha, el total.</p></div><div class="legend">${V.redes.filter(r=>r.red!=='st').map(r=>`<span><i style="background:var(--${r.red})"></i>${RED[r.red]}</span>`).join('')}</div></div>${V.contenidos.map(c=>`<div class="crow"><div class="cname">${c.img?`<a class="thumb" href="${esc(c.redes[0].url)}" target="_blank" rel="noopener" aria-label="Ver ${esc(c.t)}"><img src="../${esc(c.img)}" alt=""></a>`:''}<div><strong>${esc(c.t)}</strong><span>${c.f||''}${D.creadores.length>1?' · '+esc(CR[c.creador]):''}</span></div></div><div class="bars">${c.redes.map(r=>`<div class="b"><div class="track"><div class="fill ${r.red}" style="width:${(r.v||0)/mx*100}%"></div></div><span class="num">${short(r.v)}</span></div>`).join('')}</div><div class="er"><span class="v num">${short(c.v)}</span></div></div>`).join('')}</section>`;
 }
-
-/* ---------- piezas comunes a las pestañas de red ---------- */
-const kpiN=(k,v,d,ic,ins,hi)=>`<article class="card kpi${hi?' hi':''}"><div class="row"><span class="k">${k}</span><span class="ic">${svg(ic)}</span></div><span class="v num">${v}</span><span class="d">${d}</span><p class="ins">${ins}</p></article>`;
-const pts=v=>dec(Math.abs(v))+' puntos';
-const sec=s=>Math.round(s)+' s';
-
-/* ---------- Instagram ---------- */
-function storiesTable(){
-  const S=D.stories,ST=D.storiesTotal,smax=Math.max(...S.map(s=>s.sticker||0));
-  const st=s=>{if(s.sticker==null) return 'Sin sticker';
-    const bar=`<span class="mini" style="width:${Math.max(3,s.sticker/smax*56)}px${s.brand_sticker==null?';background:#B5B5B0':''}"></span>`;
-    return nf.format(s.sticker)+bar+(s.sticker_handle?`<span class="hand">@${esc(s.sticker_handle)}</span>`:'');};
-  return `<div class="tbl"><table><thead><tr><th>Historia</th><th>Fecha</th><th>Espectadores</th><th>Visualizaciones</th><th>Interacciones</th><th>Toques al sticker</th><th>Visitas al perfil</th><th>Ya seguían</th></tr></thead><tbody>${
-    S.map(s=>`<tr class="${s.top?'hl':''}"><td>${esc(s.name)}</td><td>${s.f}</td><td class="num">${nf.format(s.viewers)}</td><td class="num">${nf.format(s.views)}</td><td class="num">${nf.format(s.inter)}</td><td class="num">${st(s)}</td><td class="num">${nf.format(s.visits)}</td><td class="num">${s.followers==null?'—':pct(s.followers)}</td></tr>`).join('')}</tbody>
-    <tfoot><tr><td>Total</td><td></td><td class="num">${nf.format(ST.viewers)}</td><td class="num">${nf.format(ST.views)}</td><td class="num">${nf.format(ST.inter)}</td><td class="num">${nf.format(ST.sticker)}</td><td class="num">${nf.format(ST.visits)}</td><td></td></tr></tfoot></table></div>`;
+function shorts(k){
+  const Y=D.vistas[k].redes.find(r=>r.red==='yt');if(!Y)return '';
+  const P=D.vistas[k].contenidos.map(c=>({t:c.t,...(c.redes.find(r=>r.red==='yt')||{})})).filter(c=>c.v).sort((a,b)=>b.v-a.v),mx=P[0].v;
+  return sh('YouTube Shorts: valor agregado',T[k].youtube)+`<section class="card"><div class="stories"><div class="sfigs"><div><span class="v num">${n(Y.v)}</span><span>visualizaciones adicionales</span></div><div><span class="v num">${Y.n}</span><span>Shorts bonificados</span></div><div><span class="v num">${n(Y.newf)}</span><span>suscriptores nuevos para el creador</span></div></div><div class="share">${P.map(p=>`<div class="srow"><div class="t"><b><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.t)}</a></b><span class="num">${n(p.v)}</span></div><div class="sbar" style="background:var(--pista)"><div class="yt" style="width:${p.v/mx*100}%"></div></div></div>`).join('')}</div></div></section>`;
 }
-function vInstagram(){
-  const N=D.nets.ig,P=D.pieces,ST=D.storiesTotal,I=D.insIg,E=ST.event,h='@'+esc(D.marca.handle);
-  const mf=Math.max(...P.map(p=>p.ig.newf));
-  const aud=P.map(p=>`<div class="srow"><div class="t"><b>${esc(p.s)}</b><span class="num">${sec(p.ig.watch_s)} · ${nf.format(p.ig.newf)} seguidores</span></div>
-    <div class="sbar" style="background:var(--pista)"><div class="ig" style="width:${p.ig.newf/mf*100}%"></div></div></div>`).join('');
-  const det=P.map(p=>{const o=p.ig;return `<tr class="${p.best?'hl':''}"><td><strong>${esc(p.t)}</strong></td><td class="num">${nf.format(o.v)}</td><td class="num">${nf.format(o.r)}</td><td class="num">${nf.format(o.likes)}</td><td class="num">${nf.format(o.comments)}</td><td class="num">${nf.format(o.shares)}</td><td class="num">${nf.format(o.s)}</td><td class="num">${pct(o.er)}</td><td class="num">${sec(o.watch_s)}</td><td class="num">${nf.format(o.newf)}</td></tr>`;}).join('');
-  return header()+tabhead('ig',`${P.length} reels y ${D.stories.length} historias`)+
-  sh('Instagram en cifras','Resultados de los reels. Debajo de cada cifra, lo que significa.')+
-  `<section class="kpis">${
-    kpiN('Visualizaciones',short(N.v),'De los '+P.length+' reels, solo Instagram','eye',`El <b>${pct(I.top_share_views,0)}</b> vino de ${esc(I.top_piece)}.`,1)+
-    kpiN('Alcance',short(N.r),'Cuentas alcanzadas','users',`Cada cuenta vio los reels <b>${dec(I.views_per_reach)} veces</b> en promedio.`)+
-    kpiN('Interacciones',nf.format(N.i),'Likes, comentarios, compartidos y guardados','heart',`<b>${pct(I.saves_share,0)}</b> fueron guardados.`)+
-    kpiN('Tasa de interacción',pct(N.er),'Interacciones ÷ alcance','rate',`<b>${pts(I.er_diff_pts)} ${I.er_diff_pts>=0?'más':'menos'}</b> que TikTok (${pct(D.nets.tt.er)}).`)+
-    kpiN('Seguidores nuevos',nf.format(N.newf),'Llegaron con los reels','plus',`El <b>${pct(I.newf_top_share,0)}</b> llegó con ${esc(I.newf_top_piece)}.`)}</section>
-  ${sh('Reel por reel','Cuál reel se vio más, cuál generó más interacción y cuál trajo seguidores.')}
-  <div class="duo">
-    <section class="card"><div class="card-h"><div><h2>Visualizaciones por reel</h2><p>A la derecha, la tasa de interacción de cada reel.</p></div></div>${piecesChart(['ig'])}
-      ${insight('',`${I.n_alta} de los ${P.length} reels tuvieron una tasa alta (10 % o más). ${esc(I.low_piece)} se quedó en ${pct(I.low_er)}: el video de proceso no conecta como las recetas.`)}</section>
-    <section class="card"><div class="card-h"><div><h2>Retención y seguidores</h2><p>Segundos de reproducción promedio y seguidores nuevos por reel</p></div></div>
-      <div class="share">${aud}</div>
-      ${insight(`${sec(N.watch_s)} de reproducción promedio`,`${esc(I.watch_best_piece)} fue el reel que más retuvo (${sec(I.watch_best_s)})${I.watch_best_is_newf_best?` y también el que más seguidores trajo: ${nf.format(I.newf_top)} de ${nf.format(N.newf)}`:''}.`)}</section>
-  </div>
-  <section class="card"><div class="card-h"><div><h2>Detalle por reel</h2><p>Compartidos incluye los reposts. Resaltado, el reel con mejor resultado.</p></div></div>
-    <div class="tbl"><table><thead><tr><th>Reel</th><th>Visualizaciones</th><th>Alcance</th><th>Me gusta</th><th>Comentarios</th><th>Compartidos</th><th>Guardados</th><th>Tasa</th><th>Reproducción</th><th>Seguidores</th></tr></thead><tbody>${det}</tbody>
-    <tfoot><tr><td>Total</td><td class="num">${nf.format(N.v)}</td><td class="num">${nf.format(N.r)}</td><td class="num">${nf.format(P.reduce((a,p)=>a+p.ig.likes,0))}</td><td class="num">${nf.format(I.comments)}</td><td class="num">${nf.format(N.shares)}</td><td class="num">${nf.format(N.s)}</td><td class="num">${pct(N.er)}</td><td class="num">${sec(N.watch_s)}</td><td class="num">${nf.format(N.newf)}</td></tr></tfoot></table></div>
-    ${insight('',`Solo ${nf.format(I.comments)} comentarios en los ${P.length} reels (${pct(I.comments_share)} de las interacciones): el público no conversa, guarda y comparte. Es contenido de consulta.`)}</section>
-  ${convRed('ig')}
-  ${sh('Historias',`${D.stories.length} historias de Instagram y su efecto en la cuenta de la marca.`)}
-  <section class="card">
-    <div class="stories"><div class="sfigs"><div><span class="v num">${short(ST.views)}</span><span>visualizaciones en ${D.stories.length} historias</span></div>
-      <div><span class="v num">${nf.format(ST.brand_sticker)}</span><span>toques al sticker de ${h}</span></div>
-      <div><span class="v num">${pct(ST.top_sticker_share,0)}</span><span>de esos toques, en la historia del ${ST.top_f}</span></div>
-      <div><span class="v num">${nf.format(ST.visits)}</span><span>visitas al perfil desde las historias</span></div></div>${storiesTable()}</div>
-    ${insight(esc(D.textos.historias),`la historia del ${ST.top_f} con ${h} generó el ${pct(ST.top_sticker_share,0)} de los toques al sticker de la marca.${E?` Las ${E.n} historias del evento del ${E.f} sumaron ${nf.format(E.views)} visualizaciones, pero ${E.brand_sticker?`solo ${nf.format(E.brand_sticker)} toques`:'ningún toque'} al sticker de ${h}.`:''}`)}</section>
-  ${footer()}`;
+function historias(k){
+  const V=D.vistas[k],H=V.historias;if(!H.length)return '';
+  const rep=H.some(h=>h.replies!=null),al=H.some(h=>h.alcance_estimado);
+  return sh('Historias',T[k].historias)+`<section class="card"><div class="tbl"><table><thead><tr><th>Historia</th><th>Fecha</th><th>Visualizaciones</th><th>Alcance</th><th>Interacciones</th>${rep?'<th>Respuestas</th>':''}<th>Toques al sticker</th></tr></thead><tbody>${H.map(h=>`<tr><td><strong>${esc(h.t)}</strong>${D.creadores.length>1?`<span class="hand">${esc(CR[h.creador])}</span>`:''}</td><td>${h.f}</td><td class="num">${n(h.v)}</td><td class="num">${n(h.alcance)}${h.alcance_estimado?'<span class="aprox">≈</span>':''}</td><td class="num">${n(h.inter)}</td>${rep?`<td class="num">${n(h.replies)}</td>`:''}<td class="num">${n(h.sticker)}</td></tr>`).join('')}</tbody></table></div>${al?nota('≈ Alcance estimado a partir de las visualizaciones.'):''}</section>`;
 }
-
-/* ---------- TikTok ---------- */
-function vTiktok(){
-  const N=D.nets.tt,P=D.pieces,I=D.insTt,ig=D.nets.ig;
-  const aud=P.map(p=>`<div class="srow"><div class="t"><b>${esc(p.s)}</b><span class="num">${pct(p.tt.non_followers,0)} no seguidores · ${pct(p.tt.women,0)} mujeres</span></div>
-    <div class="sbar" style="background:var(--pista)"><div class="tt" style="width:${p.tt.non_followers*100}%"></div></div></div>`).join('');
-  const det=P.map(p=>{const o=p.tt;return `<tr class="${p.best?'hl':''}"><td><strong>${esc(p.t)}</strong></td><td class="num">${sec(o.dur_s)}</td><td class="num">${nf.format(o.v)}</td><td class="num">${nf.format(o.r)}</td><td class="num">${nf.format(o.likes)}</td><td class="num">${nf.format(o.comments)}</td><td class="num">${nf.format(o.shares)}</td><td class="num">${nf.format(o.s)}</td><td class="num">${pct(o.er)}</td><td class="num">${pct(o.non_followers,0)}</td><td class="num">${pct(o.women,0)}</td></tr>`;}).join('');
-  const wins=I.wins_vs_other;
-  return header()+tabhead('tt',`${P.length} videos`)+
-  sh('TikTok en cifras','Resultados de los videos. Debajo de cada cifra, lo que significa.')+
-  `<section class="kpis">${
-    kpiN('Visualizaciones',short(N.v),'De los '+P.length+' videos','eye',`El <b>${pct(I.top_share_views,0)}</b> vino de ${esc(I.top_piece)}.`,1)+
-    kpiN('Alcance',short(N.r),'Total de espectadores','users',`<b>${pct(I.reach_vs_other,0)} más cuentas</b> que Instagram (${short(ig.r)}).`)+
-    kpiN('Interacciones',nf.format(N.i),'Likes, comentarios, compartidos y guardados','heart',`<b>${nf.format(I.inter_vs_other)} más</b> que Instagram, con menos visualizaciones.`)+
-    kpiN('Tasa de interacción',pct(N.er),'Interacciones ÷ alcance','rate',`<b>${pts(I.er_diff_pts)} menos</b> que Instagram (${pct(ig.er)}): llega a más gente, que reacciona menos.`)+
-    kpiN('Público nuevo',pct(N.non_followers,0),'No seguía a '+esc(D.creador.nombre),'plus',`Aun así, el <b>${pct(1-N.new_viewers,0)}</b> ya había visto videos suyos en el último año.`)}</section>
-  ${sh('Video por video','Cuál video se vio más y a quién le llegó cada uno.')}
-  <div class="duo">
-    <section class="card"><div class="card-h"><div><h2>Visualizaciones por video</h2><p>A la derecha, la tasa de interacción de cada video.</p></div></div>${piecesChart(['tt'])}
-      ${insight('',`${I.n_alta} de los ${P.length} videos tuvieron una tasa alta.${wins.length?` TikTok superó la tasa de Instagram solo en ${wins.map(esc).join(' y ')}.`:''}`)}</section>
-    <section class="card"><div class="card-h"><div><h2>Audiencia</h2><p>Porcentaje de espectadores que no seguían a ${esc(D.creador.nombre)}, por video</p></div></div>
-      <div class="share">${aud}</div>
-      ${insight(`${pct(N.women,0)} mujeres y ${pct(N.men,0)} hombres`,`en promedio por video. Las recetas atraen más público femenino: ${pct(I.women_max,0)} en ${esc(I.women_max_piece)} frente a ${pct(I.women_min,0)} en ${esc(I.women_min_piece)}.`)}</section>
-  </div>
-  ${convRed('tt')}
-  <section class="card"><div class="card-h"><div><h2>Detalle por video</h2><p>Resaltado, el video con mejor resultado.</p></div></div>
-    <div class="tbl"><table><thead><tr><th>Video</th><th>Duración</th><th>Visualizaciones</th><th>Alcance</th><th>Me gusta</th><th>Comentarios</th><th>Compartidos</th><th>Guardados</th><th>Tasa</th><th>No seguidores</th><th>Mujeres</th></tr></thead><tbody>${det}</tbody>
-    <tfoot><tr><td>Total</td><td class="num">${sec(N.dur_s)}</td><td class="num">${nf.format(N.v)}</td><td class="num">${nf.format(N.r)}</td><td class="num">${nf.format(P.reduce((a,p)=>a+p.tt.likes,0))}</td><td class="num">${nf.format(I.comments)}</td><td class="num">${nf.format(N.shares)}</td><td class="num">${nf.format(N.s)}</td><td class="num">${pct(N.er)}</td><td class="num">${pct(N.non_followers,0)}</td><td class="num">${pct(N.women,0)}</td></tr></tfoot></table></div>
-    ${insight('',`Los videos duraron entre ${sec(I.dur_min)} y ${sec(I.dur_max)}.${I.shortest_is_top&&I.longest_is_low?` El más corto, ${esc(I.shortest)}, fue el más visto, y el más largo, ${esc(I.longest)}, el menos visto: en TikTok, ir al grano rinde.`:''}`)}</section>
-  ${footer()}`;
+function barras(C){const mx=Math.max(...C.temas.map(t=>t.share));return `<div class="share">${C.temas.map(t=>`<div class="srow"><div class="t"><b>${esc(t.label)}</b><span class="num">${n(t.n)}${C.n>=300?' · '+pct(t.share):''}</span></div><div class="sbar" style="background:var(--pista)"><div style="width:${t.share/mx*100}%;background:#000"></div></div></div>`).join('')}</div>`;}
+function conversacion(k){
+  const C=D.conv[k],X=T[k].comentarios;if(!C||!X)return '';
+  return sh('Qué dijo la audiencia',X.intro)+`<div class="duo"><section class="card"><div class="card-h"><div><h2>De qué hablan los comentarios</h2><p>${n(C.n)} comentarios del público en Instagram y TikTok, por tema${C.otros?`. ${n(C.otros)} no tienen un tema claro`:''}.</p></div></div>${barras(C)}</section>
+  <section class="card"><div class="card-h"><div><h2>Lo que nos dejan</h2></div></div><div class="facts" style="margin-top:0">${X.puntos.map(p=>`<div style="display:block"><b style="white-space:normal">${esc(p.t)}</b><br>${esc(p.d)}</div>`).join('')}</div></section></div>
+  ${C.citas.length?`<section class="quotes" aria-label="Comentarios destacados">${C.citas.map(q=>`<figure class="card quote"><span class="qt">${esc(q.tema)}</span><blockquote>“${esc(q.texto)}”</blockquote><figcaption>${esc(q.pieza)}, ${q.red==='tt'?'TikTok':'Instagram'}${q.me_gusta?` · ${n(q.me_gusta)} me gusta`:''}</figcaption></figure>`).join('')}</section>`:''}`;
 }
-
-
-/* ---------- Facebook ---------- */
-function vFacebook(){
-  const N=D.nets.fb,P=D.pieces,I=D.insFb,ig=D.nets.ig;if(!N)return '';
-  const meta=P.map(p=>{const w=p.ig.v/(p.ig.v+p.fb.v)*100;return `<div class="srow"><div class="t"><b>${esc(p.s)}</b><span class="num">Instagram ${Math.round(w)} % · Facebook ${Math.round(100-w)} %</span></div><div class="sbar"><div class="ig" style="width:${w}%"></div><div class="fb" style="width:${100-w}%"></div></div></div>`;}).join('');
-  const det=P.map(p=>{const o=p.fb;return `<tr class="${p.best?'hl':''}"><td><strong>${esc(p.t)}</strong></td><td class="num">${nf.format(o.v)}</td><td class="num">${nf.format(o.likes)}${o.likes_aprox?'<span class="aprox">≈</span>':''}</td><td class="num">${nf.format(o.comments)}</td><td class="num">${nf.format(o.shares)}</td><td class="num">${nf.format(o.i)}</td><td class="num">${pct(o.er)}</td><td class="l">${o.url?`<a href="${esc(o.url)}" target="_blank" rel="noopener">Ver reel</a>`:''}</td></tr>`;}).join('');
-  return header()+tabhead('fb',`${P.length} reels en la página Juan FoodTime, publicados junto con Instagram`)+
-  sh('Facebook en cifras','Los mismos reels de Instagram, publicados también en Facebook. Debajo de cada cifra, lo que significa.')+
-  `<section class="kpis">${
-    kpiN('Visualizaciones',short(N.v),'De los '+P.length+' reels','eye',`El <b>${pct(I.share_meta,0)}</b> de lo que se vio en Meta llegó por Facebook.`,1)+
-    kpiN('Reacciones',(N.likes_aprox?'≈ ':'')+short(N.likes),'Me gusta y demás reacciones','heart',`Facebook muestra abreviadas las reacciones desde 10 mil, por eso la cifra es aproximada.`)+
-    kpiN('Comentarios',nf.format(N.comments),'En los '+P.length+' reels','users',`Instagram tuvo <b>${nf.format(ig.comments)}</b>: en Facebook la gente mira más de lo que comenta.`)+
-    kpiN('Compartidos',nf.format(N.shares),'Veces compartido','plus',`El <b>${pct(I.shares_share,0)}</b> de las interacciones en Facebook fueron compartidos.`)+
-    kpiN('Interacción por visualización',pct(N.er),'Interacciones ÷ visualizaciones','rate',`Instagram, medido igual, tiene <b>${pct(I.ig_er_views)}</b>. Facebook no publica alcance.`)}</section>
-  ${sh('Reel por reel','Cuánto se vio cada reel en Facebook y cuánto pesó frente a Instagram.')}
-  <div class="duo">
-    <section class="card"><div class="card-h"><div><h2>Visualizaciones por reel</h2><p>A la derecha, interacciones ÷ visualizaciones de cada reel.</p></div></div>${piecesChart(['fb'])}
-      ${insight('',`${esc(I.top_piece)} reunió el ${pct(I.top_share_views,0)} de las visualizaciones en Facebook.`)}</section>
-    <section class="card"><div class="card-h"><div><h2>Facebook frente a Instagram</h2><p>Reparto de las visualizaciones de cada reel en Meta</p></div></div>
-      <div class="share">${legend(['ig','fb'])}${meta}</div>
-      ${insight('',I.over_ig.length?`En ${I.over_ig.map(esc).join(' y ')}, Facebook superó a Instagram: el ${pct(I.top_meta_share,0)} de sus visualizaciones en Meta llegó por Facebook.`:`Instagram superó a Facebook en todos los reels.`)}</section>
-  </div>
-  ${convRed('fb')}
-  <section class="card"><div class="card-h"><div><h2>Detalle por reel</h2><p>≈ cifra abreviada por Facebook. Interacciones = reacciones + comentarios + compartidos.</p></div></div>
-    <div class="tbl"><table><thead><tr><th>Reel</th><th>Visualizaciones</th><th>Reacciones</th><th>Comentarios</th><th>Compartidos</th><th>Interacciones</th><th>Interacción por visualización</th><th class="l">Enlace</th></tr></thead><tbody>${det}</tbody>
-    <tfoot><tr><td>Total</td><td class="num">${nf.format(N.v)}</td><td class="num">${nf.format(N.likes)}</td><td class="num">${nf.format(N.comments)}</td><td class="num">${nf.format(N.shares)}</td><td class="num">${nf.format(N.i)}</td><td class="num">${pct(N.er)}</td><td></td></tr></tfoot></table></div></section>
-  ${footer()}`;
+const aprendizajes=k=>sh('Aprendizajes y oportunidades',T[k].aprendizajes_intro)+`<section class="learn">${T[k].aprendizajes.map(a=>`<article class="card"><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p></article>`).join('')}</section>`;
+function detalle(k){
+  const V=D.vistas[k];
+  return sh('Detalle por publicación','Todas las cifras de cada publicación, para consultar.')+`<section class="card"><div class="tbl"><table><thead><tr><th>Contenido</th><th class="l">Canal</th><th>Visualizaciones</th><th>Alcance</th><th>Me gusta</th><th>Comentarios</th><th>Compartidos</th><th>Guardados</th><th class="l">Enlace</th></tr></thead><tbody>${V.contenidos.map(c=>c.redes.map((r,j)=>`<tr><td>${j?'':`<strong>${esc(c.t)}</strong>`}</td><td class="l"><span class="dot" style="background:var(--${r.red})"></span>${RED[r.red]}</td><td class="num">${n(r.v)}</td><td class="num">${n(r.alcance)}</td><td class="num">${n(r.likes)}</td><td class="num">${n(r.comments)}</td><td class="num">${n(r.shares)}</td><td class="num">${n(r.saves)}</td><td class="l">${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">Ver</a>`:''}</td></tr>`).join('')).join('')}</tbody></table></div>${nota('— significa que la plataforma no muestra el dato. Las visualizaciones de los reels incluyen Facebook.')}</section>`;
 }
-
-/* ---------- navegación ---------- */
-const TABS=[{id:'resumen',label:'Resumen',icon:'grid'},{id:'instagram',label:'Instagram',icon:'ig'},{id:'tiktok',label:'TikTok',icon:'tt'},{id:'facebook',label:'Facebook',icon:'fb'}].filter(t=>D.tabs.includes(t.id));
-window.REPORT_TABS=TABS.map(t=>t.id);
-document.getElementById('nav').innerHTML=TABS.map(t=>`<button type="button" id="tab-${t.id}" data-tab="${t.id}">${t.icon?svg(t.icon):''}${esc(t.label)}</button>`).join('');
-document.getElementById('period').textContent=D.periodo;
-document.title=`Reporte de contenido · ${D.creador.nombre} × ${D.marca.nombre}`;
-
-function bindTips(){
-  const chart=document.getElementById('chart'),tip=document.getElementById('tip');if(!chart)return;
-  const show=el=>{const r=el.getBoundingClientRect(),pr=chart.getBoundingClientRect();tip.textContent=el.dataset.tip;tip.hidden=false;
-    tip.style.left=Math.max(0,Math.min(r.left-pr.left,pr.width-tip.offsetWidth))+'px';tip.style.top=(r.top-pr.top-tip.offsetHeight-6)+'px';};
-  chart.querySelectorAll('.b').forEach(b=>{b.addEventListener('mouseenter',()=>show(b));b.addEventListener('focus',()=>show(b));b.addEventListener('mouseleave',()=>tip.hidden=true);b.addEventListener('blur',()=>tip.hidden=true);});
+function marcas(){
+  return sh('Dos marcas, dos lecturas','Cada marca tiene su propia sección, con sus cifras, sus contenidos y sus aprendizajes.')+`<section class="marcas">${D.marcas.map(m=>{const V=D.vistas[m.id];return `<article class="card marca"><img src="../${esc(m.logo)}" alt="${esc(m.nombre)}"><span class="big num">${pct(V.kpi.pct,1)}</span><p>de la meta de alcance: ${n(V.kpi.alcance)} de ${n(V.kpi.meta)}.</p><p>${esc(T[m.id].resumen)}</p><button class="btn" type="button" data-go="${m.id}">Ver ${esc(m.nombre)}</button></article>`;}).join('')}</section>`;
 }
+const pie=()=>`<footer class="foot"><div class="foot-top"><span>Fuente: base consolidada de CreatorsWay con los paneles de los creadores (corte ${fecha(D.corte_base)}) y cifras públicas leídas por Datalítica el ${fecha(D.corte)}; entre las dos se usa la mayor. Las visualizaciones incluyen reproducciones repetidas y algunas cifras vienen redondeadas por la plataforma. El alcance suma cada publicación y no equivale a personas únicas. Interacciones: me gusta, comentarios, compartidos y guardados, más las de las historias${D.vistas.todo.redes.some(r=>r.red==='yt')?'; no incluyen YouTube':''}.</span><img src="../assets/logo-creatorsway-negro.png" alt="CreatorsWay"></div>
+<div class="legal"><p><strong>© ${new Date().getFullYear()} Datalítica Colombia S.A.S.</strong> · NIT 901.957.313-6 · Todos los derechos reservados. Reporte confidencial preparado para CreatorsWay y ${D.marcas.map(m=>esc(m.nombre)).join(' y ')}; su reproducción o distribución sin autorización está prohibida (Ley 23 de 1982).</p><nav aria-label="Información legal"><a href="../legal/terminos.html">Términos y condiciones de uso</a><a href="../legal/datos-personales.html">Política de tratamiento de datos personales</a><a href="../legal/datos-personales.html#aviso">Aviso de privacidad</a><a href="../legal/datos-personales.html#cookies">Cookies</a><a href="mailto:comercial@datalitica.com.co">comercial@datalitica.com.co</a></nav></div></footer>`;
+const VISTAS={
+  resumen:()=>D.marcas.length>1?impacto('todo')+marcas()+meta('todo')+canales('todo')+estrellas('todo'):impacto('todo')+canales('todo')+estrellas('todo')+conversacion('todo')+shorts('todo')+aprendizajes('todo'),
+  detalle:()=>sh('Todos los contenidos',T.todo.detalle)+piezas('todo')+historias('todo')+detalle('todo')};
+D.marcas.length>1&&D.marcas.forEach(m=>VISTAS[m.id]=()=>impacto(m.id)+meta(m.id)+canales(m.id)+estrellas(m.id)+piezas(m.id)+conversacion(m.id)+historias(m.id)+aprendizajes(m.id)+detalle(m.id));
+window.REPORT_TABS=D.tabs.map(t=>t.id);
+document.getElementById('nav').innerHTML=D.tabs.map(t=>`<button type="button" id="tab-${t.id}" data-go="${t.id}">${esc(t.label)}</button>`).join('');
+document.getElementById('period').textContent=D.periodo.texto;
+document.title=`Informe de cierre 2026 · ${D.titulo} × ${D.marcas.map(m=>m.nombre).join(' y ')}`;
 function go(id){
   if(!window.REPORT_TABS.includes(id)) id='resumen';
-  document.getElementById('view').innerHTML=id==='instagram'?vInstagram():id==='tiktok'?vTiktok():id==='facebook'?vFacebook():vResumen();
-  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
-  document.getElementById('pdf').href=`${D.pdfBase||'pdf'}/${id}.pdf`;
-  bindTips();
+  document.getElementById('view').innerHTML=cab()+VISTAS[id]()+pie();
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  document.getElementById('pdf').href=`pdf/${id}.pdf`;
 }
-document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(location.hash!=='#'+b.dataset.tab) history.replaceState(null,'','#'+b.dataset.tab);go(b.dataset.tab);window.scrollTo(0,0);});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;history.replaceState(null,'','#'+b.dataset.go);go(b.dataset.go);window.scrollTo(0,0);});
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 go(location.hash.slice(1));
 </script>

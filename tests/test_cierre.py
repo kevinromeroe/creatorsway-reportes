@@ -1,0 +1,90 @@
+"""Informes de cierre 2026 (KLAREN'S, ILKO, Bucatti y Conzazoni): el importador cuadra con los totales del Excel
+de CreatorsWay y las cifras públicas solo pueden subir."""
+import unittest
+
+import yaml
+
+from pipeline.metrics_cierre import build_data, combinar, vista
+from pipeline.util.config import CAMPAIGNS_DIR, load_client
+
+
+def datos(cid):
+    return yaml.safe_load((CAMPAIGNS_DIR / cid / "cierre_datos.yaml").read_text(encoding="utf-8"))["piezas"]
+
+
+def suma(ps, k, **filtro):
+    return sum(p.get(k) or 0 for p in ps if all(p[a] == b for a, b in filtro.items()))
+
+
+class Cuadre(unittest.TestCase):
+    """Lo importado, sin cifras públicas, da los totales que escribió CreatorsWay en su Excel."""
+
+    def test_klarens(self):
+        ps = datos("klarens-2026")
+        self.assertEqual(len(ps), 28)
+        self.assertEqual(suma(ps, "v"), 14_952_157)
+        self.assertEqual(suma(ps, "alcance"), 9_361_352)
+        self.assertEqual(suma(ps, "v", red="yt"), 540_327)
+        self.assertEqual(suma(ps, "v", red="st"), 785_724)
+
+    def test_ilko(self):
+        ps = datos("ilko-2026")
+        self.assertEqual(len(ps), 25)
+        self.assertEqual(suma(ps, "v"), 2_263_692)
+        self.assertEqual(suma(ps, "alcance", red="ig"), 816_450)
+        self.assertEqual(suma(ps, "inter", red="st"), 110)
+        self.assertEqual(suma(ps, "sticker"), 451)
+
+    def test_bucatti_conzazoni(self):
+        ps = datos("bucatti-conzazoni-2026")
+        self.assertEqual(len(ps), 25)
+        self.assertEqual(suma(ps, "alcance", marca="conzazoni"), 205_699)
+        self.assertEqual(suma(ps, "alcance", marca="bucatti"), 100_126)
+        self.assertEqual(suma(ps, "alcance_estimado"), 8_257)
+        self.assertEqual(suma(ps, "v"), 389_875)
+
+
+class Reglas(unittest.TestCase):
+    def test_la_cifra_publica_solo_sube_y_nunca_borra(self):
+        p = {"id": "a", "codigo": "X", "red": "tt", "v": 100, "likes": 9, "comments": None, "alcance": 80}
+        r = combinar(p, {"v": 90, "likes": 12, "comments": 3, "shares": None})
+        self.assertEqual((r["v"], r["likes"], r["comments"], r["alcance"]), (100, 12, 3, 80))
+        self.assertIsNone(r["shares"])
+
+    def test_un_dato_que_falta_no_es_cero(self):
+        v = vista([{"id": "a", "red": "tt", "contenido": "c", "titulo": "C", "v": None, "alcance": 5, "likes": None,
+                    "comments": None, "shares": None, "saves": None}])
+        self.assertIsNone(v["contenidos"][0]["v"])
+        self.assertEqual(v["sin_vistas"], 1)
+
+
+class Informes(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.d = {c: build_data(load_client(), c) for c in ("klarens-2026", "ilko-2026", "bucatti-conzazoni-2026")}
+
+    def test_cada_vista_suma_lo_mismo_por_red_y_por_pieza(self):
+        for d in self.d.values():
+            for v in d["vistas"].values():
+                self.assertEqual(v["v"], sum(r["v"] for r in v["redes"]))
+                self.assertEqual(v["v"], sum(c["v"] or 0 for c in v["contenidos"]) + sum(h["v"] for h in v["historias"]))
+
+    def test_las_marcas_se_leen_por_separado(self):
+        vs = self.d["bucatti-conzazoni-2026"]["vistas"]
+        self.assertEqual(vs["todo"]["v"], vs["bucatti"]["v"] + vs["conzazoni"]["v"])
+        self.assertEqual(round(vs["bucatti"]["kpi"]["pct"], 3), 1.151)
+        self.assertEqual(round(vs["conzazoni"]["kpi"]["pct"], 3), 0.994)
+        self.assertEqual(round(vs["conzazoni"]["kpi"]["pct_observado"], 3), 0.954)
+
+    def test_ilko_muestra_acumulados_sin_meta(self):
+        d = self.d["ilko-2026"]
+        self.assertIsNone(d["vistas"]["todo"]["kpi"])
+        self.assertNotIn("cumpli", str(d["textos"]).lower())
+
+    def test_los_textos_no_dejan_marcadores_sin_llenar(self):
+        for d in self.d.values():
+            self.assertNotRegex(str(d["textos"]), r"\{\w*\}")
+
+
+if __name__ == "__main__":
+    unittest.main()

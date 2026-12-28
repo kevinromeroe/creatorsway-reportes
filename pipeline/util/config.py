@@ -41,7 +41,7 @@ def load_public(campaign_id: str) -> dict[str, Any]:
 
 
 def campaign_ids() -> list[str]:
-    return sorted(p.name for p in CAMPAIGNS_DIR.iterdir() if (p / "campana.yaml").exists())
+    return sorted(p.name for p in CAMPAIGNS_DIR.iterdir() if (p / "campana.yaml").exists() or (p / "cierre.yaml").exists())
 
 
 def _load(path: Path) -> dict[str, Any]:

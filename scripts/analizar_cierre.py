@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""analizar_cierre.py — Clasifica los comentarios públicos de Instagram y TikTok de los informes de cierre.
+
+Uso:  python -m scripts.analizar_cierre <id> <com-<id>.json> <ttc-comentarios.json> [--muestra]
+Entradas (no se versionan): Instagram, salida de ig_sin_sesion.py (modo comentarios); TikTok, {id del video:
+{"comentarios": [{"t": texto, "l": me gusta, "c": es del creador}]}}, leído con Claude en Chrome. Escribe cierre_conversacion.yaml con cifras
+agregadas y las citas elegidas en cierre.yaml (`citas`), sin usuarios. No cuenta a los creadores ni a las marcas.
+Cada comentario queda en un solo tema: el primero de la lista que coincide.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import yaml
+
+from pipeline.util.config import CAMPAIGNS_DIR
+from scripts.analizar_comentarios import EMOJI_HUMOR, EMOJI_POS, norm
+
+PROPIAS = {"recetasbyalexa", "cocinailko_co", "juanfoodtime", "klarenscol", "a.lafresca", "camilaariasmarthe",
+           "pastaconzazoni", "bucatticolombia"}
+SUERO = r"suero|\bsuer|sour cream|klaren"
+REGLAS = [   # (tema, patrón, campañas donde aplica o None = todas)
+    ("dinamica", r"emoji|emogi|adivin|\bdm\b|bandeja de|mis mensajes|el mensaje|diente y besito|que (yo )?gane|mi premio|puedo participar|ya te etiquete", None),
+    ("critica", r"alqueria|sinuano|malisimo|sabe (feo|mal)|solo (tiene|t) el nombre|no es suero costeno|creen que eso es suero|suero de verdad|"
+                r"sin marca|no hay necesidad de procesar|propio suero|todo menos a|yogur griego, y te aseguro", {"klarens-2026"}),
+    ("duda_producto", rf"^(?!.*(jamas imagine|no hay necesidad|sabor colombiano|me pueden ordenar|mejorch))(?=.*({SUERO}))"
+                      r".*(\?|reemplaz|remplaz|cambi|no (lo )?(tengo|hay|consig|existe|encuentr)|donde|lo mismo|es lo que|para los que|"
+                      r"\bque es|que era|en (el )?lugar|sustitu|consig|consegu|a (que|q) se refiere|obligatorio|pude leer)", {"klarens-2026"}),
+    ("compra", r"donde\b.*(sarten|zarten|olla)|(sarten|zarten).*donde se consig|como se llama el sarten", {"ilko-2026"}),
+    ("compra", r"(precio|\bvale (la|esta|todo)\b|cuanto cuesta|que pre tiene|donde (puedo )?(compr|consig)|quiero esa tabla).*|necesit\w+ (este set|esas ollas|esa bateria)|\$ para la sarten", {"ilko-2026"}),
+    ("compra", r"rappi|la quiero comprar|donde la (puedo|compr)|algun lugar|yo te la pago|quien me lo prepara|la puedo compar|mail one of these|necesito esa para manana", {"klarens-2026"}),
+    ("compra", r"marca de (ollitas|procesador)|que marca", {"bucatti-conzazoni-2026"}),
+    ("cocino", r"\b(la|lo|los) hice\b|acabo de hacer|hice (este|esta)|confirmo que|me quedo (delicios|dur|crud)|fue mi comida|a mis invitados|no me quedaron|trate de hacer|desayune hoy", None),
+    ("marca", r"ilko|esa olla se ve|este tipo se productos|el sarten nos|regalazo", {"ilko-2026"}),
+    ("salud", r"\bfit\b|calori|carbo|\bdieta|dietetic|diabet|glucemic|triglicer|sodio|grasa|sello|saturada|kilos|saludable|macros|engord|infarto|etiquetas? negra|procesad|light|arterias|paro cardiaco|pancreas|gastro|diarrea|di a rrea|azucar y", {"klarens-2026"}),
+    ("marca", rf"^(?!.*(sin marca|no hay necesidad|pueden ordenar|no es suero)).*((mejor|amo\b|orgullo|delici|encant|favorit|rico|secreto|papa de los|bueno|unico|top|toque|tapon|maximo|fav).*({SUERO})|({SUERO}).*(mejor|delici|encant|bueno|perfecto|tapon|top|rico|maximo|todo|uff|espectac|jaj)|orgullo vallenato|papa de los sueros|es dueno de la marca|sus helados|el kumis|valledupar presente)", {"klarens-2026"}),
+    ("humor", r"tenedor|enedor|cubierto|celular|iphone|telefono|\biphone|\bcel\b|550|900 segundos|segundo\?|jajaj|jejej|olivia|otros 1[89]|falto 19|faltaton 19|diste uno|jugo de vaca|almas? de|\besposo|novio|coquita|toston|patacon|bacon", None),
+    ("receta", r"\?|cantidad|cuant[oa]s?\b|temperatura|grados|reemplaz|a cambio de|tiempo de coccion|receta de|como (hago|hac)|crudo|crudisim|que (queso|carne|sazonador|mezcla|chorizo|salsa)|que tipo de|la mezcla|agrego|le (colo|falto)", None),
+    ("antojo", r"ric[oaur]|deli|antoj|hambre|quiero|necesit|encant|amo+\b|espectacular|brutal|increi|perfect|divin|sabros|uf+|wo+w|wao|genial|excelente|\btop\b|favorit|se ve|lo hare|la hare|la haré|hacer|hagamos|hacemos|gracias|dios|omg|buen|ideaza|hermos|anotad|locura|bestia|quede loca|"
+               r"\burge|vamos|tesa|de locos|apenas para|parche|noo+|erda|carajo|crack|receta favorita|lo guarde|provoca|olor|manos gloriosas|voy por el mio|guardar|se me hace agua|combo", None),
+]
+NOMBRES = {
+    "klarens-2026": {"duda_producto": "Qué es el suero costeño, dónde se consigue o con qué reemplazarlo", "marca": "Elogios al suero y a KLAREN'S",
+                     "critica": "Prefieren otro suero o no les gusta este",
+                     "compra": "Quieren comprar el plato ya hecho", "salud": "Calorías y debate sobre si es fit"},
+    "ilko-2026": {"compra": "Quieren comprar: precio y dónde conseguirlo", "marca": "Elogios a ILKO y sus productos",
+                  "dinamica": "Participación en el sorteo"},
+    "bucatti-conzazoni-2026": {"compra": "Preguntan por marcas de utensilios"},
+}
+COMUNES = {"antojo": "Antojo y elogio a la receta", "receta": "Preguntas sobre la receta", "humor": "Humor y detalles del video",
+           "cocino": "Ya la prepararon", "dinamica": "Dinámica de emojis de las historias"}
+
+
+FUERA = re.compile(r"argentin|costa rica|mexico|espana|europa|\brd\b|peru|\busa\b|estados unidos|exterior|extranjero|ecuador|pais|fuera|"
+                   r"no somos de colombia|no estoy en colombia|aca no|otro lado|donde vivo")
+
+
+def tema(texto: str, cid: str) -> str:
+    n = norm(texto)
+    sin_menciones = re.sub(r"@\S+", "", n).strip()
+    if not re.search(r"[a-z]", sin_menciones):
+        if set(texto) & EMOJI_HUMOR:
+            return "humor"
+        return "antojo" if set(texto) & EMOJI_POS else "otros"
+    for t, patron, donde in REGLAS:
+        if (donde is None or cid in donde) and re.search(patron, sin_menciones + (" ?" if "?" in texto and "?" not in sin_menciones else "")):
+            return t
+    return "antojo" if set(texto) & EMOJI_POS else "otros"
+
+
+def unificar(ig: list[dict], tt: dict[str, dict], por: dict[str, dict]) -> list[dict]:
+    """Comentarios del público de las dos redes con su pieza; sin creadores, marcas ni textos vacíos."""
+    out = [{"texto": c.get("text") or "", "me_gusta": c.get("likesCount") or 0, "pieza": por[c["postUrl"].rstrip("/").split("/")[-1]]}
+           for c in ig if c["ownerUsername"] not in PROPIAS]
+    out += [{"texto": c["t"] or "", "me_gusta": c["l"], "pieza": por[k]}
+            for k, v in tt.items() if k in por for c in v["comentarios"] if not c["c"]]
+    return [{**c, "texto": " ".join(c["texto"].split())} for c in out if c["texto"].strip()]
+
+
+def resumir(coms: list[tuple[str, str]], nombres: dict[str, str], citas: list[dict]) -> dict:
+    c = Counter(t for t, _ in coms)
+    n = len(coms)
+    fuera = sum(t == "duda_producto" and bool(FUERA.search(norm(x)) or "🇺🇸" in x) for t, x in coms)
+    return {"n": n, "duda_fuera": fuera, "otros": c["otros"], "citas": citas,
+            "temas": [{"k": k, "label": nombres[k], "n": v, "share": v / n} for k, v in c.most_common() if k != "otros"]}
+
+
+def main() -> int:
+    cid, archivo_ig, archivo_tt = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
+    cfg = yaml.safe_load((CAMPAIGNS_DIR / cid / "cierre.yaml").read_text(encoding="utf-8"))
+    piezas = yaml.safe_load((CAMPAIGNS_DIR / cid / "cierre_datos.yaml").read_text(encoding="utf-8"))["piezas"]
+    por = {p["codigo"]: p for p in piezas if p["red"] in ("ig", "tt")}
+    nombres = {**COMUNES, **NOMBRES[cid]}
+    coms = unificar(json.loads(archivo_ig.read_text(encoding="utf-8"))["comentarios"],
+                    json.loads(archivo_tt.read_text(encoding="utf-8")), por)
+    grupos: dict[str, list] = defaultdict(list)
+    for c in coms:
+        item = (tema(c["texto"], cid), c["texto"])
+        grupos["todo"].append(item)
+        if len(cfg["marcas"]) > 1:
+            grupos[c["pieza"]["marca"]].append(item)
+    textos = {c["texto"]: c for c in coms}
+    vistas = {}
+    for g, items in grupos.items():
+        citas = []
+        for q in (cfg.get("citas") or {}).get(g, []):
+            c = textos[q["texto"]]      # la cita debe existir tal cual en los comentarios leídos
+            citas.append({**q, "me_gusta": c["me_gusta"], "pieza": c["pieza"]["titulo"], "red": c["pieza"]["red"]})
+        vistas[g] = resumir(items, nombres, citas)
+    (CAMPAIGNS_DIR / cid / "cierre_conversacion.yaml").write_text(
+        "# Generado por scripts/analizar_cierre.py — no editar a mano. Sin nombres de usuario.\n"
+        + yaml.safe_dump({"vistas": vistas}, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    for g, v in vistas.items():
+        print(g, v["n"], {t["k"]: t["n"] for t in v["temas"]}, "otros", v["otros"], "dudas desde fuera", v["duda_fuera"])
+    if "--muestra" in sys.argv:
+        por_tema = defaultdict(list)
+        for t, x in grupos["todo"]:
+            por_tema[t].append(x[:88])
+        for t, xs in por_tema.items():
+            print(f"\n== {t} ({len(xs)})\n" + " · ".join(xs))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

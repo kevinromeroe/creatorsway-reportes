@@ -1,0 +1,65 @@
+# ILKO × Recetas by Alexa: resultados acumulados de las publicaciones con métricas disponibles.
+titulo: Recetas by Alexa
+marcas: [{id: ilko, nombre: ILKO, logo: assets/logo-ilko.png}]
+creadores: [{id: recetas-by-alexa, nombre: Recetas by Alexa, avatar: assets/ilko-2026/avatar-recetasbyalexa.jpg}]
+periodo: {desde: 2026-05-22, hasta: 2026-12-17, texto: May a dic 2026}
+corte: 2026-12-26
+unidad_historias: cuadros de historias   # 9 cuadros en 7 fechas; no son acciones independientes
+tabs: [{id: resumen, label: Resumen}, {id: detalle, label: Contenidos y detalle}]
+contenidos:   # publicaciones ubicadas por Datalítica en @recetasbyalexa el 28-dic-2026 (la base no traía enlaces)
+  carne-papa: {excel: Carne con crema de papa, ig: DYpbKAOxyS3, tt: "7642754053058923797", fecha_ig: 2026-05-22}
+  fundido-chorizo: {excel: Fundido de chorizo, ig: DaGOli3xduJ, tt: "7656127488749227285", fecha_ig: 2026-06-27}
+  arroz-leche: {excel: Arroz con leche, ig: DbGi3jUxuAl, tt: "7720328726461811974", fecha_ig: 2026-07-22, extra_tt: {likes: 167, comments: 5, shares: 51, saves: 50}}
+  salmon: {excel: Salmón en crema, ig: DdHKQ67R3KA, tt: "7684045141610368277", fecha_ig: 2026-09-10}
+  arepa: {excel: Arepa, ig: Ddt-eyGx_Fg, tt: "7689526165798686004", fecha_ig: 2026-09-25}
+  pollo: {excel: Pollo con champiñones y tocineta, ig: DfA3BOZuJPj, tt: "7701471896029728020", fecha_ig: 2026-10-27}
+  sorteo: {excel: Sorteo de ollas, ig: DggWlLVtLzS, tt: "7717692304580037909", fecha_ig: 2026-12-03}
+  galleta: {excel: Galleta en sartén, ig: Dg2m1CaRTPa, tt: "7718800233261436161", fecha_ig: 2026-12-12}
+citas:
+  todo:
+    - {tema: Ahorra para comprarlo, texto: "Ya lo guarde para cuando tenga $ para la sartén y para el salmón, toca aguantar el antojo x un buen tiempo 😂"}
+    - {tema: Intención de compra, texto: "Delicioso 😋 donde se consiguen los sartenes muchas gracias"}
+    - {tema: Nostalgia, texto: "A mi me daban pura aguapanela con ducales"}
+textos:
+  todo:
+    titular: Más de *2,3 millones* de visualizaciones para la cocina ILKO
+    bajada: >-
+      Resultados acumulados de las publicaciones con métricas disponibles de la embajaduría de Alexa con ILKO: ocho reels, ocho TikToks y nueve cuadros de historias.
+      Las recetas se guardaron {todo_saves} veces.
+    canales: >-
+      Los reels sumaron {todo_ig_v} visualizaciones y TikTok {todo_tt_v}. Las historias aportaron {todo_sticker} toques en stickers.
+    estrellas: >-
+      Carne con crema de papa, salmón en crema y galleta en sartén reunieron el {todo_top3_pct} de las visualizaciones.
+    historias: >-
+      Nueve cuadros publicados en siete fechas. Cuatro de los nueve tienen dato de alcance. En el último, 14 de los 25 toques fueron a ILKO y 11 a The Kitchen Brothers.
+    detalle: Las ocho recetas, de mayor a menor número de visualizaciones, en Instagram y TikTok.
+    comentarios:
+      intro: >-
+        Leímos y clasificamos {todo_com_n} comentarios de Instagram y TikTok. Son pocos, así que sirven como señales y no como porcentajes, pero una señal es muy clara: hay gente que quiere comprar.
+      puntos:
+        - t: "{todo_com_compra} comentarios piden el producto"
+          d: >-
+            Diecisiete preguntan el precio, el nombre o dónde comprar los sartenes, la olla o la batería. Los otros tres quieren las ollas o ahorran para tenerlas. Salmón en crema reunió 12 de los 20.
+        - t: La galleta en sartén pide más instrucciones
+          d: >-
+            La gente pregunta cantidades, tiempo y temperatura. La duda sobre el fuego (bajo, medio o alto) recibió 211 me gusta en Instagram.
+        - t: El sartén se luce cuando es protagonista
+          d: >-
+            Los elogios hablan de lo bonito del sartén y de que «no se pega nada»: la prueba en cámara convence.
+        - t: La nostalgia conecta más que nada
+          d: >-
+            «A mí me daban pura aguapanela con ducales», sobre la galleta de la infancia de Alexa, tuvo 2.277 me gusta en TikTok: el comentario más votado de la embajaduría.
+    aprendizajes_intro: Lo que enseñan estos resultados sobre el contenido de ILKO.
+    aprendizajes:
+      - t: Convertir el interés en ventas
+        d: >-
+          Ya hay personas preguntando precio y dónde comprar. Un enlace, un código de Alexa y la referencia del producto en cada receta permitirían atender ese interés y medirlo.
+      - t: Platos que se antojan a primera vista
+        d: >-
+          Las tres más vistas son una carne gratinada, un salmón en crema y una galleta caliente con helado: platos cremosos que se entienden sin explicación. Es el formato con más potencial.
+      - t: Dos canales que se complementan
+        d: >-
+          Cada receta tuvo vida propia en TikTok: la galleta llegó allí a {todo_galleta_tt_v} visualizaciones y la carne a {todo_carne_papa_tt_v}. Publicar en las dos redes amplía el resultado de una misma receta.
+      - t: Un sorteo más fácil
+        d: >-
+          El sorteo de diciembre pedía cocinar, grabar y publicar un reel, y tuvo {todo_sorteo_v} visualizaciones. Una mecánica de un solo paso, sumada a una receta fuerte, puede atraer más participación.
