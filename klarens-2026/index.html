@@ -339,8 +339,6 @@ const nf=new Intl.NumberFormat('es-CO');
 const n=v=>v==null?'—':nf.format(Math.round(v));
 const short=v=>v==null?'—':v>=1e6?(v/1e6).toLocaleString('es-CO',{minimumFractionDigits:2,maximumFractionDigits:2})+' M':v>=1e4?Math.round(v/1e3).toLocaleString('es-CO')+' mil':n(v);
 const pct=(v,d=0)=>(v*100).toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d})+' %';
-const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const fecha=iso=>{const [y,m,d]=iso.split('-').map(Number);return `${d} de ${MESES[m-1]} de ${y}`;};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const RED={ig:'Instagram y Facebook',tt:'TikTok',st:'Historias',yt:'YouTube Shorts'};
 const T=D.textos,CR=Object.fromEntries(D.creadores.map(c=>[c.id,c.nombre])),MK=Object.fromEntries(D.marcas.map(m=>[m.id,m]));
@@ -439,7 +437,7 @@ function detalle(k){
 function marcas(){
   return sh('Dos marcas, dos lecturas','Cada marca tiene su propia sección, con sus cifras, sus contenidos y sus aprendizajes.')+`<section class="marcas">${D.marcas.map(m=>{const V=D.vistas[m.id];return `<article class="card marca"><img src="../${esc(m.logo)}" alt="${esc(m.nombre)}"><span class="big num">${pct(V.kpi.pct,1)}</span><p>de la meta de alcance: ${n(V.kpi.alcance)} de ${n(V.kpi.meta)}.</p><p>${esc(T[m.id].resumen)}</p><button class="btn" type="button" data-go="${m.id}">Ver ${esc(m.nombre)}</button></article>`;}).join('')}</section>`;
 }
-const pie=()=>`<footer class="foot"><div class="foot-top"><span>Fuente: base consolidada de CreatorsWay con los paneles de los creadores (corte ${fecha(D.corte_base)}) y cifras públicas leídas por Datalítica el ${fecha(D.corte)}; entre las dos se usa la mayor. Las visualizaciones incluyen reproducciones repetidas y algunas cifras vienen redondeadas por la plataforma. El alcance suma cada publicación y no equivale a personas únicas. Interacciones: me gusta, comentarios, compartidos y guardados, más las de las historias${D.vistas.todo.redes.some(r=>r.red==='yt')?'; no incluyen YouTube':''}.</span><img src="../assets/logo-creatorsway-negro.png" alt="CreatorsWay"></div>
+const pie=()=>`<footer class="foot"><div class="foot-top"><img src="../assets/logo-creatorsway-negro.png" alt="CreatorsWay"></div>
 <div class="legal"><p><strong>© ${new Date().getFullYear()} Datalítica Colombia S.A.S.</strong> · NIT 901.957.313-6 · Todos los derechos reservados. Reporte confidencial preparado para CreatorsWay y ${D.marcas.map(m=>esc(m.nombre)).join(' y ')}; su reproducción o distribución sin autorización está prohibida (Ley 23 de 1982).</p><nav aria-label="Información legal"><a href="../legal/terminos.html">Términos y condiciones de uso</a><a href="../legal/datos-personales.html">Política de tratamiento de datos personales</a><a href="../legal/datos-personales.html#aviso">Aviso de privacidad</a><a href="../legal/datos-personales.html#cookies">Cookies</a><a href="mailto:comercial@datalitica.com.co">comercial@datalitica.com.co</a></nav></div></footer>`;
 const VISTAS={
   resumen:()=>D.marcas.length>1?impacto('todo')+marcas()+meta('todo')+canales('todo')+estrellas('todo')+conecto('todo')+porPublicacion('todo')+balanza('todo'):impacto('todo')+canales('todo')+estrellas('todo')+conecto('todo')+porPublicacion('todo')+balanza('todo')+conversacion('todo')+shorts('todo')+aprendizajes('todo'),
