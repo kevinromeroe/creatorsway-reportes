@@ -140,3 +140,8 @@ vistas:
         n: 2
         x: 0
     me_gusta: 3266
+    mas_apoyado:
+      texto: A mi me daban pura aguapanela con ducales
+      me_gusta: 2277
+      pieza: Galleta en sartén
+      red: tt

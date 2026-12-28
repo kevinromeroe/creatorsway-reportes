@@ -88,6 +88,13 @@ vistas:
         n: 1
         x: 0
     me_gusta: 155
+    mas_apoyado:
+      texto: Pau, fuera de la deliciosa receta que nos compartes te felicito por el
+        esfuerzo que haces por hacernos videos bonitos, que estética tan linda y el
+        juego de colores 10/10 💚
+      me_gusta: 81
+      pieza: Pasta con salsa de coliflor
+      red: tt
   conzazoni:
     n: 94
     balanza:
@@ -199,6 +206,13 @@ vistas:
         n: 1
         x: 0
     me_gusta: 138
+    mas_apoyado:
+      texto: Pau, fuera de la deliciosa receta que nos compartes te felicito por el
+        esfuerzo que haces por hacernos videos bonitos, que estética tan linda y el
+        juego de colores 10/10 💚
+      me_gusta: 81
+      pieza: Pasta con salsa de coliflor
+      red: tt
   bucatti:
     n: 37
     balanza:
@@ -269,3 +283,8 @@ vistas:
         n: 3
         x: 0
     me_gusta: 17
+    mas_apoyado:
+      texto: No me.gusta el jamón serrano, por qué otro ingrediente podría reemplazarlo?
+      me_gusta: 4
+      pieza: Ensalada de duraznos
+      red: tt

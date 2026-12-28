@@ -55,6 +55,12 @@ textos:
       TikTok aportó el {todo_tt_pct} de las visualizaciones y siguió creciendo mucho después de publicar.
     estrellas: Los tres contenidos más vistos de las dos marcas.
     meta: Las dos creadoras superaron la meta de alcance de los tres meses. Camila suma sus dos marcas. La línea naranja marca la meta.
+    destacado:
+      intro: La forma de contar la receta también se comenta.
+      titulo: La estética también vende
+      texto: >-
+        El comentario con más apoyo no habla solo del plato: felicita a Paulina por el cuidado y el color de sus videos.
+        Una producción bonita hace que la receta y la marca se recuerden.
   conzazoni:
     resumen: >-
       Paulina superó su meta. Camila quedó por debajo con el alcance reportado, aunque su ensalada de pasta es hoy el contenido más visto de las dos marcas.
@@ -76,8 +82,8 @@ textos:
           d: Respondió 28 veces a su audiencia entre Instagram y TikTok, desde cómo blanquear la albahaca hasta dónde compra el parmesano.
         - t: Curiosidad por los utensilios
           d: Preguntan qué marca de ollas, sartenes y procesador usa Paulina, y dónde compra el parmesano. Hay espacio para alianzas entre marcas.
-        - t: La conversación está en privado
-          d: "Las historias recibieron {conzazoni_replies} respuestas. Camila concentró 500 de ellas."
+        - t: Las historias reciben más respuestas
+          d: "Según el panel de Instagram, las historias recibieron {conzazoni_replies} respuestas. Camila concentró 500 de ellas."
     aprendizajes_intro: Lo que conviene repetir y ajustar para Conzazoni.
     aprendizajes:
       - t: Pasta en frío y para llevar
@@ -86,6 +92,12 @@ textos:
         d: "La pasta al limón, lista muy rápido, logró {conzazoni_pasta_limon_v} visualizaciones y comentarios de personas que ya la hicieron."
       - t: Medir más tarde
         d: TikTok siguió sumando meses después. Conviene capturar el alcance al publicar, a los 30 días y al cierre.
+    destacado:
+      intro: La forma de contar la receta también se comenta.
+      titulo: La estética también vende
+      texto: >-
+        El comentario con más apoyo no habla solo del plato: felicita a Paulina por el cuidado y el color de sus videos.
+        Una producción bonita hace que la receta y la marca se recuerden.
   bucatti:
     resumen: Camila superó la meta de alcance. La ensalada de duraznos con vinagre balsámico concentró más de la mitad de las visualizaciones.
     titular: "Bucatti superó su meta: *{bucatti_kpi_pct}*"
@@ -102,7 +114,7 @@ textos:
         - t: Ganas de prepararla
           d: Varios comentarios dicen que necesitan hacer la receta, sobre todo la ensalada de duraznos.
         - t: "{bucatti_replies} respuestas en historias"
-          d: Más de diez veces los comentarios públicos. Ahí está la conversación de la marca.
+          d: Son las que registra el panel de Instagram, más de diez veces los comentarios públicos.
         - t: Camila responde
           d: En la ensalada de duraznos contestó a ocho comentarios de TikTok y propuso reemplazos para el jamón serrano y la rúgula.
         - t: Ideas para el producto
@@ -115,3 +127,10 @@ textos:
         d: La historia del 17 de mayo generó 330 respuestas. Ese formato merece repetirse con un enlace de compra.
       - t: Recetas para momentos concretos
         d: El dip para ver partidos y los pimentones para llevar muestran usos claros, pero se vieron menos. Conviene probarlos con un gancho visual más fuerte.
+    destacado:
+      historia: true
+      intro: Las historias de Camila fueron el contenido de Bucatti con más respuestas.
+      titulo: Una historia con más respuestas que todos los comentarios
+      texto: >-
+        La historia del 17 de mayo recibió 330 respuestas; los reels y los TikTok de la marca sumaron {bucatti_comments} comentarios.
+        Es el formato para preguntar, invitar a cocinar y llevar a la compra.

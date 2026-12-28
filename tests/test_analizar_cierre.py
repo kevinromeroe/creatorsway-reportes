@@ -1,7 +1,7 @@
 """Clasificación de comentarios de los informes de cierre: casos reales de Instagram y TikTok."""
 import unittest
 
-from scripts.analizar_cierre import FUERA, norm, resumir, tema, unificar
+from scripts.analizar_cierre import FUERA, mas_apoyado, norm, resumir, tema, unificar
 from scripts.sentimiento_cierre import leer_respuesta
 
 
@@ -38,6 +38,14 @@ class Balanza(unittest.TestCase):
     def test_solo_se_aceptan_etiquetas_validas(self):
         self.assertEqual(leer_respuesta('Claro: {"0":"p","1":"z","7":"n","2":"x"}', 3), {0: "p", 2: "x"})
         self.assertEqual(leer_respuesta("sin datos", 3), {})
+
+
+class MasApoyado(unittest.TestCase):
+    def test_es_el_de_mas_me_gusta_que_no_sea_negativo(self):
+        pz = {"titulo": "Torta", "red": "tt"}
+        coms = [{"texto": "feo", "me_gusta": 90, "pieza": pz}, {"texto": "@ana rico", "me_gusta": 50, "pieza": pz}, {"texto": "ok", "me_gusta": 3, "pieza": pz}]
+        r = mas_apoyado(coms, {"feo": "x", "@ana rico": "p", "ok": "n"})
+        self.assertEqual(r, {"texto": "rico", "me_gusta": 50, "pieza": "Torta", "red": "tt"})
 
 
 class Unificar(unittest.TestCase):

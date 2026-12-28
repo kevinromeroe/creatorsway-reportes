@@ -147,3 +147,8 @@ vistas:
         n: 2
         x: 0
     me_gusta: 12842
+    mas_apoyado:
+      texto: el tenedor sacó un dedo para no quemarse
+      me_gusta: 2070
+      pieza: 20 almuerzos que parecen fat pero son fit
+      red: tt

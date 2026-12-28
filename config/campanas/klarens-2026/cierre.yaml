@@ -42,6 +42,12 @@ textos:   # {marcadores}: cifras que llena pipeline/metrics_cierre.py
       Siete Shorts que no estaban en el paquete y que sumaron {todo_yt_v} visualizaciones a la campaña.
     historias: Nueve historias, con {todo_sticker} toques en stickers.
     detalle: Los siete contenidos, de mayor a menor número de visualizaciones, con todos sus canales.
+    destacado:
+      intro: Los detalles imperfectos del video hicieron hablar a la gente tanto como la receta.
+      titulo: Un tenedor doblado se volvió el protagonista
+      texto: >-
+        Los dos comentarios con más me gusta de la campaña hablan del tenedor de 20 almuerzos fit. Dejar un detalle gracioso a la vista
+        invita a comentar, y esa conversación ocurre con KLAREN'S en la mesa.
     comentarios:
       intro: >-
         Leímos y clasificamos {todo_com_n} comentarios de Instagram y TikTok en los seis contenidos principales. La receta antoja, y el suero despierta curiosidad.

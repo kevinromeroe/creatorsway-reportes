@@ -100,6 +100,12 @@ def resumir(items: list[tuple[str, str, str, str]], nombres: dict[str, str], cit
                       for k, v in c.most_common() if k != "otros"]}
 
 
+def mas_apoyado(coms: list[dict], sentimiento: dict[str, str]) -> dict:
+    """El comentario con más me gusta que no sea negativo, sin menciones a otras cuentas."""
+    c = max((c for c in coms if sentimiento[c["texto"]] != "x"), key=lambda c: c["me_gusta"])
+    return {"texto": re.sub(r"@\S+\s*", "", c["texto"]).strip(), "me_gusta": c["me_gusta"], "pieza": c["pieza"]["titulo"], "red": c["pieza"]["red"]}
+
+
 def main() -> int:
     cid, archivo_ig, archivo_tt = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
     sentimiento = json.loads(Path(sys.argv[4]).read_text(encoding="utf-8"))
@@ -125,7 +131,8 @@ def main() -> int:
         for q in (cfg.get("citas") or {}).get(g, []):
             c = next(x for x in coms if q["texto"] in x["texto"])   # la cita (completa o un fragmento) debe existir tal cual
             citas.append({**q, "me_gusta": c["me_gusta"], "pieza": c["pieza"]["titulo"], "red": c["pieza"]["red"]})
-        vistas[g] = {**resumir(items, nombres, citas), "me_gusta": me_gusta[g]}
+        vistas[g] = {**resumir(items, nombres, citas), "me_gusta": me_gusta[g],
+                     "mas_apoyado": mas_apoyado([c for c in coms if g in ("todo", c["pieza"]["marca"])], sentimiento)}
     (CAMPAIGNS_DIR / cid / "cierre_conversacion.yaml").write_text(
         "# Generado por scripts/analizar_cierre.py — no editar a mano. Sin nombres de usuario.\n"
         + yaml.safe_dump({"vistas": vistas}, allow_unicode=True, sort_keys=False), encoding="utf-8")
