@@ -204,3 +204,27 @@ Corre sola en el OptiPlex **lunes y jueves a las 7:00** (`~/ops/influencers/corr
 5. Por cada campaña: `actualizar_excel` (con respaldo en `respaldo/`) e `importar_excel` con el Excel de `~/datos/clientes/creatorsway/<id>/` en el OptiPlex. **El Excel nuevo que envíe CreatorsWay se pone en esa carpeta.**
 6. `scripts/ajustar_textos.py`: los porcentajes que citan los textos curados se ponen al día solos (solo el número, la redacción no cambia; decisión de Kevin del 14-nov-2026). Se avisan en WhatsApp.
 7. Pruebas: las de cuadre comparan contra la foto aprobada del 9-nov (`tests/fixtures/aprobado-2026-11-09/`); `TextosKlarensHoy` verifica los textos contra los datos de hoy. Luego build, push (el workflow regenera los PDF) y verificación en línea.
+
+## TikTok: lector común sin Chrome (desde el 28-dic-2026)
+
+Decisión de Kevin (28-dic-2026): TikTok se lee con el **lector común de Datalítica** `~/ops/tiktok-ytdlp/tiktok_sin_sesion.py`
+(yt-dlp + JSON público del perfil; sin sesión, sin Chrome, sin Apify). Trae vistas, me gusta, comentarios, compartidos,
+guardados y seguidores. Lo que TikTok no entrega queda en `null` (nunca 0). Orden: **1)** lector común → **2)** Chrome sin
+sesión, solo en videos sueltos (el perfil da captcha) → **3)** Apify, solo si Kevin lo decide. Guía completa:
+`~/ops/tiktok-ytdlp/README.md`. Ya en producción en Comapan (`scripts/captura_optiplex.py`).
+
+```bash
+P=~/ops/tiktok-ytdlp/.venv/bin/python; L=~/ops/tiktok-ytdlp/tiktok_sin_sesion.py
+$P $L videos https://www.tiktok.com/@creador/video/<id> … --salida /tmp/tt.json
+```
+
+**En este proyecto (publicaciones sueltas):** la corrida (`~/ops/influencers/corrida.sh`) todavía lee TikTok con
+`redes_internas.py` (navegador oculto, desde el 6-dic). **Pasar la corrida al lector común está pendiente del sí de Kevin.**
+Para una lectura a mano o una salida nueva, usar el lector común primero (`videos`); devuelve `leidos[<id del video>]` con
+`vistas`, `me_gusta`, `comentarios`, `compartidos` y `guardados`, y en `fallidos` los enlaces que no pudo leer (los
+`vt.tiktok.com` se resuelven solos).
+Las cifras privadas (alcance, espectadores nuevos, audiencia) siguen saliendo del Excel del creador; los comentarios
+siguen por Claude en Chrome (sección de comentarios).
+- Última línea: `LEIDO <n>` o `FALLO: <motivo>`. Si da **429** (demasiadas consultas en la hora desde el OptiPlex),
+  esperar y reintentar más tarde; no insistir. Si falla por un cambio de TikTok: `.venv/bin/pip install -U "yt-dlp[default]"` en `~/ops/tiktok-ytdlp`.
+- Las vistas de más de 10 mil vienen redondeadas («12.9K»), igual que en Chrome.
