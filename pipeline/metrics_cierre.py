@@ -4,6 +4,8 @@ Entradas de config/campanas/<id>/:
   cierre.yaml               identidad, contenidos y textos (a mano; los textos citan cifras con {marcadores})
   cierre_datos.yaml         base de CreatorsWay (scripts/importar_cierre.py)
   cierre_publicas.yaml      cifras públicas leídas por Datalítica, por código de publicación
+  cierre_paneles.yaml       panel privado del creador más reciente que la base (opcional)
+  cierre_eficiencia.yaml    costo por visualización y por interacción, sin la inversión (opcional)
   cierre_conversacion.yaml  comentarios clasificados (scripts/analizar_cierre.py)
 
 Definiciones:
@@ -27,12 +29,14 @@ PUBLICAS = ("v", "likes", "comments", "shares", "saves")
 REDES = {"ig": "Reels", "tt": "TikTok", "st": "Historias", "yt": "YouTube Shorts"}
 
 
-def combinar(p: dict[str, Any], pub: dict[str, Any] | None) -> dict[str, Any]:
+def combinar(p: dict[str, Any], pub: dict[str, Any] | None, panel: dict[str, Any] | None = None) -> dict[str, Any]:
     """La pieza con la mayor cifra conocida de cada métrica pública; lo que nadie tiene sigue en None."""
     out = dict(p)
     for k in PUBLICAS:
         vals = [x for x in (p.get(k), (pub or {}).get(k)) if x is not None]
         out[k] = max(vals) if vals else None
+    for k, x in (panel or {}).items():   # el panel privado más reciente también trae alcance y seguidores
+        out[k] = max(x, out.get(k) or 0)
     return out
 
 
@@ -171,7 +175,8 @@ def build_data(client: dict[str, Any], cid: str) -> dict[str, Any]:
     cfg, pub = _yaml(cid, "cierre.yaml"), _yaml(cid, "cierre_publicas.yaml")
     conv = _yaml(cid, "cierre_conversacion.yaml").get("vistas", {})
     por_codigo = pub.get("publicaciones", {})
-    piezas = [combinar(p, por_codigo.get(p["codigo"])) for p in _yaml(cid, "cierre_datos.yaml")["piezas"]]
+    paneles = _yaml(cid, "cierre_paneles.yaml").get("publicaciones", {})
+    piezas = [combinar(p, por_codigo.get(p["codigo"]), paneles.get(p["codigo"])) for p in _yaml(cid, "cierre_datos.yaml")["piezas"]]
     metas = cfg.get("metas") or []
     vistas = {"todo": vista(piezas, cid, metas)}
     if len(cfg["marcas"]) > 1:
@@ -181,5 +186,5 @@ def build_data(client: dict[str, Any], cid: str) -> dict[str, Any]:
         "id": cid, "tipo": "cierre", "titulo": cfg["titulo"], "marcas": cfg["marcas"], "creadores": cfg["creadores"],
         "periodo": {k: str(x) for k, x in cfg["periodo"].items()}, "agencia": client["agencia"]["nombre"], "vistas": vistas, "conv": conv,
         "textos": llenar(cfg["textos"], marcadores(vistas, conv)), "corte": str(pub.get("capturado") or cfg["corte"]),
-        "corte_base": str(cfg["corte"]), "unidad_historias": cfg.get("unidad_historias", "historias"), "tabs": cfg["tabs"],
+        "corte_base": str(cfg["corte"]), "unidad_historias": cfg.get("unidad_historias", "historias"), "tabs": cfg["tabs"], "eficiencia": _yaml(cid, "cierre_eficiencia.yaml") or None,
     }

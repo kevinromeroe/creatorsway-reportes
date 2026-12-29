@@ -63,12 +63,12 @@ textos:
         Una producción bonita hace que la receta y la marca se recuerden.
   conzazoni:
     resumen: >-
-      Paulina superó su meta. Camila quedó por debajo con el alcance reportado, aunque su ensalada de pasta es hoy el contenido más visto de las dos marcas.
-    titular: "Pasta Conzazoni: *{conzazoni_v}* visualizaciones"
+      Paulina y Camila superaron la meta. La ensalada de pasta, que la gente encuentra buscando en TikTok, es el contenido más visto de las dos marcas.
+    titular: "Conzazoni superó su meta: *{conzazoni_kpi_pct}*"
     bajada: >-
-      Seis recetas y cinco acciones en historias de Paulina y Camila Arias. El alcance reportado fue de {conzazoni_alcance}, el {conzazoni_kpi_pct} de la meta: faltaron {conzazoni_kpi_brecha}.
+      Seis recetas y cinco acciones en historias de Paulina y Camila Arias. Alcanzaron {conzazoni_alcance}, {conzazoni_kpi_brecha} más que la meta, y sumaron {conzazoni_v} visualizaciones.
     meta: >-
-      El alcance es el que mostraban los paneles al capturarlos. No incluye el crecimiento posterior de TikTok: la ensalada de pasta pasó allí de 8.589 a {conzazoni_ensalada_pasta_tt_v} visualizaciones.
+      El alcance de la ensalada de pasta en TikTok es el del panel de Camila del 28 de diciembre; las demás publicaciones conservan el de su captura original.
     canales: Los reels aportaron el {conzazoni_ig_pct} de las visualizaciones y TikTok el {conzazoni_tt_pct}.
     estrellas: Ensalada fría, limón y coliflor, tres formas distintas de comer pasta, fueron las más vistas.
     historias: Las historias generaron {conzazoni_replies} respuestas, mucho más que los comentarios públicos.
@@ -90,8 +90,12 @@ textos:
         d: "La ensalada de pasta y pollo tuvo {conzazoni_ensalada_pasta_v} visualizaciones y {conzazoni_ensalada_pasta_saves} guardados: resuelve el almuerzo."
       - t: Pocos ingredientes, resultado seguro
         d: "La pasta al limón, lista muy rápido, logró {conzazoni_pasta_limon_v} visualizaciones y comentarios de personas que ya la hicieron."
+      - t: La gente busca esta receta
+        d: El 79,1 % de las visualizaciones de la ensalada de pasta en TikTok llegó por búsquedas como «ensalada de pasta» o «ensalada con pasta de tornillo». Titular con las palabras que la gente escribe hace que el video siga trabajando.
+      - t: Público nuevo para la marca
+        d: En ese video, el 99 % de los espectadores no seguía a Camila. El 79 % fueron mujeres y el 52 % tenía entre 25 y 34 años.
       - t: Medir más tarde
-        d: TikTok siguió sumando meses después. Conviene capturar el alcance al publicar, a los 30 días y al cierre.
+        d: La ensalada pasó de 7.200 a 93.100 de alcance después de la primera captura. Conviene capturar el alcance al publicar, a los 30 días y al cierre.
     destacado:
       intro: La forma de contar la receta también se comenta.
       titulo: La estética también vende

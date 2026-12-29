@@ -6,6 +6,7 @@ import yaml
 
 from pipeline.metrics_cierre import build_data, combinar, vista
 from pipeline.util.config import CAMPAIGNS_DIR, load_client
+from scripts.eficiencia_cierre import eficiencia
 
 
 def datos(cid):
@@ -51,6 +52,11 @@ class Reglas(unittest.TestCase):
         self.assertEqual((r["v"], r["likes"], r["comments"], r["alcance"]), (100, 12, 3, 80))
         self.assertIsNone(r["shares"])
 
+    def test_el_panel_del_creador_tambien_actualiza_el_alcance(self):
+        p = {"id": "a", "codigo": "X", "red": "tt", "v": 100, "alcance": 80, "newf": 3}
+        r = combinar(p, {"v": 120}, {"v": 110, "alcance": 95, "newf": 1})
+        self.assertEqual((r["v"], r["alcance"], r["newf"]), (120, 95, 3))
+
     def test_un_dato_que_falta_no_es_cero(self):
         v = vista([{"id": "a", "red": "tt", "contenido": "c", "titulo": "C", "v": None, "alcance": 5, "likes": None,
                     "comments": None, "shares": None, "saves": None}])
@@ -73,8 +79,8 @@ class Informes(unittest.TestCase):
         vs = self.d["bucatti-conzazoni-2026"]["vistas"]
         self.assertEqual(vs["todo"]["v"], vs["bucatti"]["v"] + vs["conzazoni"]["v"])
         self.assertEqual(round(vs["bucatti"]["kpi"]["pct"], 3), 1.151)
-        self.assertEqual(round(vs["conzazoni"]["kpi"]["pct"], 3), 0.994)
-        self.assertEqual(round(vs["conzazoni"]["kpi"]["pct_observado"], 3), 0.954)
+        self.assertEqual(round(vs["conzazoni"]["kpi"]["pct"], 3), 1.409)   # con el panel del 28-dic
+        self.assertEqual(round(vs["conzazoni"]["kpi"]["pct_observado"], 3), 1.369)
 
     def test_todas_las_vistas_tienen_balanza_y_cuadra(self):
         for d in self.d.values():
@@ -91,12 +97,17 @@ class Informes(unittest.TestCase):
                 for c in v["contenidos"]:
                     self.assertEqual(c["comments"], sum(r["comments"] or 0 for r in c["redes"]))
 
+    def test_la_eficiencia_no_revela_la_inversion(self):
+        self.assertEqual(eficiencia({"todo": 1000}, {"todo": {"v": 50, "i": 3}}), {"todo": {"cpv": 20, "cpi": 333}})
+        for d in self.d.values():   # es opcional: solo aparece si la campaña tiene cierre_eficiencia.yaml
+            self.assertTrue(all(set(e) == {"cpv", "cpi"} for e in (d["eficiencia"] or {}).values()))
+
     def test_la_meta_se_muestra_una_vez_por_creadora(self):
         vs = self.d["bucatti-conzazoni-2026"]["vistas"]
         cs = {c["creador"]: c for c in vs["todo"]["kpi"]["creadores"]}
         self.assertEqual(len(vs["todo"]["kpi"]["creadores"]), 2)
-        self.assertEqual((cs["camila-arias"]["alcance"], cs["camila-arias"]["meta"]), (180_036, 174_000))
-        self.assertEqual(round(cs["camila-arias"]["pct"], 3), 1.035)
+        self.assertEqual((cs["camila-arias"]["alcance"], cs["camila-arias"]["meta"]), (265_936, 174_000))
+        self.assertEqual(round(cs["camila-arias"]["pct"], 3), 1.528)
         self.assertEqual(cs["camila-arias"]["marcas"], ["conzazoni", "bucatti"])
         self.assertEqual((round(cs["paulina"]["pct"], 3), round(cs["paulina"]["pct_observado"], 3)), (1.048, 0.979))
         self.assertEqual([c["alcance"] for c in vs["bucatti"]["kpi"]["creadores"]], [100_126])

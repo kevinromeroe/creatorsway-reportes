@@ -192,6 +192,9 @@ Si `config/campanas/<id>/cierre.yaml` existe, `build_reporte.py` genera el infor
    Los hilos de Instagram solo salen por Apify (`apify~instagram-comment-scraper`, `includeNestedComments`, US$ 0,0026 por comentario). Fijar el navegador con `select_browser` y su deviceId, comprobado en `Local Extension Settings` del perfil.
 4. **Textos** en `cierre.yaml`, con `{marcadores}` que se llenan desde los datos. Build, pruebas y revisión de Kevin.
 
+5. **Panel nuevo del creador:** se anota en `cierre_paneles.yaml` (solo sube). **Eficiencia:** `python -m scripts.eficiencia_cierre <id> "<Excel>"`
+   después de cada cambio de cifras; la inversión nunca entra al repo, solo el costo por visualización y por interacción.
+
 **Me gusta de Instagram y Facebook (28-dic-2026):** la cifra del panel del creador ya reúne las dos redes; el cierre no suma Facebook aparte.
 
 ## EMV y ROI

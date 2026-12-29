@@ -146,6 +146,13 @@ function meta(k){
     <div class="mt-b" role="img" aria-label="${pct(c.pct,1)} de la meta"><i style="width:${c.pct/tope*100}%"></i><u style="left:${1/tope*100}%"></u></div>
     <p class="num">${n(c.alcance)} de alcance · meta: ${n(c.meta)}</p>${c.estimado?`<small>Incluye ${n(c.estimado)} de alcance estimado en dos historias. Sin esa parte: ${pct(c.pct_observado,1)}.</small>`:''}</article>`;}).join('')}</section>`;
 }
+/* resultados de costo; la inversión no se muestra ni viaja en los datos */
+function eficiencia(k){
+  const E=(D.eficiencia||{})[k],V=D.vistas[k];if(!E)return '';const gc=V.saves+V.shares;
+  return sh('Eficiencia de la inversión','Cuánto costó cada resultado de la campaña, en pesos colombianos antes de IVA.')+`<section class="card">${tops([
+    ['Costo por visualización',`$ ${n(E.cpv)}`,'Por cada vez que se vio',`${n(V.v)} visualizaciones`],['Costo por interacción',`$ ${n(E.cpi)}`,'Por cada reacción de la gente',`${n(V.i)} interacciones en total`],
+    ['Meta de alcance',pct(V.kpi.pct,1),'Alcanzada',`${n(V.kpi.alcance)} de ${n(V.kpi.meta)}`],['Interés real',pct(gc/V.i),'De las interacciones',`Fueron guardados o compartidos: ${n(gc)}`]])}</section>`;
+}
 function estrellas(k){
   const V=D.vistas[k],P=V.contenidos.filter(c=>c.v).slice(0,3);
   return sh('Los contenidos que más rindieron',T[k].estrellas)+`<section class="stars">${P.map(c=>`<a class="card star" href="${esc((c.redes.find(r=>r.red==='ig')||c.redes[0]).url)}" target="_blank" rel="noopener"><div class="ph">${c.img?`<img src="../${esc(c.img)}" alt="">`:''}</div><div class="tx"><h3>${esc(c.t)}</h3><span class="v num">${short(c.v)}</span><small>visualizaciones, ${pct(c.v/V.v)} del total${k==='todo'&&D.marcas.length>1?` · ${esc(MK[c.marca].nombre)}`:''}</small><small><b>${n(c.saves)}</b> guardados<br><b>${n(c.shares)}</b> compartidos</small></div></a>`).join('')}</section>`;
@@ -221,9 +228,9 @@ function marcas(){
 const pie=()=>`<footer class="foot"><div class="foot-top"><img src="../assets/logo-creatorsway-negro.png" alt="CreatorsWay"></div>
 <div class="legal"><p><strong>© ${new Date().getFullYear()} Datalítica Colombia S.A.S.</strong> · NIT 901.957.313-6 · Todos los derechos reservados. Reporte confidencial preparado para CreatorsWay y ${D.marcas.map(m=>esc(m.nombre)).join(' y ')}; su reproducción o distribución sin autorización está prohibida (Ley 23 de 1982).</p><nav aria-label="Información legal"><a href="../legal/terminos.html">Términos y condiciones de uso</a><a href="../legal/datos-personales.html">Política de tratamiento de datos personales</a><a href="../legal/datos-personales.html#aviso">Aviso de privacidad</a><a href="../legal/datos-personales.html#cookies">Cookies</a><a href="mailto:comercial@datalitica.com.co">comercial@datalitica.com.co</a></nav></div></footer>`;
 const VISTAS={
-  resumen:()=>D.marcas.length>1?impacto('todo')+marcas()+meta('todo')+canales('todo')+estrellas('todo')+conecto('todo')+porPublicacion('todo')+balanza('todo'):impacto('todo')+canales('todo')+estrellas('todo')+conecto('todo')+porPublicacion('todo')+balanza('todo')+conversacion('todo')+shorts('todo')+aprendizajes('todo'),
+  resumen:()=>D.marcas.length>1?impacto('todo')+marcas()+meta('todo')+eficiencia('todo')+canales('todo')+estrellas('todo')+conecto('todo')+porPublicacion('todo')+balanza('todo'):impacto('todo')+canales('todo')+estrellas('todo')+conecto('todo')+porPublicacion('todo')+balanza('todo')+conversacion('todo')+shorts('todo')+aprendizajes('todo'),
   detalle:()=>sh('Todos los contenidos',T.todo.detalle)+piezas('todo')+porPublicacion('todo')+balanza('todo')+balanzaContenidos('todo')+historias('todo')+detalle('todo')};
-D.marcas.length>1&&D.marcas.forEach(m=>VISTAS[m.id]=()=>impacto(m.id)+meta(m.id)+canales(m.id)+estrellas(m.id)+piezas(m.id)+conecto(m.id)+porPublicacion(m.id)+balanza(m.id)+conversacion(m.id)+balanzaContenidos(m.id)+historias(m.id)+aprendizajes(m.id)+detalle(m.id));
+D.marcas.length>1&&D.marcas.forEach(m=>VISTAS[m.id]=()=>impacto(m.id)+meta(m.id)+eficiencia(m.id)+canales(m.id)+estrellas(m.id)+piezas(m.id)+conecto(m.id)+porPublicacion(m.id)+balanza(m.id)+conversacion(m.id)+balanzaContenidos(m.id)+historias(m.id)+aprendizajes(m.id)+detalle(m.id));
 window.REPORT_TABS=D.tabs.map(t=>t.id);
 document.getElementById('nav').innerHTML=D.tabs.map(t=>`<button type="button" id="tab-${t.id}" data-go="${t.id}">${esc(t.label)}</button>`).join('');
 document.getElementById('period').textContent=D.periodo.texto;
