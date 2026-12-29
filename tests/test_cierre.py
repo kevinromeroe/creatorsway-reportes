@@ -107,7 +107,7 @@ class Informes(unittest.TestCase):
             self.assertNotRegex(str(x), r"inversi[oó]n['\"]?:")
         self.assertEqual({m: set(c) for m, c in d["costos"].items()}, {m: {"cpv", "cpi"} for m in ("todo", "conzazoni", "bucatti")})
         self.assertEqual(set(self.d["klarens-2026"]["costos"]), {"todo"})
-        self.assertIsNone(self.d["ilko-2026"]["costos"])   # sin inversión confirmada no se publica
+        self.assertEqual(self.d["ilko-2026"]["costos"], {"todo": {"cpv": 5.3, "cpi": 64}})   # inversión confirmada el 29-dic
 
     def test_ningun_informe_habla_de_roi_ni_emv(self):
         for d in self.d.values():   # CreatorsWay: no aplican (29-dic-2026)
@@ -122,6 +122,7 @@ class Informes(unittest.TestCase):
         self.assertEqual(inversion([("Indicadores para la web", "Resultado"), ("Inversión de seis meses", 50)]), {"todo": 50})
         with self.assertRaises(ValueError):
             inversion([("Inversión estimada (COP)", 12)])
+        self.assertEqual(inversion([("Inversión estimada (COP)", 12)], confirmada=True), {"todo": 12})
 
     def test_la_meta_se_muestra_una_vez_por_creadora(self):
         vs = self.d["bucatti-conzazoni-2026"]["vistas"]

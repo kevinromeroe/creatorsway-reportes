@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """eficiencia_cierre.py — Costo por visualización y por interacción de un informe de cierre.
 
-Uso:  python -m scripts.eficiencia_cierre bucatti-conzazoni-2026 "<Excel con la hoja Eficiencia de la inversión>"
+Uso:  python -m scripts.eficiencia_cierre bucatti-conzazoni-2026 "<Excel con la hoja Eficiencia de la inversión>" [--confirmada]
 Escribe cierre_costos.yaml, que es público. La inversión se lee del Excel (fuera del repo) y nunca se escribe, pero se puede
 calcular con estos costos: correr solo si CreatorsWay pidió mostrarlos (Bucatti y Conzazoni y KLAREN'S, 29-dic-2026).
 Las visualizaciones y las interacciones son las del informe. Volver a correr si cambian las cifras.
@@ -19,13 +19,13 @@ from pipeline.util.config import CAMPAIGNS_DIR, load_client
 from scripts.importar_excel import norm
 
 
-def inversion(rows: list[tuple]) -> dict[str, float]:
-    """{marca o 'todo': pesos}. Una inversión «estimada» no se acepta: CreatorsWay debe confirmarla antes de publicar."""
+def inversion(rows: list[tuple], confirmada: bool = False) -> dict[str, float]:
+    """{marca o 'todo': pesos}. Una inversión «estimada» solo se acepta si ya la confirmaron (--confirmada)."""
     por_nombre = {norm(r[0]): r for r in rows if r[0]}
     if "inversion" in por_nombre:   # una columna por marca
         cab, fila = por_nombre["indicador web"], por_nombre["inversion"]
         return {("todo" if norm(c) == "consolidado" else norm(c)): v for c, v in zip(cab[1:4], fila[1:4])}
-    fila = next((r for k, r in por_nombre.items() if k.startswith("inversion de ") and isinstance(r[1], (int, float))), None)
+    fila = next((r for k, r in por_nombre.items() if k.startswith(("inversion de ", "inversion estimada") if confirmada else "inversion de ") and isinstance(r[1], (int, float))), None)
     if not fila:
         raise ValueError("La hoja no trae una inversión confirmada")
     return {"todo": fila[1]}
@@ -42,7 +42,7 @@ def eficiencia(inv: dict[str, float], vistas: dict[str, dict]) -> dict[str, dict
 def main() -> int:
     cid, xlsx = sys.argv[1], Path(sys.argv[2])
     rows = list(openpyxl.load_workbook(xlsx, data_only=True)["Eficiencia de la inversión"].iter_rows(values_only=True))
-    r = eficiencia(inversion(rows), build_data(load_client(), cid)["vistas"])
+    r = eficiencia(inversion(rows, "--confirmada" in sys.argv), build_data(load_client(), cid)["vistas"])
     (CAMPAIGNS_DIR / cid / "cierre_costos.yaml").write_text(
         "# Generado por scripts/eficiencia_cierre.py: pesos por visualización (cpv) y por interacción (cpi).\n"
         + yaml.safe_dump(r, sort_keys=False), encoding="utf-8")

@@ -398,10 +398,10 @@ function costos(k){
 /* campaña sin meta de alcance: costos y lo que rindió cada peso */
 function eficienciaSinMeta(k){
   const E=(D.costos||{})[k],V=D.vistas[k];if(!E)return '';
-  const Y=V.redes.find(r=>r.red==='yt'),gc=V.saves+V.shares,al=V.alcance-(Y?Y.alcance:0),mil=Math.round(1000/E.cpv/10)*10;
+  const Y=V.redes.find(r=>r.red==='yt'),gc=V.saves+V.shares,G=V.redes.find(r=>r.red==='ig'),al=V.alcance_completo?{i:V.i,a:V.alcance-(Y?Y.alcance:0),t:Y?'Sin contar YouTube':'En todas las plataformas'}:{i:G.i,a:G.alcance,t:'Solo los reels, que tienen el dato completo'},mil=Math.round(1000/E.cpv/10)*10;
   return sh('Eficiencia de la inversión','Lo que rindió cada peso invertido en la campaña.')+costos(k)+`<section class="card">${tops([
     ['Por cada $ 1.000 invertidos',`≈ ${n(mil)}`,'Visualizaciones','En todas las plataformas'],
-    ['Interacciones sobre alcance',pct(V.i/al,1),'De lo alcanzado reaccionó',Y?'Sin contar YouTube':'En todas las plataformas'],
+    ['Interacciones sobre alcance',pct(al.i/al.a,1),'De lo alcanzado reaccionó',al.t],
     ['Interés real',pct(gc/V.i),'De las interacciones',`Fueron guardados o compartidos: ${n(gc)}`],
     Y&&['Sin costo adicional',n(Y.v),'Visualizaciones en YouTube',`${Y.n} Shorts de bonificación`]])}</section>`;
 }
