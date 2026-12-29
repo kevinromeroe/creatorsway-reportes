@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """eficiencia_cierre.py — Costo por visualización y por interacción de un informe de cierre.
 
-Uso:  python -m scripts.eficiencia_cierre bucatti-conzazoni-2026 "<Excel con la hoja Eficiencia de la inversión>" <salida.yaml FUERA del repo>
-Para la hoja privada de la marca. Estos costos no van al repo ni al sitio (son públicos): multiplicados por las
-visualizaciones dan la inversión.
+Uso:  python -m scripts.eficiencia_cierre bucatti-conzazoni-2026 "<Excel con la hoja Eficiencia de la inversión>"
+Escribe cierre_costos.yaml, que es público. La inversión se lee del Excel (fuera del repo) y nunca se escribe, pero se puede
+calcular con estos costos: correr solo si CreatorsWay pidió mostrarlos (Bucatti y Conzazoni, 29-dic-2026).
 Las visualizaciones y las interacciones son las del informe. Volver a correr si cambian las cifras.
 """
 from __future__ import annotations
@@ -15,7 +15,7 @@ import openpyxl
 import yaml
 
 from pipeline.metrics_cierre import build_data
-from pipeline.util.config import PROJECT_ROOT, load_client
+from pipeline.util.config import CAMPAIGNS_DIR, load_client
 from scripts.importar_excel import norm
 
 
@@ -32,11 +32,9 @@ def eficiencia(inv: dict[str, float], vistas: dict[str, dict]) -> dict[str, dict
 
 
 def main() -> int:
-    cid, xlsx, salida = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]).resolve()
-    if PROJECT_ROOT in salida.parents:
-        raise SystemExit("La salida debe quedar fuera del repo: el repo es público")
+    cid, xlsx = sys.argv[1], Path(sys.argv[2])
     r = eficiencia(inversion(xlsx), build_data(load_client(), cid)["vistas"])
-    salida.write_text(
+    (CAMPAIGNS_DIR / cid / "cierre_costos.yaml").write_text(
         "# Generado por scripts/eficiencia_cierre.py: pesos por visualización (cpv) y por interacción (cpi).\n"
         + yaml.safe_dump(r, sort_keys=False), encoding="utf-8")
     print("[OK]", cid, r)

@@ -97,14 +97,16 @@ class Informes(unittest.TestCase):
                 for c in v["contenidos"]:
                     self.assertEqual(c["comments"], sum(r["comments"] or 0 for r in c["redes"]))
 
-    def test_la_eficiencia_web_compara_contra_la_meta_y_no_lleva_costos(self):
+    def test_la_eficiencia_muestra_costos_por_resultado_sin_la_inversion(self):
         self.assertEqual(eficiencia({"todo": 1000}, {"todo": {"v": 50, "i": 3}}), {"todo": {"cpv": 20, "cpi": 333}})
         d = self.d["bucatti-conzazoni-2026"]
         k = d["vistas"]["todo"]["kpi"]
         self.assertEqual((round(k["pct"] - 1, 2), round(1 - 1 / k["pct"], 2)), (0.33, 0.25))
         self.assertEqual({m: d["vistas"][m]["kpi"]["acciones"] for m in ("todo", "conzazoni", "bucatti")}, {"todo": 25, "conzazoni": 16, "bucatti": 9})
         for x in self.d.values():
-            self.assertNotRegex(str(x), r"cpv|cpi|inversi[oó]n['\"]?:")
+            self.assertNotRegex(str(x), r"inversi[oó]n['\"]?:")
+        self.assertEqual({m: set(c) for m, c in d["costos"].items()}, {m: {"cpv", "cpi"} for m in ("todo", "conzazoni", "bucatti")})
+        self.assertIsNone(self.d["ilko-2026"]["costos"])   # sin inversión confirmada no se publica
 
     def test_la_meta_se_muestra_una_vez_por_creadora(self):
         vs = self.d["bucatti-conzazoni-2026"]["vistas"]

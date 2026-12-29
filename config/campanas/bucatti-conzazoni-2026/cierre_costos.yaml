@@ -1,0 +1,10 @@
+# Generado por scripts/eficiencia_cierre.py: pesos por visualización (cpv) y por interacción (cpi).
+conzazoni:
+  cpv: 42
+  cpi: 811
+bucatti:
+  cpv: 44
+  cpi: 714
+todo:
+  cpv: 43
+  cpi: 777

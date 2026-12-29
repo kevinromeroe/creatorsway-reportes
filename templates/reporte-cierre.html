@@ -74,6 +74,10 @@ i.p{background:var(--pos)} i.n{background:var(--neu)} i.x{background:var(--neg)}
 .eb-t{display:grid;gap:8px} .eb-t>div{display:grid;grid-template-columns:62px minmax(0,1fr) 66px;gap:10px;align-items:center;font-size:13px} .eb-t b{text-align:right}
 .eb-p{display:flex;height:20px;gap:2px} .eb-p i{display:block;border-radius:4px} .eb-p .pa{background:#B4B4AC} .eb-p .lo{background:#000} .eb-p .ex{background:var(--pos)}
 .eb-m{white-space:nowrap;font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.1;text-align:right;color:var(--pos)} .eb-m small{display:block;font-size:12.5px;font-weight:500;letter-spacing:0;color:#000}
+.cos{display:grid;grid-template-columns:minmax(0,1.15fr) repeat(3,minmax(0,1fr));gap:16px 24px;align-items:center;margin-block:0;border:3px solid #000}
+.cos h3{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+.cos div{border-left:1px solid var(--linea);padding-left:24px} .cos b{display:block;font-size:clamp(36px,4.4vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.cos span{font-size:14px} .cos small{grid-column:1/-1;font-size:12.5px}
 .efi-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px} .efi-3 .card{display:grid;gap:4px;align-content:start} .efi-3 .card:first-child{background:var(--amarillo)}
 .efi-3 span,.efi-3 p{font-size:14px} .efi-3 strong{font-size:clamp(34px,3.6vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
 .dest{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
@@ -113,10 +117,10 @@ td.mx{background:var(--amarillo-suave);font-weight:800}
 .marca .big{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
 .marca button{justify-self:start}
 @media (max-width:1000px){.hero,.stars,.marcas{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:820px){.efi,.efi-3{grid-template-columns:minmax(0,1fr)}.eb{grid-template-columns:52px minmax(0,1fr)}.eb img{width:52px}.eb-t{grid-column:1/-1;grid-row:2}.eb-m{text-align:left}}
+@media (max-width:820px){.cos{grid-template-columns:minmax(0,1fr)}.cos div{border-left:0;padding-left:0;border-top:1px solid var(--linea);padding-top:12px}.efi,.efi-3{grid-template-columns:minmax(0,1fr)}.eb{grid-template-columns:52px minmax(0,1fr)}.eb img{width:52px}.eb-t{grid-column:1/-1;grid-row:2}.eb-m{text-align:left}}
 @media (max-width:760px){.dest{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.cp{grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px}.cp>img{width:64px;height:92px}.cp blockquote{grid-column:1/-1}.bal-r>div{grid-template-columns:minmax(0,1fr)}.hero{padding:26px 22px}.star{grid-template-columns:104px minmax(0,1fr)}.star .ph{min-height:180px}}
-@media print{.efi,.efi-3,.cp,.dest,.bal,.tops div,.mt,.star,.marca,.learn .card,.quote{break-inside:avoid}.sec-t{break-after:avoid}.hero{padding:28px}}
+@media print{.cos,.efi,.efi-3,.cp,.dest,.bal,.tops div,.mt,.star,.marca,.learn .card,.quote{break-inside:avoid}.sec-t{break-after:avoid}.hero{padding:28px}}
 </style>
 </head>
 <body>
@@ -158,14 +162,18 @@ function meta(k){
     <div class="mt-b" role="img" aria-label="${pct(c.pct,1)} de la meta"><i style="width:${c.pct/tope*100}%"></i><u style="left:${1/tope*100}%"></u></div>
     <p class="num">${n(c.alcance)} de alcance · meta: ${n(c.meta)}</p>${c.estimado?`<small>Incluye ${n(c.estimado)} de alcance estimado en dos historias. Sin esa parte: ${pct(c.pct_observado,1)}.</small>`:''}</article>`;}).join('')}</section>`;
 }
-/* rendimiento frente a lo pactado; los costos no van aquí porque permiten calcular la inversión */
+/* rendimiento frente a lo pactado y, si la campaña los tiene, costos por resultado (sin la inversión) */
 function eficiencia(k){
   const V=D.vistas[k],K=V.kpi;if(!K||K.pct<=1)return '';
   const M=k==='todo'?D.marcas:[MK[k]],mx=Math.max(...M.map(m=>D.vistas[m.id]?.kpi.alcance||K.alcance)),gc=V.saves+V.shares;
   const menos=x=>pct(1-1/x)+' menos';
   return sh('Eficiencia de la inversión','Lo que rindió la campaña frente a lo que se pactó.')+`<section class="efi"><article class="card efi-h"><strong class="num">${pct(K.pct-1)}</strong><h3>más alcance del pactado, con la misma inversión</h3><p>${M.map(m=>esc(m.nombre)).join(' y ')} ${M.length>1?'sumaron':'sumó'} ${n(K.alcance)} de alcance frente a una meta de ${n(K.meta)}.</p></article>
   <article class="card efi-b">${M.map(m=>{const q=D.vistas[m.id].kpi;return `<div class="eb"><img src="../${esc(m.logo)}" alt="${esc(m.nombre)}"><div class="eb-t"><div><span>Pactado</span><div class="eb-p"><i class="pa" style="width:${q.meta/mx*100}%"></i></div><b class="num">${n(q.meta)}</b></div><div><span>Logrado</span><div class="eb-p"><i class="lo" style="width:${q.meta/mx*100}%"></i><i class="ex" style="width:${(q.alcance-q.meta)/mx*100}%"></i></div><b class="num">${n(q.alcance)}</b></div></div><div class="eb-m num">+${pct(q.pct-1,1)}<small>más alcance</small></div></div>`;}).join('')}</article></section>
-  <section class="efi-3"><article class="card"><span>Costo por alcance</span><strong>${menos(K.pct)}</strong><p>de lo previsto.${M.length>1?' '+M.map(m=>`${esc(m.nombre)}: ${menos(D.vistas[m.id].kpi.pct)}.`).join(' '):''}</p></article><article class="card"><span>Interés real</span><strong>${pct(gc/V.i)}</strong><p>de las interacciones fueron guardados o compartidos: ${n(gc)}.</p></article><article class="card"><span>Acciones entregadas</span><strong>${V.n} de ${K.acciones}</strong><p>Reels, TikToks e historias del plan.</p></article></section>`;
+  ${costos(k)}<section class="efi-3"><article class="card"><span>Costo por alcance</span><strong>${menos(K.pct)}</strong><p>de lo previsto.${M.length>1?' '+M.map(m=>`${esc(m.nombre)}: ${menos(D.vistas[m.id].kpi.pct)}.`).join(' '):''}</p></article><article class="card"><span>Interés real</span><strong>${pct(gc/V.i)}</strong><p>de las interacciones fueron guardados o compartidos: ${n(gc)}.</p></article><article class="card"><span>Acciones entregadas</span><strong>${V.n} de ${K.acciones}</strong><p>Reels, TikToks e historias del plan.</p></article></section>`;
+}
+function costos(k){
+  const E=(D.costos||{})[k],V=D.vistas[k];if(!E)return '';
+  return `<section class="card cos"><h3>¿Cuánto costó cada resultado?</h3><div><b class="num">$ ${n(E.cpv)}</b><span>por visualización</span></div><div><b class="num">$ ${n(E.cpi)}</b><span>por interacción</span></div><div><b class="num">${n(V.i)}</b><span>interacciones en total</span></div><small>Pesos colombianos antes de IVA.</small></section>`;
 }
 function estrellas(k){
   const V=D.vistas[k],P=V.contenidos.filter(c=>c.v).slice(0,3);
