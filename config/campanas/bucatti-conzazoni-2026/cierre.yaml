@@ -8,6 +8,7 @@ creadores:
   - {id: camila-arias, nombre: Camila Arias, avatar: assets/bucatti-conzazoni-2026/avatar-camila-arias.jpg}
 periodo: {desde: 2026-05-01, hasta: 2026-08-31, texto: May a ago 2026}
 corte: 2026-12-26
+nota_costos: Pesos colombianos antes de IVA.
 metas:   # KPI mensual × 3 meses (hoja KPI)
   - {marca: conzazoni, creador: paulina, meta: 120000, acciones: 7}
   - {marca: conzazoni, creador: camila-arias, meta: 87000, acciones: 9}

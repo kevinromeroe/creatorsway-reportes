@@ -74,9 +74,9 @@ i.p{background:var(--pos)} i.n{background:var(--neu)} i.x{background:var(--neg)}
 .eb-t{display:grid;gap:8px} .eb-t>div{display:grid;grid-template-columns:62px minmax(0,1fr) 66px;gap:10px;align-items:center;font-size:13px} .eb-t b{text-align:right}
 .eb-p{display:flex;height:20px;gap:2px} .eb-p i{display:block;border-radius:4px} .eb-p .pa{background:#B4B4AC} .eb-p .lo{background:#000} .eb-p .ex{background:var(--pos)}
 .eb-m{white-space:nowrap;font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.1;text-align:right;color:var(--pos)} .eb-m small{display:block;font-size:12.5px;font-weight:500;letter-spacing:0;color:#000}
-.cos{display:grid;grid-template-columns:minmax(0,1.15fr) repeat(3,minmax(0,1fr));gap:16px 24px;align-items:center;margin-block:0;border:3px solid #000}
+.cos{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr) minmax(0,.85fr) minmax(0,1.3fr);gap:16px 24px;align-items:center;margin-block:0;border:3px solid #000}
 .cos h3{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
-.cos div{border-left:1px solid var(--linea);padding-left:24px} .cos b{display:block;font-size:clamp(36px,4.4vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.cos div{border-left:1px solid var(--linea);padding-left:24px} .cos b{display:block;font-size:clamp(36px,4vw,52px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
 .cos span{font-size:14px} .cos small{grid-column:1/-1;font-size:12.5px}
 .efi-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px} .efi-3 .card{display:grid;gap:4px;align-content:start} .efi-3 .card:first-child{background:var(--amarillo)}
 .efi-3 span,.efi-3 p{font-size:14px} .efi-3 strong{font-size:clamp(34px,3.6vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
@@ -164,16 +164,27 @@ function meta(k){
 }
 /* rendimiento frente a lo pactado y, si la campaña los tiene, costos por resultado (sin la inversión) */
 function eficiencia(k){
-  const V=D.vistas[k],K=V.kpi;if(!K||K.pct<=1)return '';
+  const V=D.vistas[k],K=V.kpi;if(!K)return eficienciaSinMeta(k);if(K.pct<=1)return '';
   const M=k==='todo'?D.marcas:[MK[k]],mx=Math.max(...M.map(m=>D.vistas[m.id]?.kpi.alcance||K.alcance)),gc=V.saves+V.shares;
   const menos=x=>pct(1-1/x)+' menos';
   return sh('Eficiencia de la inversión','Lo que rindió la campaña frente a lo que se pactó.')+`<section class="efi"><article class="card efi-h"><strong class="num">${pct(K.pct-1)}</strong><h3>más alcance del pactado, con la misma inversión</h3><p>${M.map(m=>esc(m.nombre)).join(' y ')} ${M.length>1?'sumaron':'sumó'} ${n(K.alcance)} de alcance frente a una meta de ${n(K.meta)}.</p></article>
   <article class="card efi-b">${M.map(m=>{const q=D.vistas[m.id].kpi;return `<div class="eb"><img src="../${esc(m.logo)}" alt="${esc(m.nombre)}"><div class="eb-t"><div><span>Pactado</span><div class="eb-p"><i class="pa" style="width:${q.meta/mx*100}%"></i></div><b class="num">${n(q.meta)}</b></div><div><span>Logrado</span><div class="eb-p"><i class="lo" style="width:${q.meta/mx*100}%"></i><i class="ex" style="width:${(q.alcance-q.meta)/mx*100}%"></i></div><b class="num">${n(q.alcance)}</b></div></div><div class="eb-m num">+${pct(q.pct-1,1)}<small>más alcance</small></div></div>`;}).join('')}</article></section>
   ${costos(k)}<section class="efi-3"><article class="card"><span>Costo por alcance</span><strong>${menos(K.pct)}</strong><p>de lo previsto.${M.length>1?' '+M.map(m=>`${esc(m.nombre)}: ${menos(D.vistas[m.id].kpi.pct)}.`).join(' '):''}</p></article><article class="card"><span>Interés real</span><strong>${pct(gc/V.i)}</strong><p>de las interacciones fueron guardados o compartidos: ${n(gc)}.</p></article><article class="card"><span>Acciones entregadas</span><strong>${V.n} de ${K.acciones}</strong><p>Reels, TikToks e historias del plan.</p></article></section>`;
 }
+const peso=v=>v.toLocaleString('es-CO',{maximumFractionDigits:v<10?1:0});
 function costos(k){
   const E=(D.costos||{})[k],V=D.vistas[k];if(!E)return '';
-  return `<section class="card cos"><h3>¿Cuánto costó cada resultado?</h3><div><b class="num">$ ${n(E.cpv)}</b><span>por visualización</span></div><div><b class="num">$ ${n(E.cpi)}</b><span>por interacción</span></div><div><b class="num">${n(V.i)}</b><span>interacciones en total</span></div><small>Pesos colombianos antes de IVA.</small></section>`;
+  return `<section class="card cos"><h3>¿Cuánto costó cada resultado?</h3><div><b class="num">$ ${peso(E.cpv)}</b><span>por visualización</span></div><div><b class="num">$ ${peso(E.cpi)}</b><span>por interacción</span></div><div><b class="num">${n(V.i)}</b><span>interacciones en total</span></div><small>${esc(D.nota_costos)}</small></section>`;
+}
+/* campaña sin meta de alcance: costos y lo que rindió cada peso */
+function eficienciaSinMeta(k){
+  const E=(D.costos||{})[k],V=D.vistas[k];if(!E)return '';
+  const Y=V.redes.find(r=>r.red==='yt'),gc=V.saves+V.shares,al=V.alcance-(Y?Y.alcance:0),mil=Math.round(1000/E.cpv/10)*10;
+  return sh('Eficiencia de la inversión','Lo que rindió cada peso invertido en la campaña.')+costos(k)+`<section class="card">${tops([
+    ['Por cada $ 1.000 invertidos',`≈ ${n(mil)}`,'Visualizaciones','En todas las plataformas'],
+    ['Interacciones sobre alcance',pct(V.i/al,1),'De lo alcanzado reaccionó',Y?'Sin contar YouTube':'En todas las plataformas'],
+    ['Interés real',pct(gc/V.i),'De las interacciones',`Fueron guardados o compartidos: ${n(gc)}`],
+    Y&&['Sin costo adicional',n(Y.v),'Visualizaciones en YouTube',`${Y.n} Shorts de bonificación`]])}</section>`;
 }
 function estrellas(k){
   const V=D.vistas[k],P=V.contenidos.filter(c=>c.v).slice(0,3);
@@ -250,7 +261,7 @@ function marcas(){
 const pie=()=>`<footer class="foot"><div class="foot-top"><img src="../assets/logo-creatorsway-negro.png" alt="CreatorsWay"></div>
 <div class="legal"><p><strong>© ${new Date().getFullYear()} Datalítica Colombia S.A.S.</strong> · NIT 901.957.313-6 · Todos los derechos reservados. Reporte confidencial preparado para CreatorsWay y ${D.marcas.map(m=>esc(m.nombre)).join(' y ')}; su reproducción o distribución sin autorización está prohibida (Ley 23 de 1982).</p><nav aria-label="Información legal"><a href="../legal/terminos.html">Términos y condiciones de uso</a><a href="../legal/datos-personales.html">Política de tratamiento de datos personales</a><a href="../legal/datos-personales.html#aviso">Aviso de privacidad</a><a href="../legal/datos-personales.html#cookies">Cookies</a><a href="mailto:comercial@datalitica.com.co">comercial@datalitica.com.co</a></nav></div></footer>`;
 const VISTAS={
-  resumen:()=>D.marcas.length>1?impacto('todo')+marcas()+meta('todo')+eficiencia('todo')+canales('todo')+estrellas('todo')+conecto('todo')+porPublicacion('todo')+balanza('todo'):impacto('todo')+canales('todo')+estrellas('todo')+conecto('todo')+porPublicacion('todo')+balanza('todo')+conversacion('todo')+shorts('todo')+aprendizajes('todo'),
+  resumen:()=>D.marcas.length>1?impacto('todo')+marcas()+meta('todo')+eficiencia('todo')+canales('todo')+estrellas('todo')+conecto('todo')+porPublicacion('todo')+balanza('todo'):impacto('todo')+eficiencia('todo')+canales('todo')+estrellas('todo')+conecto('todo')+porPublicacion('todo')+balanza('todo')+conversacion('todo')+shorts('todo')+aprendizajes('todo'),
   detalle:()=>sh('Todos los contenidos',T.todo.detalle)+piezas('todo')+porPublicacion('todo')+balanza('todo')+balanzaContenidos('todo')+historias('todo')+detalle('todo')};
 D.marcas.length>1&&D.marcas.forEach(m=>VISTAS[m.id]=()=>impacto(m.id)+meta(m.id)+eficiencia(m.id)+canales(m.id)+estrellas(m.id)+piezas(m.id)+conecto(m.id)+porPublicacion(m.id)+balanza(m.id)+conversacion(m.id)+balanzaContenidos(m.id)+historias(m.id)+aprendizajes(m.id)+detalle(m.id));
 window.REPORT_TABS=D.tabs.map(t=>t.id);

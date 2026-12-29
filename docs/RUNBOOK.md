@@ -200,6 +200,8 @@ Si `config/campanas/<id>/cierre.yaml` existe, `build_reporte.py` genera el infor
 
 ## EMV y ROI
 
+**No aplican** en los informes de CreatorsWay (lo pidió la agencia, 29-dic-2026). Solo costo por visualización y por interacción.
+
 Están apagados (`emv: null` en `cliente.yaml`, `pago_cop: null` en la campaña). Se activan cuando se tenga el pago de la marca y el benchmark de EMV acordado para ella.
 
 ## PDF en local

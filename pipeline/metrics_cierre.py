@@ -186,5 +186,5 @@ def build_data(client: dict[str, Any], cid: str) -> dict[str, Any]:
         "id": cid, "tipo": "cierre", "titulo": cfg["titulo"], "marcas": cfg["marcas"], "creadores": cfg["creadores"],
         "periodo": {k: str(x) for k, x in cfg["periodo"].items()}, "agencia": client["agencia"]["nombre"], "vistas": vistas, "conv": conv,
         "textos": llenar(cfg["textos"], marcadores(vistas, conv)), "corte": str(pub.get("capturado") or cfg["corte"]),
-        "corte_base": str(cfg["corte"]), "unidad_historias": cfg.get("unidad_historias", "historias"), "tabs": cfg["tabs"], "costos": _yaml(cid, "cierre_costos.yaml") or None,
+        "corte_base": str(cfg["corte"]), "unidad_historias": cfg.get("unidad_historias", "historias"), "tabs": cfg["tabs"], "nota_costos": cfg.get("nota_costos", "Pesos colombianos."), "costos": _yaml(cid, "cierre_costos.yaml") or None,
     }

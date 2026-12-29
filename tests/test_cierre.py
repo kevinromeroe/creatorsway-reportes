@@ -6,7 +6,7 @@ import yaml
 
 from pipeline.metrics_cierre import build_data, combinar, vista
 from pipeline.util.config import CAMPAIGNS_DIR, load_client
-from scripts.eficiencia_cierre import eficiencia
+from scripts.eficiencia_cierre import eficiencia, inversion
 
 
 def datos(cid):
@@ -106,7 +106,22 @@ class Informes(unittest.TestCase):
         for x in self.d.values():
             self.assertNotRegex(str(x), r"inversi[oó]n['\"]?:")
         self.assertEqual({m: set(c) for m, c in d["costos"].items()}, {m: {"cpv", "cpi"} for m in ("todo", "conzazoni", "bucatti")})
+        self.assertEqual(set(self.d["klarens-2026"]["costos"]), {"todo"})
         self.assertIsNone(self.d["ilko-2026"]["costos"])   # sin inversión confirmada no se publica
+
+    def test_ningun_informe_habla_de_roi_ni_emv(self):
+        for d in self.d.values():   # CreatorsWay: no aplican (29-dic-2026)
+            self.assertNotRegex(str(d), r"\b(ROI|EMV)\b|retorno de la inversi[oó]n|valor (equivalente|medi[aá]tico)")
+
+    def test_los_costos_pequenos_llevan_un_decimal(self):
+        self.assertEqual(eficiencia({"todo": 1000}, {"todo": {"v": 300, "i": 20}}), {"todo": {"cpv": 3.3, "cpi": 50}})
+
+    def test_lee_la_inversion_de_cada_formato_y_no_acepta_una_estimada(self):
+        marcas = [("Indicador web", "Conzazoni", "Bucatti", "Consolidado"), ("Inversión", 10, 5, 15)]
+        self.assertEqual(inversion(marcas), {"conzazoni": 10, "bucatti": 5, "todo": 15})
+        self.assertEqual(inversion([("Indicadores para la web", "Resultado"), ("Inversión de seis meses", 50)]), {"todo": 50})
+        with self.assertRaises(ValueError):
+            inversion([("Inversión estimada (COP)", 12)])
 
     def test_la_meta_se_muestra_una_vez_por_creadora(self):
         vs = self.d["bucatti-conzazoni-2026"]["vistas"]
