@@ -9,9 +9,9 @@ creadores:
 periodo: {desde: 2026-05-01, hasta: 2026-08-31, texto: May a ago 2026}
 corte: 2026-12-26
 metas:   # KPI mensual × 3 meses (hoja KPI)
-  - {marca: conzazoni, creador: paulina, meta: 120000}
-  - {marca: conzazoni, creador: camila-arias, meta: 87000}
-  - {marca: bucatti, creador: camila-arias, meta: 87000}
+  - {marca: conzazoni, creador: paulina, meta: 120000, acciones: 7}
+  - {marca: conzazoni, creador: camila-arias, meta: 87000, acciones: 9}
+  - {marca: bucatti, creador: camila-arias, meta: 87000, acciones: 9}
 tabs: [{id: resumen, label: Resumen}, {id: conzazoni, label: Conzazoni}, {id: bucatti, label: Bucatti}]
 piezas:   # fila de la base -> contenido (une el reel con su réplica) y, si el enlace es corto, id del video
   CW-01: {contenido: pasta-coliflor, titulo: Pasta con salsa de coliflor, codigo: "7642392151036267794"}

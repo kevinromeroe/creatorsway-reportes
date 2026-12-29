@@ -5,7 +5,6 @@ Entradas de config/campanas/<id>/:
   cierre_datos.yaml         base de CreatorsWay (scripts/importar_cierre.py)
   cierre_publicas.yaml      cifras públicas leídas por Datalítica, por código de publicación
   cierre_paneles.yaml       panel privado del creador más reciente que la base (opcional)
-  cierre_eficiencia.yaml    costo por visualización y por interacción, sin la inversión (opcional)
   cierre_conversacion.yaml  comentarios clasificados (scripts/analizar_cierre.py)
 
 Definiciones:
@@ -82,7 +81,7 @@ def _kpi(metas: list[dict], ps: list[dict]) -> dict | None:
         mis = [p for p in ps if p["creador"] == c and p["marca"] in marcas]
         creadores.append({"creador": c, "marcas": marcas, **_avance(sum(m["meta"] for m in suyas), mis)})
     con_meta = {(m["marca"], m["creador"]) for m in metas}
-    return {"creadores": creadores, **_avance(sum(m["meta"] for m in metas), [p for p in ps if (p["marca"], p["creador"]) in con_meta])}
+    return {"creadores": creadores, "acciones": sum(m["acciones"] for m in metas), **_avance(sum(m["meta"] for m in metas), [p for p in ps if (p["marca"], p["creador"]) in con_meta])}
 
 
 def vista(ps: list[dict], cid: str = "", metas: list[dict] | None = None) -> dict[str, Any]:
@@ -186,5 +185,5 @@ def build_data(client: dict[str, Any], cid: str) -> dict[str, Any]:
         "id": cid, "tipo": "cierre", "titulo": cfg["titulo"], "marcas": cfg["marcas"], "creadores": cfg["creadores"],
         "periodo": {k: str(x) for k, x in cfg["periodo"].items()}, "agencia": client["agencia"]["nombre"], "vistas": vistas, "conv": conv,
         "textos": llenar(cfg["textos"], marcadores(vistas, conv)), "corte": str(pub.get("capturado") or cfg["corte"]),
-        "corte_base": str(cfg["corte"]), "unidad_historias": cfg.get("unidad_historias", "historias"), "tabs": cfg["tabs"], "eficiencia": _yaml(cid, "cierre_eficiencia.yaml") or None,
+        "corte_base": str(cfg["corte"]), "unidad_historias": cfg.get("unidad_historias", "historias"), "tabs": cfg["tabs"],
     }

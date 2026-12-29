@@ -97,10 +97,14 @@ class Informes(unittest.TestCase):
                 for c in v["contenidos"]:
                     self.assertEqual(c["comments"], sum(r["comments"] or 0 for r in c["redes"]))
 
-    def test_la_eficiencia_no_revela_la_inversion(self):
+    def test_la_eficiencia_web_compara_contra_la_meta_y_no_lleva_costos(self):
         self.assertEqual(eficiencia({"todo": 1000}, {"todo": {"v": 50, "i": 3}}), {"todo": {"cpv": 20, "cpi": 333}})
-        for d in self.d.values():   # es opcional: solo aparece si la campaña tiene cierre_eficiencia.yaml
-            self.assertTrue(all(set(e) == {"cpv", "cpi"} for e in (d["eficiencia"] or {}).values()))
+        d = self.d["bucatti-conzazoni-2026"]
+        k = d["vistas"]["todo"]["kpi"]
+        self.assertEqual((round(k["pct"] - 1, 2), round(1 - 1 / k["pct"], 2)), (0.33, 0.25))
+        self.assertEqual({m: d["vistas"][m]["kpi"]["acciones"] for m in ("todo", "conzazoni", "bucatti")}, {"todo": 25, "conzazoni": 16, "bucatti": 9})
+        for x in self.d.values():
+            self.assertNotRegex(str(x), r"cpv|cpi|inversi[oó]n['\"]?:")
 
     def test_la_meta_se_muestra_una_vez_por_creadora(self):
         vs = self.d["bucatti-conzazoni-2026"]["vistas"]
