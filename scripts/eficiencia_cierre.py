@@ -35,14 +35,23 @@ def pesos(x: float) -> float:
     return round(x) if x >= 10 else round(x, 1)
 
 
-def eficiencia(inv: dict[str, float], vistas: dict[str, dict]) -> dict[str, dict]:
-    return {k: {"cpv": pesos(x / vistas[k]["v"]), "cpi": pesos(x / vistas[k]["i"])} for k, x in inv.items()}
+def eficiencia(inv: dict[str, float], vistas: dict[str, dict], por_alcance: bool = False) -> dict[str, dict]:
+    return {k: {"cpv": pesos(x / vistas[k]["v"]), "cpi": pesos(x / vistas[k]["i"]),
+                **({"cpa": pesos(x / vistas[k]["alcance"])} if por_alcance else {})} for k, x in inv.items()}
+
+
+def por_grupo(rows: list[tuple]) -> dict[str, float]:
+    """Canola: la tabla «Comparativo» trae la inversión de cada grupo."""
+    nombres = {"embajadores + bonos": "embajadores", "micros + jenn": "micros", "campana total": "todo"}
+    return {nombres[norm(r[0])]: r[1] for r in rows if r[0] and norm(r[0]) in nombres and isinstance(r[1], (int, float))}
 
 
 def main() -> int:
     cid, xlsx = sys.argv[1], Path(sys.argv[2])
-    rows = list(openpyxl.load_workbook(xlsx, data_only=True)["Eficiencia de la inversión"].iter_rows(values_only=True))
-    r = eficiencia(inversion(rows, "--confirmada" in sys.argv), build_data(load_client(), cid)["vistas"])
+    wb = openpyxl.load_workbook(xlsx, data_only=True)
+    rows = list(wb[next(h for h in wb.sheetnames if h.startswith("Eficiencia"))].iter_rows(values_only=True))
+    grupos = por_grupo(rows)
+    r = eficiencia(grupos or inversion(rows, "--confirmada" in sys.argv), build_data(load_client(), cid)["vistas"], bool(grupos))
     (CAMPAIGNS_DIR / cid / "cierre_costos.yaml").write_text(
         "# Generado por scripts/eficiencia_cierre.py: pesos por visualización (cpv) y por interacción (cpi).\n"
         + yaml.safe_dump(r, sort_keys=False), encoding="utf-8")

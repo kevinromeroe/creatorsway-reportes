@@ -4,7 +4,7 @@ import unittest
 
 import yaml
 
-from pipeline.metrics_cierre import build_data, combinar, vista
+from pipeline.metrics_cierre import build_data, combinar, interacciones, vista
 from pipeline.util.config import CAMPAIGNS_DIR, load_client
 from scripts.eficiencia_cierre import eficiencia, inversion
 
@@ -45,6 +45,31 @@ class Cuadre(unittest.TestCase):
         self.assertEqual(suma(ps, "v"), 389_875)
 
 
+class CuadrePremier(unittest.TestCase):
+    def test_premier(self):
+        ps = datos("premier-2026")
+        self.assertEqual(len(ps), 46)
+        self.assertEqual(suma(ps, "v"), 25_027_395)
+        self.assertEqual(suma(ps, "alcance"), 10_372_051)
+        self.assertEqual(suma(ps, "inter"), 3_689_000)
+        self.assertEqual(suma(ps, "alcance", creador="juan-food-time"), 6_938_168)
+
+
+class CuadreCanola(unittest.TestCase):
+    def test_canola_cuadra_con_la_guia(self):
+        ps = datos("canola-2026")
+        self.assertEqual((len(ps), suma(ps, "alcance"), suma(ps, "v")), (30, 1_267_938, 1_597_052))
+        self.assertEqual((suma(ps, "alcance", marca="embajadores"), suma(ps, "alcance", marca="micros")), (835_195, 432_743))
+        self.assertEqual(suma(ps, "alcance", bono=True), 156_978)
+
+    def test_las_bonificaciones_suman_al_alcance_pero_no_a_la_meta(self):
+        ps = datos("canola-2026")
+        metas = yaml.safe_load((CAMPAIGNS_DIR / "canola-2026" / "cierre.yaml").read_text(encoding="utf-8"))["metas"]
+        v = vista(ps, "canola-2026", metas)
+        self.assertEqual((v["alcance"], v["kpi"]["alcance"], v["kpi"]["meta"]), (1_267_938, 1_110_960, 760_500))
+        self.assertEqual(round(v["kpi"]["pct"], 3), 1.461)
+
+
 class Reglas(unittest.TestCase):
     def test_la_cifra_publica_solo_sube_y_nunca_borra(self):
         p = {"id": "a", "codigo": "X", "red": "tt", "v": 100, "likes": 9, "comments": None, "alcance": 80}
@@ -56,6 +81,17 @@ class Reglas(unittest.TestCase):
         p = {"id": "a", "codigo": "X", "red": "tt", "v": 100, "alcance": 80, "newf": 3}
         r = combinar(p, {"v": 120}, {"v": 110, "alcance": 95, "newf": 1})
         self.assertEqual((r["v"], r["alcance"], r["newf"]), (120, 95, 3))
+
+    def test_las_interacciones_publicas_completas_mandan_sobre_el_total_del_panel(self):
+        tt = {"red": "tt", "inter": 2_869_357, "likes": 294_100, "comments": 1_352, "shares": 46_200, "saves": 86_456}
+        self.assertEqual(interacciones(tt), 428_108)          # la base de Premier trae un dígito de más
+        ig = {"red": "ig", "inter": 900, "likes": 500, "comments": 20, "shares": None, "saves": None}
+        self.assertEqual(interacciones(ig), 900)              # sin guardados ni compartidos vale el total del panel
+        self.assertEqual(interacciones({"red": "ig", "inter": None, "likes": 5, "comments": 1, "shares": 2, "saves": 3}), 11)
+
+    def test_una_correccion_manual_reemplaza_a_la_base_y_a_lo_publico(self):
+        p = {"id": "a", "codigo": "X", "red": "tt", "v": 5, "comments": 1099}
+        self.assertEqual(combinar(p, {"comments": 61}, None, {"comments": 61})["comments"], 61)
 
     def test_un_dato_que_falta_no_es_cero(self):
         v = vista([{"id": "a", "red": "tt", "contenido": "c", "titulo": "C", "v": None, "alcance": 5, "likes": None,
@@ -108,6 +144,10 @@ class Informes(unittest.TestCase):
         self.assertEqual({m: set(c) for m, c in d["costos"].items()}, {m: {"cpv", "cpi"} for m in ("todo", "conzazoni", "bucatti")})
         self.assertEqual(set(self.d["klarens-2026"]["costos"]), {"todo"})
         self.assertEqual(self.d["ilko-2026"]["costos"], {"todo": {"cpv": 5.3, "cpi": 64}})   # inversión confirmada el 29-dic
+
+    def test_los_costos_por_alcance_solo_salen_cuando_se_piden(self):
+        r = eficiencia({"todo": 1000}, {"todo": {"v": 50, "i": 4, "alcance": 40}}, por_alcance=True)
+        self.assertEqual(r, {"todo": {"cpv": 20, "cpi": 250, "cpa": 25}})
 
     def test_ningun_informe_habla_de_roi_ni_emv(self):
         for d in self.d.values():   # CreatorsWay: no aplican (29-dic-2026)

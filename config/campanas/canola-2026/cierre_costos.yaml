@@ -1,0 +1,13 @@
+# Generado por scripts/eficiencia_cierre.py: pesos por visualización (cpv) y por interacción (cpi).
+embajadores:
+  cpv: 55
+  cpi: 893
+  cpa: 83
+micros:
+  cpv: 16
+  cpi: 149
+  cpa: 24
+todo:
+  cpv: 42
+  cpi: 542
+  cpa: 63

@@ -1,0 +1,122 @@
+# Informe de cierre de Premier 2026 (reemplaza al reporte de seguimiento; campana.yaml y metricas.yaml quedan como historia).
+titulo: 7 creadores
+marcas: [{id: premier, nombre: Premier, logo: assets/logo-premier.png}]
+creadores:
+  - {id: juan-food-time, nombre: Juan Food Time, excel: Juan Food TIme, avatar: assets/premier-2026/avatar-juanfoodtime.jpg}
+  - {id: tatan-arroyo, nombre: Tatan Arroyo, excel: Tatan Arroyo, avatar: assets/premier-2026/avatar-tatanarroyo.jpg}
+  - {id: foggy-reposteria, nombre: Foggy Repostería, excel: Foggy Reposteria, avatar: assets/premier-2026/avatar-foggyreposteria.jpg}
+  - {id: jeison-recetas, nombre: Jeison Recetas, excel: Jeison Recetas, avatar: assets/premier-2026/avatar-jeison_rodriguezchef.jpg}
+  - {id: colombian-bite, nombre: Colombia Bite Club, excel: Colombian Bite, avatar: assets/premier-2026/avatar-colombiabiteclub.jpg}
+  - {id: mateito, nombre: Mateito, excel: Mateito, avatar: assets/premier-2026/avatar-_mateito.jpg}
+  - {id: luisa-savage-fork, nombre: Luisa The Savage Fork, excel: Luisa The Savage Fork, avatar: assets/premier-2026/avatar-luisatorres.co.jpg}
+periodo: {desde: 2026-03-11, hasta: 2026-12-23, texto: Mar a dic 2026}
+corte: 2026-12-30
+sin_desglose: true   # Instagram no trae guardados ni compartidos por separado: solo el total de interacciones del panel
+metas:   # KPI de alcance y acciones del Escenario 3
+  - {marca: premier, creador: juan-food-time, meta: 1380000, acciones: 7}
+  - {marca: premier, creador: tatan-arroyo, meta: 895000, acciones: 7}
+  - {marca: premier, creador: foggy-reposteria, meta: 330000, acciones: 2}
+  - {marca: premier, creador: jeison-recetas, meta: 105000, acciones: 7}
+  - {marca: premier, creador: colombian-bite, meta: 129600, acciones: 11}
+  - {marca: premier, creador: mateito, meta: 506000, acciones: 7}
+  - {marca: premier, creador: luisa-savage-fork, meta: 310000, acciones: 7}
+tabs: [{id: resumen, label: Resumen}, {id: detalle, label: Contenidos y detalle}]
+piezas:   # «Origen fila» de la base -> contenido y código de la publicación (ubicadas por Datalítica; la base no trae enlaces)
+  "71": {f_texto: dic}
+  "72": {contenido: chicken-tenders, titulo: Chicken tenders, codigo: DZgUOyvgXHG}
+  "73": {contenido: patacon, titulo: Patacón con todo, codigo: DdkP_8Qg4S4}
+  "74": {contenido: bunuelos-jeison, titulo: Buñuelos colombianos, codigo: DgNPPTrAHcI, fecha: 2026-11-26}
+  "75": {contenido: chicken-tenders, titulo: Chicken tenders, codigo: "7650663912861437202", cuenta: jeison_rodriguezchef}
+  "76": {contenido: patacon, titulo: Patacón con todo, codigo: "7688122852700196103", cuenta: jeison_rodriguezchef}
+  "77": {contenido: hojaldras, titulo: Hojaldras caseras, codigo: DWZ6B3NDaLO}
+  "78": {contenido: hojaldras, titulo: Hojaldras caseras, codigo: "7622110135216819463", cuenta: foggyreposteria}
+  "81": {contenido: pastelitos-andinos, titulo: Pastelitos andinos, codigo: DVwqnqIje-P}
+  "82": {contenido: pollo-lulo, titulo: Pollo en salsa de lulo, codigo: DXmeS1njSfD}
+  "83": {contenido: pastelitos-andinos, titulo: Pastelitos andinos, codigo: "7641735348158221586", cuenta: tatanarroyo}
+  "87": {contenido: papa-rellena, titulo: Papa rellena colombiana, codigo: DXUePsjkV8w}
+  "88": {contenido: encocado, titulo: Encocado de ceviche de chicharrón, codigo: DaTKBbIxHer}   # la base dice 12-jun; se publicó el 2-jul
+  "89": {contenido: bunuelos-lechona, titulo: Buñuelos de lechona, codigo: DhQcFSFxP0Z}
+  "90": {contenido: papa-rellena, titulo: Papa rellena colombiana, codigo: "7630508311686712584", cuenta: juanfoodtime}
+  "91": {contenido: bunuelos-lechona, titulo: Buñuelos de lechona, codigo: "7722160461843533063", cuenta: juanfoodtime}
+  "94": {contenido: fritanga, titulo: El secreto de una buena fritanga, codigo: DYFdZIrJtGr}
+  "95": {contenido: partido, titulo: Comida para ver el partido, codigo: Da0hbBwp0tY}
+  "96": {contenido: mi-cali, titulo: Mi Cali, codigo: Dc326mFpwY2}
+  "97": {contenido: partido, titulo: Comida para ver el partido, codigo: "7663159011985952021", cuenta: _mateito}
+  "98": {contenido: mi-cali, titulo: Mi Cali, codigo: "7681726944773213460", cuenta: _mateito}
+  "102": {contenido: aceite-ahumado, titulo: Aceite ahumado en casa, codigo: DXe2XITktOl}
+  "103": {contenido: croquetas, titulo: Croquetas de chicharrón con hogao, codigo: DZkv27Jh9dQ}
+  "104": {contenido: mayonesas, titulo: Tres mayonesas de tres regiones, codigo: DfqOBWsSvrp}
+  "105": {contenido: hojuelas, titulo: Hojuelas de Navidad, codigo: Dg0jCa5AG0H}
+  "106": {contenido: bite-agosto, titulo: TikTok de agosto}   # no se ubicó: cifras de la base
+  "107": {contenido: aceite-ajiaco, titulo: Aceite de ajiaco, codigo: "7711476598544928008", cuenta: colombia.bite.clu}
+  "108": {contenido: chuzo, titulo: Chuzo callejero, codigo: "7712944668945714484", cuenta: colombia.bite.clu}
+  "109": {contenido: postre-diciembre, titulo: Torta María Luisa, codigo: "7722573952891030802", cuenta: colombia.bite.clu}
+  "111": {f_texto: "2026"}
+  "112": {contenido: pasteles, titulo: Pasteles brasileños, codigo: DaieZcpuzun}
+  "113": {contenido: flautas, titulo: Flautas ahogadas mexicanas, codigo: Da8MlB5xm0e}
+  "114": {contenido: regalar, titulo: Idea para regalar o emprender, codigo: DdXUqFTRknv}
+  "115": {contenido: sandwiches, titulo: Sándwiches gratinados, codigo: "7710017822017031476", cuenta: luisatorres.co}
+  "116": {contenido: flautas-hawaianas, titulo: Flautas hawaianas, codigo: "7721898160452291841", cuenta: luisatorres.co}
+omitir_destacados:   # no se muestran como destacados; siguen contando en la balanza
+  - "Me la comí y un anuncio también"
+  - "Ufff que datazo, pero si pones el carbón caliente en el aceite no habrá peligro de incendio?"
+  - "Uy socio eso ya es ir contra la corriente☠️☠️"
+  - "Tiene que ser exacto por 2.038 segundos o puede ser 2.039 para mejor cocción?"
+citas:
+  todo:
+    - {tema: Un mensaje de marca que gustó, texto: "Nos dio receta y cuidado del medio ambiente"}
+    - {tema: Elogio, texto: "Si el paraíso tuviera sabor, seguramente sería el de este patacón relleno. ¡Qué obra de arte!"}
+    - {tema: Piden más contenido, texto: "Como se hace la salsa verde?"}
+    - {tema: Antojo que inspira, texto: "Ufff provoca salir pa la cocina de una muchas gracias 🙌🔥 brother y por el tip de aceite"}
+    - {tema: Colombia desde afuera, texto: "Se lo prepararé a mis amigas colombianas aquí en Madrid"}
+    - {tema: Idea de negocio, texto: "Muy chévere me gustaron mucho y más porq puede emprender y venderlos"}
+textos:
+  todo:
+    titular: "Premier la sacó del estadio: *{todo_kpi_pct}* de la meta"
+    bajada: >-
+      Siete creadores llevaron el aceite y el esparcible Premier a las recetas que Colombia fríe en casa. La campaña casi triplicó el
+      alcance pactado y sumó más de 31 millones de visualizaciones.
+    meta: Cinco de los siete creadores superaron su meta, y Juan Food Time la multiplicó por cinco. La línea naranja marca la meta de cada uno.
+    canales: >-
+      TikTok aportó el 60 % del alcance con 14 videos y logró siete veces su meta. Los reels superaron la suya en casi 50 %.
+    estrellas: Hojaldras y papa rellena, dos fritos de casa, reunieron el {todo_top2_pct} de las visualizaciones.
+    historias: Trece historias. Las de Tatan Arroyo superaron su meta de alcance y fueron las más vistas.
+    detalle: Los 24 contenidos de los siete creadores, de mayor a menor número de visualizaciones.
+    comentarios:
+      intro: >-
+        Leímos y clasificamos {todo_com_n} comentarios de Instagram y TikTok. Hay muchísimo antojo, orgullo por los platos y ganas de aprender a hacerlos.
+      puntos:
+        - t: La salsa es la siguiente receta
+          d: Más de 100 comentarios preguntan por las salsas que acompañan los fritos. Es contenido que la audiencia ya está pidiendo.
+        - t: Un mensaje responsable que gusta
+          d: Enseñar qué hacer con el aceite usado recibió aplausos. «Nos dio receta y cuidado del medio ambiente» tuvo 248 me gusta.
+        - t: Los platos despiertan orgullo
+          d: "{todo_com_origen} comentarios debaten de dónde es el plato y cómo se prepara de verdad. La papa rellena enfrentó a colombianos, peruanos, bolivianos y venezolanos."
+        - t: Hay una duda por responder
+          d: Unos 40 comentarios prefieren manteca u otras grasas, o cuestionan los aceites vegetales. Son cerca del 2 %, pero conviene tener lista una respuesta clara.
+        - t: La gente se ve haciéndolo
+          d: Las recetas para emprender y regalar, las flautas y las mayonesas tuvieron comentarios casi todos positivos.
+    destacado:
+      intro: La papa rellena hizo hablar a toda la región.
+      titulo: Un plato con identidad se defiende solo
+      texto: >-
+        El comentario con más apoyo compara dos formas de hacer los fritos colombianos. Cuando la receta toca la identidad, la gente
+        opina, corrige y comparte, y Premier queda en el centro de esa conversación.
+    aprendizajes_intro: Lo que demostró la campaña, con sus propios resultados.
+    aprendizajes:
+      - t: El resultado no dependió de un golpe de suerte
+        d: Sin el alcance de su video más grande, la campaña habría llegado al 147 % de la meta. El éxito se repartió entre varios creadores y contenidos.
+      - t: TikTok multiplicó la inversión
+        d: Con 14 de las 46 publicaciones aportó el 60 % del alcance. Hojaldras y papa rellena siguieron creciendo meses después de publicadas.
+      - t: El frito de siempre gana
+        d: Hojaldras, papa rellena, encocado de chicharrón y pastelitos andinos fueron lo más visto. Son platos en los que el aceite es protagonista y no hay que forzar la marca.
+      - t: Los creadores con metas pequeñas sorprendieron
+        d: Jeison Recetas logró 449 % de su meta y Colombia Bite Club, 246 %. Un solo chuzo callejero alcanzó a 214.900 personas en TikTok, según el panel.
+      - t: La cultura abre la conversación
+        d: Hablar de Cali, de los Andes o de «¿A qué sabe Colombia?» convierte una receta en un tema del que todos quieren opinar.
+      - t: Las series dan continuidad
+        d: Los fritos colombianos de Juan y los postres de Navidad de Colombia Bite Club van por capítulos, y hubo quien preguntó dónde ver los anteriores.
+      - t: Las salsas son una oportunidad lista
+        d: Una serie de salsas y ajíes hechos con Premier responde a lo que más preguntó la audiencia después de la receta.
+      - t: Ajustar metas y formatos por creador
+        d: Mateito y Luisa quedaron por debajo de su meta, aunque sus comentarios fueron buenos. Conviene fijar metas según el alcance real de cada perfil y darles más TikTok.

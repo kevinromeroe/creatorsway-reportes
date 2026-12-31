@@ -29,7 +29,8 @@ PUBLICAS = ("v", "likes", "comments", "shares", "saves")
 REDES = {"ig": "Reels", "tt": "TikTok", "st": "Historias", "yt": "YouTube Shorts"}
 
 
-def combinar(p: dict[str, Any], pub: dict[str, Any] | None, panel: dict[str, Any] | None = None) -> dict[str, Any]:
+def combinar(p: dict[str, Any], pub: dict[str, Any] | None, panel: dict[str, Any] | None = None,
+             correccion: dict[str, Any] | None = None) -> dict[str, Any]:
     """La pieza con la mayor cifra conocida de cada métrica pública; lo que nadie tiene sigue en None."""
     out = dict(p)
     for k in PUBLICAS:
@@ -37,7 +38,7 @@ def combinar(p: dict[str, Any], pub: dict[str, Any] | None, panel: dict[str, Any
         out[k] = max(vals) if vals else None
     for k, x in (panel or {}).items():   # el panel privado más reciente también trae alcance y seguidores
         out[k] = max(x, out.get(k) or 0)
-    return out
+    return {**out, **(correccion or {})}   # errores de digitación de la base (cierre.yaml → correcciones)
 
 
 def _s(ps: list[dict], k: str) -> int:
@@ -50,7 +51,10 @@ def interacciones(p: dict) -> int | None:
     if p["red"] == "yt":
         return None
     partes = [p.get(k) for k in ("likes", "comments", "shares", "saves")]
-    return None if all(x is None for x in partes) else sum(x or 0 for x in partes)
+    if all(x is None for x in partes):
+        return p.get("inter")
+    suma = sum(x or 0 for x in partes)
+    return suma if None not in partes else max(suma, p.get("inter") or 0)   # incompletas: vale el total del panel
 
 
 def _contenido(slug: str, ps: list[dict], cid: str) -> dict:
@@ -79,10 +83,12 @@ def _kpi(metas: list[dict], ps: list[dict]) -> dict | None:
     for c in dict.fromkeys(m["creador"] for m in metas):   # una vez por creadora, aunque trabaje para varias marcas
         suyas = [m for m in metas if m["creador"] == c]
         marcas = [m["marca"] for m in suyas]
-        mis = [p for p in ps if p["creador"] == c and p["marca"] in marcas]
+        mis = [p for p in ps if p["creador"] == c and p["marca"] in marcas and not p.get("bono")]   # lo bonificado no cuenta para la meta
         creadores.append({"creador": c, "marcas": marcas, **_avance(sum(m["meta"] for m in suyas), mis)})
     con_meta = {(m["marca"], m["creador"]) for m in metas}
-    return {"creadores": creadores, "acciones": sum(m["acciones"] for m in metas), **_avance(sum(m["meta"] for m in metas), [p for p in ps if (p["marca"], p["creador"]) in con_meta])}
+    mayor = max(ps, key=lambda p: p.get("alcance") or 0)   # ¿se cumple aun sin el video más viral?
+    return {"creadores": creadores, "sin_mayor": (_s(ps, "alcance") - (mayor.get("alcance") or 0)) / sum(m["meta"] for m in metas),
+            "mayor": mayor["titulo"], "acciones": sum(m["acciones"] for m in metas), **_avance(sum(m["meta"] for m in metas), [p for p in ps if (p["marca"], p["creador"]) in con_meta and not p.get("bono")])}
 
 
 def vista(ps: list[dict], cid: str = "", metas: list[dict] | None = None) -> dict[str, Any]:
@@ -93,9 +99,9 @@ def vista(ps: list[dict], cid: str = "", metas: list[dict] | None = None) -> dic
             fijos.setdefault(p["contenido"], []).append(p)
     contenidos = sorted((_contenido(s, x, cid) for s, x in fijos.items()), key=lambda c: -(c["v"] or 0))
     historias = [{"t": p["titulo"], "marca": p.get("marca"), "creador": p.get("creador"), "fecha": p["fecha"],
-                  "f": fecha_corta(p["fecha"]), "v": p["v"] or 0,
+                  "f": p.get("f_texto") or fecha_corta(p["fecha"]), "v": p["v"] or 0,
                   **{k: p.get(k) for k in ("alcance", "alcance_estimado", "inter", "replies", "sticker", "visits")}}
-                 for p in sorted((p for p in ps if p["red"] == "st"), key=lambda p: p["fecha"])]
+                 for p in sorted((p for p in ps if p["red"] == "st"), key=lambda p: str(p["fecha"] or "9999"))]
     redes = []
     for k, nombre in REDES.items():
         r = [p for p in ps if p["red"] == k]
@@ -176,15 +182,16 @@ def build_data(client: dict[str, Any], cid: str) -> dict[str, Any]:
     conv = _yaml(cid, "cierre_conversacion.yaml").get("vistas", {})
     por_codigo = pub.get("publicaciones", {})
     paneles = _yaml(cid, "cierre_paneles.yaml").get("publicaciones", {})
-    piezas = [combinar(p, por_codigo.get(p["codigo"]), paneles.get(p["codigo"])) for p in _yaml(cid, "cierre_datos.yaml")["piezas"]]
+    piezas = [combinar(p, por_codigo.get(p["codigo"]), paneles.get(p["codigo"]), (cfg.get("correcciones") or {}).get(p["codigo"])) for p in _yaml(cid, "cierre_datos.yaml")["piezas"]]
     metas = cfg.get("metas") or []
     vistas = {"todo": vista(piezas, cid, metas)}
-    if len(cfg["marcas"]) > 1:
-        for mk in cfg["marcas"]:
+    secciones = cfg.get("grupos") or cfg["marcas"]   # Canola se lee por grupo de creadores; las demás, por marca
+    if len(secciones) > 1:
+        for mk in secciones:
             vistas[mk["id"]] = vista([p for p in piezas if p["marca"] == mk["id"]], cid, [x for x in metas if x["marca"] == mk["id"]])
     return {
-        "id": cid, "tipo": "cierre", "titulo": cfg["titulo"], "marcas": cfg["marcas"], "creadores": cfg["creadores"],
+        "id": cid, "tipo": "cierre", "titulo": cfg["titulo"], "marcas": cfg["marcas"], "creadores": cfg["creadores"], "grupos": cfg.get("grupos"), "caso": cfg.get("caso"),
         "periodo": {k: str(x) for k, x in cfg["periodo"].items()}, "agencia": client["agencia"]["nombre"], "vistas": vistas, "conv": conv,
         "textos": llenar(cfg["textos"], marcadores(vistas, conv)), "corte": str(pub.get("capturado") or cfg["corte"]),
-        "corte_base": str(cfg["corte"]), "unidad_historias": cfg.get("unidad_historias", "historias"), "tabs": cfg["tabs"], "nota_costos": cfg.get("nota_costos", "Pesos colombianos."), "costos": _yaml(cid, "cierre_costos.yaml") or None,
+        "corte_base": str(cfg["corte"]), "sin_desglose": bool(cfg.get("sin_desglose")), "unidad_historias": cfg.get("unidad_historias", "historias"), "tabs": cfg["tabs"], "nota_costos": cfg.get("nota_costos", "Pesos colombianos."), "costos": _yaml(cid, "cierre_costos.yaml") or None, "inversion_pct": cfg.get("inversion_pct"),
     }

@@ -21,9 +21,17 @@ from pipeline.util.config import CAMPAIGNS_DIR
 from scripts.analizar_comentarios import EMOJI_HUMOR, EMOJI_POS, norm
 
 PROPIAS = {"recetasbyalexa", "cocinailko_co", "juanfoodtime", "klarenscol", "a.lafresca", "camilaariasmarthe",
-           "pastaconzazoni", "bucatticolombia"}
+           "pastaconzazoni", "bucatticolombia", "premiercolombia", "tatanarroyo", "foggy.reposteria", "jeison_rodriguezchef", "_mateito",
+           "colombiabiteclub", "luisatorres.co", "canola.life", "natyfarah", "b.eats___", "juliana.cocina", "chefanagalvis", "sebastian_coy",
+           "juliaconsciente_mente", "yummy__journey", "cocinantop_", "susisouffle", "cocinadecasa_tatianaheld", "ximepastelera",
+           "marce_cocina_", "patsmartinezl"}
 SUERO = r"suero|\bsuer|sour cream|klaren"
 REGLAS = [   # (tema, patrón, campañas donde aplica o None = todas)
+    ("critica", r"veneno|toxic|canceri|cancer|inflama|grasa animal|manteca|aceites? vegetal|ultraprocesad|publicidad|anuncio|propaganda|me vendi|mucho aceite|puro aceite|mucha grasa|no usen aceite|lo peor|me perdiste|aceite de coco|montón de margarina|mejor mantequilla|con mantequilla", {"premier-2026", "canola-2026"}),
+    ("marca", r"canola|esparcible|margarina|mantequilla", {"canola-2026"}),
+    ("pedido", r"encurtid|curtidos|plato de colombia|ensenanos|para cuando|toca grabar|las cebollas", {"canola-2026"}),
+    ("marca", r"premier|(buen|mejor|ese|gran) aceite|aceite.*(bueno|mejor|excelente|girasol|oliva)|tip de aceite|esparcible", {"premier-2026"}),
+    ("origen", r"peru|venezuel|venezol|bolivi|ecuador|ecuatorian|argentin|mexic|chile|panama|cuba|puerto ric|dominican|brasil|es de aca|no es (de )?colombia|es (de )?colombia|100% colomb|colombiano eso|en cali|en medellin|costen|caleñ|calen|boyac|santander|nariñ|pastus|tolim|cachanga|originari|patrimonio|tradicional|asi no es|eso no es (una )?|arroz|mechada|desmechada|alverja|arveja|con huevo|cedula|le falto", {"premier-2026"}),
     ("dinamica", r"emoji|emogi|adivin|\bdm\b|bandeja de|mis mensajes|el mensaje|diente y besito|que (yo )?gane|mi premio|puedo participar|ya te etiquete", None),
     ("critica", r"alqueria|sinuano|malisimo|sabe (feo|mal)|solo (tiene|t) el nombre|no es suero costeno|creen que eso es suero|suero de verdad|"
                 r"sin marca|no hay necesidad de procesar|propio suero|todo menos a|yogur griego, y te aseguro", {"klarens-2026"}),
@@ -45,6 +53,10 @@ REGLAS = [   # (tema, patrón, campañas donde aplica o None = todas)
                r"\burge|vamos|tesa|de locos|apenas para|parche|noo+|erda|carajo|crack|receta favorita|lo guarde|provoca|olor|manos gloriosas|voy por el mio|guardar|se me hace agua|combo", None),
 ]
 NOMBRES = {
+    "canola-2026": {"marca": "Preguntan o hablan del producto", "critica": "Críticas al aceite o a la publicidad",
+                    "pedido": "Piden otra receta"},
+    "premier-2026": {"origen": "Debate: de dónde es el plato y cómo se prepara", "marca": "Hablan del aceite o de Premier",
+                     "critica": "Críticas al aceite o a la publicidad"},
     "klarens-2026": {"duda_producto": "Qué es el suero costeño, dónde se consigue o con qué reemplazarlo", "marca": "Elogios al suero y a KLAREN'S",
                      "critica": "Prefieren otro suero o no les gusta este",
                      "compra": "Quieren comprar el plato ya hecho", "salud": "Calorías y debate sobre si es fit"},
@@ -129,7 +141,7 @@ def main() -> int:
     for c in coms:
         item = (tema(c["texto"], cid), c["texto"], sentimiento[c["texto"]], c["pieza"]["contenido"])
         grupos["todo"].append(item)
-        if len(cfg["marcas"]) > 1:
+        if len(cfg.get("grupos") or cfg["marcas"]) > 1:
             grupos[c["pieza"]["marca"]].append(item)
     me_gusta = Counter()
     for c in coms:

@@ -1,0 +1,564 @@
+# Generado por scripts/analizar_cierre.py — no editar a mano. Sin nombres de usuario.
+vistas:
+  todo:
+    n: 449
+    balanza:
+      p: 272
+      n: 149
+      x: 28
+    por_contenido:
+      naty-farah-el-mejor-carrot-cake:
+        p: 27
+        n: 30
+        x: 1
+      camila-arias-wrap-de-falafel:
+        p: 6
+        n: 2
+        x: 1
+      b-eats-coca-gomela-de-pincho-y-mazorca:
+        p: 17
+        n: 35
+        x: 3
+      naty-farah-pancakes-esponjosos:
+        p: 18
+        n: 17
+        x: 2
+      juliana-cocina-donas-para-el-dia-de-la-madre:
+        p: 28
+        n: 4
+        x: 0
+      chef-ana-galvis-pizza-montanara-frita:
+        p: 15
+        n: 2
+        x: 1
+      sebastian-coy-snack-dulce-para-el-futbol:
+        p: 22
+        n: 6
+        x: 1
+      julia-conscientemente-milanesas-napolitanas:
+        p: 5
+        n: 0
+        x: 2
+      tatiana-held-papitas-criollas-crocantes-con-champinones:
+        p: 3
+        n: 0
+        x: 0
+      marcela-ocampo-choripan:
+        p: 3
+        n: 2
+        x: 0
+      jenn-yummy-camarones-crujientes-con-miel-picante:
+        p: 25
+        n: 25
+        x: 8
+      xime-gonzalez-snack-para-el-mundial:
+        p: 5
+        n: 0
+        x: 0
+      patricia-martinez-nachos-de-arepa:
+        p: 2
+        n: 0
+        x: 0
+      juliana-cocina-postre-de-fin-de-semana:
+        p: 17
+        n: 4
+        x: 3
+      julia-conscientemente-morango-do-amor:
+        p: 31
+        n: 1
+        x: 0
+      susana-gomez-postre-facil-de-manzana:
+        p: 5
+        n: 1
+        x: 0
+      cocina-anto-mozzarella-sticks:
+        p: 6
+        n: 0
+        x: 0
+      camila-arias-matilda-muffins:
+        p: 12
+        n: 13
+        x: 0
+      chef-ana-galvis-tostadas-francesas-estilo-hong-kong:
+        p: 18
+        n: 4
+        x: 4
+      juliana-cocina-receta-para-ver-el-partido:
+        p: 7
+        n: 3
+        x: 2
+    duda_fuera: 0
+    otros: 51
+    citas:
+    - tema: Antojo
+      texto: ese apanado y esa miel
+      me_gusta: 166
+      pieza: Camarones crujientes con miel picante
+      red: ig
+    - tema: Ya la prepararon
+      texto: Los hice hoy y me quedaron divinos
+      me_gusta: 0
+      pieza: Pancakes esponjosos
+      red: ig
+    - tema: Piden más contenido
+      texto: Por favor la receta de las cebollas encurtidas
+      me_gusta: 9
+      pieza: Coca gomela de pincho y mazorca
+      red: ig
+    - tema: Duda de producto
+      texto: Que es esparcible?
+      me_gusta: 0
+      pieza: El mejor carrot cake
+      red: ig
+    - tema: Apoyo al producto
+      texto: El aceite de canola es considerado una opción saludable para el corazón
+      me_gusta: 0
+      pieza: Camarones crujientes con miel picante
+      red: ig
+    - tema: Impacto visual
+      texto: Parecen fresas dentro de un tomate 🍅, de lo perfectas que se ven 😂
+      me_gusta: 70
+      pieza: Morango do amor
+      red: ig
+    temas:
+    - k: antojo
+      label: Antojo y elogio a la receta
+      n: 248
+      share: 0.5523385300668151
+      balanza:
+        p: 228
+        n: 20
+        x: 0
+    - k: receta
+      label: Preguntas sobre la receta
+      n: 70
+      share: 0.155902004454343
+      balanza:
+        p: 13
+        n: 57
+        x: 0
+    - k: marca
+      label: Preguntan o hablan del producto
+      n: 29
+      share: 0.0645879732739421
+      balanza:
+        p: 4
+        n: 20
+        x: 5
+    - k: pedido
+      label: Piden otra receta
+      n: 25
+      share: 0.0556792873051225
+      balanza:
+        p: 4
+        n: 21
+        x: 0
+    - k: critica
+      label: Críticas al aceite o a la publicidad
+      n: 19
+      share: 0.042316258351893093
+      balanza:
+        p: 1
+        n: 3
+        x: 15
+    - k: humor
+      label: Humor y detalles del video
+      n: 4
+      share: 0.008908685968819599
+      balanza:
+        p: 2
+        n: 2
+        x: 0
+    - k: cocino
+      label: Ya la prepararon
+      n: 3
+      share: 0.0066815144766146995
+      balanza:
+        p: 3
+        n: 0
+        x: 0
+    me_gusta: 787
+    destacados:
+      naty-farah-el-mejor-carrot-cake:
+        texto: Excelente... Me puede explicar donde dice 220 grs canola life y 110
+          grs canola life supongo q se refiere a aceite y mantequilla pero q cantidad
+          corresponde a cada uno por favor
+        me_gusta: 17
+        red: ig
+      camila-arias-wrap-de-falafel:
+        texto: Súper deli se ve
+        me_gusta: 0
+        red: ig
+      b-eats-coca-gomela-de-pincho-y-mazorca:
+        texto: Una coca muy sabrosa 😋 gracias por compartir que talento para algo
+          tan sencillo y tan delicioso de comer😍
+        me_gusta: 3
+        red: ig
+      naty-farah-pancakes-esponjosos:
+        texto: Si no veo tu usuario, habría jurado que era la voz de Silvy Araújo
+          😅😅
+        me_gusta: 55
+        red: tt
+      juliana-cocina-donas-para-el-dia-de-la-madre:
+        texto: “La vida es mejor con un postrecito” si, si y SI 🤤 esas donitas pueden
+          alegrar cualquier corazón
+        me_gusta: 4
+        red: ig
+      chef-ana-galvis-pizza-montanara-frita:
+        texto: Que ricoooo ❤️❤️
+        me_gusta: 3
+        red: ig
+      sebastian-coy-snack-dulce-para-el-futbol:
+        texto: Me pido unos 10, chef. Jejeje.
+        me_gusta: 3
+        red: ig
+      julia-conscientemente-milanesas-napolitanas:
+        texto: Mi favorita 😍
+        me_gusta: 2
+        red: ig
+      tatiana-held-papitas-criollas-crocantes-con-champinones:
+        texto: Que ricooooo 😍😍😍❤️
+        me_gusta: 1
+        red: ig
+      marcela-ocampo-choripan:
+        texto: Deli!!!!!🔥
+        me_gusta: 1
+        red: ig
+      jenn-yummy-camarones-crujientes-con-miel-picante:
+        texto: ese apanado y esa miel 😮‍💨😮‍💨😮‍💨
+        me_gusta: 166
+        red: ig
+      xime-gonzalez-snack-para-el-mundial:
+        texto: Que deliciaaaa🫠🫠🫠
+        me_gusta: 1
+        red: ig
+      patricia-martinez-nachos-de-arepa:
+        texto: Uffff me encantó !!!!
+        me_gusta: 1
+        red: ig
+      juliana-cocina-postre-de-fin-de-semana:
+        texto: Amoooo se ve super facil🙊🤤
+        me_gusta: 1
+        red: ig
+      julia-conscientemente-morango-do-amor:
+        texto: Parecen fresas dentro de un tomate 🍅, de lo perfectas que se ven 😂
+        me_gusta: 70
+        red: ig
+      susana-gomez-postre-facil-de-manzana:
+        texto: Me encanta 😍 no sabía que ese aceite se hacía ese tipo de repostería
+          que delicia.
+        me_gusta: 1
+        red: ig
+      cocina-anto-mozzarella-sticks:
+        texto: Anto que delicia ❤️
+        me_gusta: 2
+        red: ig
+      camila-arias-matilda-muffins:
+        texto: 😍😍😍 una receta de postre de chocolate sin horno porfa😍😍😍
+        me_gusta: 1
+        red: tt
+      chef-ana-galvis-tostadas-francesas-estilo-hong-kong:
+        texto: gracias por una receta más para consentir a mi familia !! ya los estoy
+          mal enseñando por tu culpa 😂
+        me_gusta: 6
+        red: tt
+      juliana-cocina-receta-para-ver-el-partido:
+        texto: 'Ay y yo sigo en la etapa: si invito gente, pido domicilio jajajaja'
+        me_gusta: 47
+        red: tt
+    mas_apoyado:
+      texto: ese apanado y esa miel 😮‍💨😮‍💨😮‍💨
+      me_gusta: 166
+      pieza: Camarones crujientes con miel picante
+      red: ig
+  embajadores:
+    n: 364
+    balanza:
+      p: 223
+      n: 121
+      x: 20
+    por_contenido:
+      naty-farah-el-mejor-carrot-cake:
+        p: 27
+        n: 30
+        x: 1
+      camila-arias-wrap-de-falafel:
+        p: 6
+        n: 2
+        x: 1
+      b-eats-coca-gomela-de-pincho-y-mazorca:
+        p: 17
+        n: 35
+        x: 3
+      naty-farah-pancakes-esponjosos:
+        p: 18
+        n: 17
+        x: 2
+      juliana-cocina-donas-para-el-dia-de-la-madre:
+        p: 28
+        n: 4
+        x: 0
+      chef-ana-galvis-pizza-montanara-frita:
+        p: 15
+        n: 2
+        x: 1
+      sebastian-coy-snack-dulce-para-el-futbol:
+        p: 22
+        n: 6
+        x: 1
+      julia-conscientemente-milanesas-napolitanas:
+        p: 5
+        n: 0
+        x: 2
+      juliana-cocina-postre-de-fin-de-semana:
+        p: 17
+        n: 4
+        x: 3
+      julia-conscientemente-morango-do-amor:
+        p: 31
+        n: 1
+        x: 0
+      camila-arias-matilda-muffins:
+        p: 12
+        n: 13
+        x: 0
+      chef-ana-galvis-tostadas-francesas-estilo-hong-kong:
+        p: 18
+        n: 4
+        x: 4
+      juliana-cocina-receta-para-ver-el-partido:
+        p: 7
+        n: 3
+        x: 2
+    duda_fuera: 0
+    otros: 41
+    citas: []
+    temas:
+    - k: antojo
+      label: Antojo y elogio a la receta
+      n: 198
+      share: 0.5439560439560439
+      balanza:
+        p: 185
+        n: 13
+        x: 0
+    - k: receta
+      label: Preguntas sobre la receta
+      n: 53
+      share: 0.14560439560439561
+      balanza:
+        p: 11
+        n: 42
+        x: 0
+    - k: marca
+      label: Preguntan o hablan del producto
+      n: 27
+      share: 0.07417582417582418
+      balanza:
+        p: 4
+        n: 19
+        x: 4
+    - k: pedido
+      label: Piden otra receta
+      n: 25
+      share: 0.06868131868131869
+      balanza:
+        p: 4
+        n: 21
+        x: 0
+    - k: critica
+      label: Críticas al aceite o a la publicidad
+      n: 13
+      share: 0.03571428571428571
+      balanza:
+        p: 0
+        n: 2
+        x: 11
+    - k: humor
+      label: Humor y detalles del video
+      n: 4
+      share: 0.01098901098901099
+      balanza:
+        p: 2
+        n: 2
+        x: 0
+    - k: cocino
+      label: Ya la prepararon
+      n: 3
+      share: 0.008241758241758242
+      balanza:
+        p: 3
+        n: 0
+        x: 0
+    me_gusta: 473
+    destacados:
+      naty-farah-el-mejor-carrot-cake:
+        texto: Excelente... Me puede explicar donde dice 220 grs canola life y 110
+          grs canola life supongo q se refiere a aceite y mantequilla pero q cantidad
+          corresponde a cada uno por favor
+        me_gusta: 17
+        red: ig
+      camila-arias-wrap-de-falafel:
+        texto: Súper deli se ve
+        me_gusta: 0
+        red: ig
+      b-eats-coca-gomela-de-pincho-y-mazorca:
+        texto: Una coca muy sabrosa 😋 gracias por compartir que talento para algo
+          tan sencillo y tan delicioso de comer😍
+        me_gusta: 3
+        red: ig
+      naty-farah-pancakes-esponjosos:
+        texto: Si no veo tu usuario, habría jurado que era la voz de Silvy Araújo
+          😅😅
+        me_gusta: 55
+        red: tt
+      juliana-cocina-donas-para-el-dia-de-la-madre:
+        texto: “La vida es mejor con un postrecito” si, si y SI 🤤 esas donitas pueden
+          alegrar cualquier corazón
+        me_gusta: 4
+        red: ig
+      chef-ana-galvis-pizza-montanara-frita:
+        texto: Que ricoooo ❤️❤️
+        me_gusta: 3
+        red: ig
+      sebastian-coy-snack-dulce-para-el-futbol:
+        texto: Me pido unos 10, chef. Jejeje.
+        me_gusta: 3
+        red: ig
+      julia-conscientemente-milanesas-napolitanas:
+        texto: Mi favorita 😍
+        me_gusta: 2
+        red: ig
+      juliana-cocina-postre-de-fin-de-semana:
+        texto: Amoooo se ve super facil🙊🤤
+        me_gusta: 1
+        red: ig
+      julia-conscientemente-morango-do-amor:
+        texto: Parecen fresas dentro de un tomate 🍅, de lo perfectas que se ven 😂
+        me_gusta: 70
+        red: ig
+      camila-arias-matilda-muffins:
+        texto: 😍😍😍 una receta de postre de chocolate sin horno porfa😍😍😍
+        me_gusta: 1
+        red: tt
+      chef-ana-galvis-tostadas-francesas-estilo-hong-kong:
+        texto: gracias por una receta más para consentir a mi familia !! ya los estoy
+          mal enseñando por tu culpa 😂
+        me_gusta: 6
+        red: tt
+      juliana-cocina-receta-para-ver-el-partido:
+        texto: 'Ay y yo sigo en la etapa: si invito gente, pido domicilio jajajaja'
+        me_gusta: 47
+        red: tt
+    mas_apoyado:
+      texto: Parecen fresas dentro de un tomate 🍅, de lo perfectas que se ven 😂
+      me_gusta: 70
+      pieza: Morango do amor
+      red: ig
+  micros:
+    n: 85
+    balanza:
+      p: 49
+      n: 28
+      x: 8
+    por_contenido:
+      tatiana-held-papitas-criollas-crocantes-con-champinones:
+        p: 3
+        n: 0
+        x: 0
+      marcela-ocampo-choripan:
+        p: 3
+        n: 2
+        x: 0
+      jenn-yummy-camarones-crujientes-con-miel-picante:
+        p: 25
+        n: 25
+        x: 8
+      xime-gonzalez-snack-para-el-mundial:
+        p: 5
+        n: 0
+        x: 0
+      patricia-martinez-nachos-de-arepa:
+        p: 2
+        n: 0
+        x: 0
+      susana-gomez-postre-facil-de-manzana:
+        p: 5
+        n: 1
+        x: 0
+      cocina-anto-mozzarella-sticks:
+        p: 6
+        n: 0
+        x: 0
+    duda_fuera: 0
+    otros: 10
+    citas: []
+    temas:
+    - k: antojo
+      label: Antojo y elogio a la receta
+      n: 50
+      share: 0.5882352941176471
+      balanza:
+        p: 43
+        n: 7
+        x: 0
+    - k: receta
+      label: Preguntas sobre la receta
+      n: 17
+      share: 0.2
+      balanza:
+        p: 2
+        n: 15
+        x: 0
+    - k: critica
+      label: Críticas al aceite o a la publicidad
+      n: 6
+      share: 0.07058823529411765
+      balanza:
+        p: 1
+        n: 1
+        x: 4
+    - k: marca
+      label: Preguntan o hablan del producto
+      n: 2
+      share: 0.023529411764705882
+      balanza:
+        p: 0
+        n: 1
+        x: 1
+    me_gusta: 314
+    destacados:
+      tatiana-held-papitas-criollas-crocantes-con-champinones:
+        texto: Que ricooooo 😍😍😍❤️
+        me_gusta: 1
+        red: ig
+      marcela-ocampo-choripan:
+        texto: Deli!!!!!🔥
+        me_gusta: 1
+        red: ig
+      jenn-yummy-camarones-crujientes-con-miel-picante:
+        texto: ese apanado y esa miel 😮‍💨😮‍💨😮‍💨
+        me_gusta: 166
+        red: ig
+      xime-gonzalez-snack-para-el-mundial:
+        texto: Que deliciaaaa🫠🫠🫠
+        me_gusta: 1
+        red: ig
+      patricia-martinez-nachos-de-arepa:
+        texto: Uffff me encantó !!!!
+        me_gusta: 1
+        red: ig
+      susana-gomez-postre-facil-de-manzana:
+        texto: Me encanta 😍 no sabía que ese aceite se hacía ese tipo de repostería
+          que delicia.
+        me_gusta: 1
+        red: ig
+      cocina-anto-mozzarella-sticks:
+        texto: Anto que delicia ❤️
+        me_gusta: 2
+        red: ig
+    mas_apoyado:
+      texto: ese apanado y esa miel 😮‍💨😮‍💨😮‍💨
+      me_gusta: 166
+      pieza: Camarones crujientes con miel picante
+      red: ig

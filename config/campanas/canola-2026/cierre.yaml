@@ -1,0 +1,139 @@
+# Informe de cierre de Canola Life 2026: campaña completa, embajadores y micros + Jenn (estructura pedida por CreatorsWay).
+# creador, código y título de cada publicación salen de campana.yaml.
+titulo: 14 creadores
+marcas: [{id: canola, nombre: Canola Life, logo: assets/logo-canola-life.png, logo_ancho: true}]
+grupos:
+  - {id: embajadores, nombre: Embajadores, creadores: [naty-farah, camila-arias, b-eats, juliana-cocina, chef-ana-galvis, sebastian-coy, julia-conscientemente]}
+  - {id: micros, nombre: Micros + Jenn, creadores: [jenn-yummy, cocina-anto, susana-gomez, tatiana-held, xime-gonzalez, marcela-ocampo, patricia-martinez]}
+caso: jenn-yummy   # macro de reemplazo: se muestra aparte de los seis micros
+creadores:
+  - {id: naty-farah, nombre: Naty Farah, avatar: assets/canola-2026/avatar-natyfarah.jpg}
+  - {id: juliana-cocina, nombre: Juliana Cocina, avatar: assets/canola-2026/avatar-juliana.cocina.jpg}
+  - {id: b-eats, nombre: B-Eats, avatar: assets/canola-2026/avatar-b.eats___.jpg}
+  - {id: julia-conscientemente, nombre: Julia Conscientemente, avatar: assets/canola-2026/avatar-juliaconsciente_mente.jpg}
+  - {id: chef-ana-galvis, nombre: Chef Ana Galvis, avatar: assets/canola-2026/avatar-chefanagalvis.jpg}
+  - {id: camila-arias, nombre: Camila Arias, avatar: assets/canola-2026/avatar-camilaariasmarthe.jpg}
+  - {id: sebastian-coy, nombre: Sebastián Coy, avatar: assets/canola-2026/avatar-sebastian_coy.jpg}
+  - {id: jenn-yummy, nombre: Jenn Yummy, avatar: assets/canola-2026/avatar-yummy__journey.jpg}
+  - {id: cocina-anto, nombre: Cocina Anto, avatar: assets/canola-2026/avatar-cocinantop_.jpg}
+  - {id: susana-gomez, nombre: Susana Gómez, avatar: assets/canola-2026/avatar-susisouffle.jpg}
+  - {id: tatiana-held, nombre: Tatiana Held, avatar: assets/canola-2026/avatar-cocinadecasa_tatianaheld.jpg}
+  - {id: xime-gonzalez, nombre: Xime González, avatar: assets/canola-2026/avatar-ximepastelera.jpg}
+  - {id: marcela-ocampo, nombre: Marcela Ocampo, avatar: assets/canola-2026/avatar-marce_cocina_.jpg}
+  - {id: patricia-martinez, nombre: Patricia Martínez, avatar: assets/canola-2026/avatar-patsmartinezl.jpg}
+periodo: {desde: 2026-03-20, hasta: 2026-08-30, texto: Mar a ago 2026}
+corte: 2026-12-30
+nota_costos: Pesos colombianos. El alcance suma cada publicación; no son personas únicas.
+bonificadas: [IG-CAN-2026-08-30-18, TT-CAN-2026-08-30-05, IGS-CAN-2026-04-21-03]   # suman al total, no a la meta
+metas:   # hoja Cumplimiento KPI de la base del 30-dic-2026
+  - {marca: embajadores, creador: naty-farah, meta: 121000, acciones: 5}
+  - {marca: embajadores, creador: juliana-cocina, meta: 125000, acciones: 4}
+  - {marca: embajadores, creador: b-eats, meta: 140000, acciones: 2}
+  - {marca: embajadores, creador: julia-conscientemente, meta: 120000, acciones: 2}
+  - {marca: embajadores, creador: chef-ana-galvis, meta: 120000, acciones: 2}
+  - {marca: embajadores, creador: camila-arias, meta: 29000, acciones: 3}
+  - {marca: embajadores, creador: sebastian-coy, meta: 39500, acciones: 2}
+  - {marca: micros, creador: jenn-yummy, meta: 12000, acciones: 1}
+  - {marca: micros, creador: cocina-anto, meta: 9000, acciones: 1}
+  - {marca: micros, creador: susana-gomez, meta: 9000, acciones: 1}
+  - {marca: micros, creador: tatiana-held, meta: 9000, acciones: 1}
+  - {marca: micros, creador: xime-gonzalez, meta: 9000, acciones: 1}
+  - {marca: micros, creador: marcela-ocampo, meta: 9000, acciones: 1}
+  - {marca: micros, creador: patricia-martinez, meta: 9000, acciones: 1}
+correcciones:
+  "7629112348766194951": {comments: 61}   # la base dice 1.099; la publicación muestra 61
+inversion_pct: {embajadores: 0.8703, micros: 0.1297}   # reparto que CreatorsWay pidió mostrar; el valor total no se escribe
+tabs: [{id: resumen, label: Campaña completa}, {id: embajadores, label: Embajadores}, {id: micros, label: Micros + Jenn}]
+omitir_destacados:
+  - "Usemos aceite de coco es excelente 👌"
+citas:
+  todo:
+    - {tema: Antojo, texto: "ese apanado y esa miel"}
+    - {tema: Ya la prepararon, texto: "Los hice hoy y me quedaron divinos"}
+    - {tema: Piden más contenido, texto: "Por favor la receta de las cebollas encurtidas"}
+    - {tema: Duda de producto, texto: "Que es esparcible?"}
+    - {tema: Apoyo al producto, texto: "El aceite de canola es considerado una opción saludable para el corazón"}
+    - {tema: Impacto visual, texto: "Parecen fresas dentro de un tomate 🍅, de lo perfectas que se ven 😂"}
+textos:
+  todo:
+    titular: "Canola Life superó su meta: *{todo_kpi_pct}*"
+    bajada: >-
+      Catorce creadores en dos grupos: siete embajadores y un bloque de seis microinfluenciadoras con Jenn Yummy. Juntos sumaron
+      {todo_alcance} de alcance, y el bloque con menor inversión rindió más por cada peso.
+    comparativo: >-
+      El bloque de micros y Jenn recibió el 13 % de la inversión y entregó el 34 % del alcance.
+    caso: >-
+      Dentro del bloque hay dos historias distintas. Conviene leerlas por separado para decidir bien el siguiente paso.
+    meta: Lo contratado frente a la meta de cada creador. Las tres piezas bonificadas suman al total, pero no a la meta.
+    canales: Los reels dieron el {todo_ig_pct} de las visualizaciones.
+    estrellas: Los tres contenidos más vistos vienen de los dos grupos.
+    destacado:
+      intro: Un crocante y una miel bastaron.
+      titulo: La textura crocante antoja
+      texto: >-
+        El comentario con más apoyo celebra el apanado y la miel de los camarones de Jenn. Mostrar de cerca el resultado del aceite
+        en la comida despertó más apoyo que hablar del producto.
+    comentarios:
+      intro: Leímos y clasificamos {todo_com_n} comentarios de Instagram y TikTok. La mayoría es antojo, y hay dos pistas claras para el contenido que sigue.
+      puntos:
+        - t: "¿Qué es el esparcible?"
+          d: "{todo_com_marca} comentarios hablan del producto, y muchos preguntan qué es el esparcible o si reemplaza a la mantequilla. Explicarlo en cada receta quita una barrera de compra."
+        - t: Las cebollas encurtidas piden su propio video
+          d: "{todo_com_pedido} comentarios piden otra receta, casi todos la de las cebollas encurtidas de B-Eats."
+        - t: Hay un mito por responder
+          d: "{todo_com_critica} comentarios critican el aceite o la publicidad. Son pocos, pero uno llegó a 72 me gusta. Un creador con autoridad en nutrición puede contestarlo."
+        - t: Quien cocina vuelve a contarlo
+          d: Tres personas contaron que ya prepararon los pancakes o el carrot cake de Naty Farah y que les encantaron.
+    aprendizajes_intro: Lo que enseñan los resultados de los dos grupos.
+    aprendizajes:
+      - t: Un bloque pequeño puede rendir más
+        d: El costo por alcance del bloque de micros y Jenn fue 71 % menor que el de los embajadores, y su costo por interacción, 83 % menor.
+      - t: Las micros cumplieron como grupo
+        d: Las seis micros sumaron 112 % de su meta de alcance. Cocina Anto (321 %) y Susana Gómez (156 %) compensaron a las otras cuatro.
+      - t: El formato pesa más que el tamaño
+        d: Los mozzarella sticks de Cocina Anto superaron en visualizaciones a 7 de los 13 contenidos de embajadores. Los dos reels más vistos del bloque fueron de comida crocante.
+      - t: Una voz fuerte multiplica al grupo
+        d: Jenn aportó el 86 % del alcance de su bloque con un solo reel. La mezcla de varias micros con una creadora potente es la fórmula que conviene probar.
+      - t: Un reel sigue creciendo
+        d: El reel de Cocina Anto pasó de 34.729 a 88.798 visualizaciones después del primer corte. Medir a los 30 y a los 90 días muestra mejor su valor.
+      - t: Elegir embajadores por resultado
+        d: Naty Farah y Juliana Cocina superaron su meta. Son las candidatas naturales para acompañar a una nueva selección de micros.
+  embajadores:
+    titular: "Embajadores: *{embajadores_alcance}* de alcance"
+    bajada: >-
+      Siete creadores y 23 piezas, incluidas tres bonificadas. Lo contratado llegó al {embajadores_kpi_pct} de la meta, y las bonificaciones sumaron 156.978 de alcance adicional.
+    meta: Naty Farah y Juliana Cocina superaron su meta, y B-Eats quedó a menos de un punto.
+    canales: El único grupo con reels, TikTok e historias.
+    estrellas: Repostería y pancakes, lo más visto del grupo.
+    historias: Las dos historias de B-Eats concentraron la mayor parte de las visualizaciones en este formato.
+    aprendizajes_intro: Lo que conviene repetir y ajustar con embajadores.
+    aprendizajes:
+      - t: La repostería mueve al grupo
+        d: El carrot cake y los pancakes de Naty Farah y los muffins de Camila Arias lideraron las interacciones del grupo.
+      - t: Las bonificaciones cambiaron el resultado
+        d: Sin ellas, el grupo queda en 97,7 % de su meta. Los muffins de Camila, bonificados, fueron de lo más visto.
+      - t: Metas más finas por creador
+        d: Cinco de los siete no llegaron a su meta. Conviene fijarla con el promedio real de sus últimos contenidos.
+    destacado:
+      intro: La estética de un postre hizo hablar a la gente.
+      titulo: Lo que se ve perfecto, se comenta
+      texto: El morango do amor de Julia Conscientemente generó el comentario con más apoyo del grupo, por lo impecables que se veían las fresas.
+  micros:
+    titular: "Micros + Jenn: *34 %* del alcance con el 13 % de la inversión"
+    bajada: Siete creadoras con un reel cada una. Alcanzaron {micros_alcance} y sumaron {micros_v} visualizaciones.
+    caso: Jenn Yummy es una creadora macro que entró como reemplazo. Las seis micros se miden contra su propia meta.
+    meta: Las seis micros sumaron 112 % de su meta. Jenn, con una meta de 12.000, la multiplicó por 31.
+    canales: Todo el grupo publicó en reels.
+    estrellas: Camarones, mozzarella sticks y postre de manzana, los tres más vistos.
+    aprendizajes_intro: Lo que dejan las micros y Jenn para la siguiente selección.
+    aprendizajes:
+      - t: Elegir por formato, no solo por tamaño
+        d: Cocina Anto y Susana Gómez superaron su meta con recetas antojadoras y cortas. Las otras cuatro quedaron entre el 33 % y el 71 %.
+      - t: Probar con más piezas por creadora
+        d: Cada micro publicó una sola vez. Con dos o tres contenidos se puede saber quién rinde siempre y quién tuvo suerte.
+      - t: Registrar la inversión por perfil
+        d: Con el valor de cada creadora se podrá comparar el costo de las micros, por separado, con el de los embajadores.
+    destacado:
+      intro: Un crocante y una miel bastaron.
+      titulo: La textura crocante antoja
+      texto: El comentario con más apoyo celebra el apanado y la miel de los camarones de Jenn. El resultado del aceite se ve en pantalla.

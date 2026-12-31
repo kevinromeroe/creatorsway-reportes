@@ -128,7 +128,51 @@ def bucatti_conzazoni(wb, cfg) -> list[dict]:
     return out
 
 
-LECTORES = {"klarens-2026": klarens, "ilko-2026": ilko, "bucatti-conzazoni-2026": bucatti_conzazoni}
+def premier(wb, cfg) -> list[dict]:
+    creador = {norm(c["excel"]): c["id"] for c in cfg["creadores"]}
+    out = []
+    for r in filas(wb, "Detalle contenidos", "origen fila"):
+        if norm(r["cuenta para resultados"]) != "si":
+            continue
+        fila = str(int(r["origen fila"]))
+        c = cfg["piezas"].get(fila, {})
+        red = "tt" if norm(r["plataforma"]) == "tiktok" else "st" if norm(r["contenido"]).startswith("historia") else "ig"
+        cod = c.get("codigo")
+        url = None if not cod else f"https://www.instagram.com/reel/{cod}/" if red == "ig" else f"https://www.tiktok.com/@{c['cuenta']}/video/{cod}"
+        out.append({**pieza(id=fila, marca="premier", creador=creador[norm(r["talento"])], red=red, contenido=c.get("contenido"),
+                            titulo=c.get("titulo") or "Historia de Premier", fecha=iso(r["fecha publicacion"]) or (str(c["fecha"]) if c.get("fecha") else None),
+                            url=url, codigo=cod, v=num(r["views"]), alcance=num(r["alcance logrado"]), inter=num(r["interacciones"])),
+                    "f_texto": c.get("f_texto")})
+    return out
+
+
+def canola(wb, cfg) -> list[dict]:
+    """Une cada fila de la base con su creador, su código y su grupo (embajadores o micros + Jenn)."""
+    camp = yaml.safe_load((CAMPAIGNS_DIR / "canola-2026" / "campana.yaml").read_text(encoding="utf-8"))
+    pz = {p["excel"]: p for p in camp["piezas"]}
+    hist = {h["excel"]: h["creador"] for h in camp["historias"]}
+    grupo = {c: g["id"] for g in cfg["grupos"] for c in g["creadores"]}
+    out = []
+    for hoja, red in (("Instagram reels", "ig"), ("TikTok videos", "tt")):
+        for r in filas(wb, hoja, "id contenido"):
+            p = pz[r["id contenido"]]
+            titulo = p["titulo"].replace(" (réplica)", "").replace(" al estilo griego", "")
+            url = f"https://www.instagram.com/reel/{p['codigo']}/" if red == "ig" else (
+                f"https://www.tiktok.com/@{next(c['tt'] for c in camp['creadores'] if c['id'] == p['creador'])}/video/{p['codigo']}")
+            out.append({**pieza(id=r["id contenido"], marca=grupo[p["creador"]], creador=p["creador"], red=red,
+                                contenido=norm(f"{p['creador']} {titulo}").replace(" ", "-"), titulo=titulo, fecha=iso(r["fecha publicacion"]), url=url,
+                                codigo=str(p["codigo"]), v=num(r["visualizaciones"]), alcance=num(r.get("alcance / espectadores") or r.get("alcance / total espectadores")),
+                                likes=num(r["me gusta"]), comments=num(r["comentarios"]), shares=num(r["compartidos"]), saves=num(r["guardados"])),
+                        "bono": r["id contenido"] in cfg["bonificadas"]})
+    for r in filas(wb, "Instagram stories", "id historia"):
+        c = hist[r["id historia"]]
+        out.append({**pieza(id=r["id historia"], marca=grupo[c], creador=c, red="st", titulo="Historia de Canola Life", fecha=iso(r["fecha"]),
+                            v=num(r["visualizaciones"]), alcance=num(r["espectadores"]), inter=num(r["interacciones"]), replies=num(r["respuestas"]),
+                            sticker=num(r["toques en sticker"]), visits=num(r["visitas al perfil"])), "bono": r["id historia"] in cfg["bonificadas"]})
+    return out
+
+
+LECTORES = {"canola-2026": canola, "premier-2026": premier, "klarens-2026": klarens, "ilko-2026": ilko, "bucatti-conzazoni-2026": bucatti_conzazoni}
 
 
 def main() -> int:

@@ -1,0 +1,316 @@
+# Generado por scripts/analizar_cierre.py — no editar a mano. Sin nombres de usuario.
+vistas:
+  todo:
+    n: 2394
+    balanza:
+      p: 1203
+      n: 1068
+      x: 123
+    por_contenido:
+      chicken-tenders:
+        p: 38
+        n: 12
+        x: 0
+      patacon:
+        p: 60
+        n: 25
+        x: 1
+      bunuelos-jeison:
+        p: 36
+        n: 14
+        x: 0
+      hojaldras:
+        p: 46
+        n: 252
+        x: 15
+      pastelitos-andinos:
+        p: 372
+        n: 227
+        x: 26
+      pollo-lulo:
+        p: 99
+        n: 38
+        x: 5
+      papa-rellena:
+        p: 178
+        n: 349
+        x: 44
+      bunuelos-lechona:
+        p: 28
+        n: 24
+        x: 5
+      fritanga:
+        p: 25
+        n: 4
+        x: 1
+      partido:
+        p: 6
+        n: 9
+        x: 2
+      mi-cali:
+        p: 35
+        n: 33
+        x: 4
+      aceite-ahumado:
+        p: 14
+        n: 8
+        x: 15
+      croquetas:
+        p: 18
+        n: 6
+        x: 0
+      mayonesas:
+        p: 38
+        n: 1
+        x: 1
+      hojuelas:
+        p: 23
+        n: 7
+        x: 0
+      pasteles:
+        p: 8
+        n: 2
+        x: 0
+      flautas:
+        p: 66
+        n: 10
+        x: 0
+      regalar:
+        p: 41
+        n: 0
+        x: 0
+      encocado:
+        p: 30
+        n: 20
+        x: 1
+      aceite-ajiaco:
+        p: 1
+        n: 1
+        x: 1
+      chuzo:
+        p: 34
+        n: 23
+        x: 2
+      postre-diciembre:
+        p: 2
+        n: 1
+        x: 0
+      sandwiches:
+        p: 4
+        n: 2
+        x: 0
+      flautas-hawaianas:
+        p: 1
+        n: 0
+        x: 0
+    duda_fuera: 0
+    otros: 567
+    citas:
+    - tema: Un mensaje de marca que gustó
+      texto: Nos dio receta y cuidado del medio ambiente
+      me_gusta: 248
+      pieza: Papa rellena colombiana
+      red: tt
+    - tema: Elogio
+      texto: Si el paraíso tuviera sabor, seguramente sería el de este patacón relleno.
+        ¡Qué obra de arte!
+      me_gusta: 52
+      pieza: Patacón con todo
+      red: ig
+    - tema: Piden más contenido
+      texto: Como se hace la salsa verde?
+      me_gusta: 53
+      pieza: Papa rellena colombiana
+      red: ig
+    - tema: Antojo que inspira
+      texto: Ufff provoca salir pa la cocina de una muchas gracias 🙌🔥 brother y por
+        el tip de aceite
+      me_gusta: 75
+      pieza: Papa rellena colombiana
+      red: ig
+    - tema: Colombia desde afuera
+      texto: Se lo prepararé a mis amigas colombianas aquí en Madrid
+      me_gusta: 9
+      pieza: Croquetas de chicharrón con hogao
+      red: ig
+    - tema: Idea de negocio
+      texto: Muy chévere me gustaron mucho y más porq puede emprender y venderlos
+      me_gusta: 1
+      pieza: Idea para regalar o emprender
+      red: ig
+    temas:
+    - k: antojo
+      label: Antojo y elogio a la receta
+      n: 1072
+      share: 0.4477861319966583
+      balanza:
+        p: 958
+        n: 98
+        x: 16
+    - k: origen
+      label: 'Debate: de dónde es el plato y cómo se prepara'
+      n: 361
+      share: 0.15079365079365079
+      balanza:
+        p: 74
+        n: 261
+        x: 26
+    - k: receta
+      label: Preguntas sobre la receta
+      n: 264
+      share: 0.11027568922305764
+      balanza:
+        p: 56
+        n: 201
+        x: 7
+    - k: humor
+      label: Humor y detalles del video
+      n: 72
+      share: 0.03007518796992481
+      balanza:
+        p: 14
+        n: 55
+        x: 3
+    - k: critica
+      label: Críticas al aceite o a la publicidad
+      n: 32
+      share: 0.013366750208855471
+      balanza:
+        p: 0
+        n: 8
+        x: 24
+    - k: marca
+      label: Hablan del aceite o de Premier
+      n: 23
+      share: 0.00960735171261487
+      balanza:
+        p: 4
+        n: 10
+        x: 9
+    - k: cocino
+      label: Ya la prepararon
+      n: 2
+      share: 0.000835421888053467
+      balanza:
+        p: 1
+        n: 1
+        x: 0
+    - k: dinamica
+      label: Dinámica de emojis de las historias
+      n: 1
+      share: 0.0004177109440267335
+      balanza:
+        p: 1
+        n: 0
+        x: 0
+    me_gusta: 18212
+    destacados:
+      chicken-tenders:
+        texto: VIVA USA!!! 🔥🔥🔥 qué delicia, eres el mejor!!
+        me_gusta: 4
+        red: ig
+      patacon:
+        texto: Yo le adicione carne en mechada...
+        me_gusta: 61
+        red: tt
+      bunuelos-jeison:
+        texto: Dios mío ya empezó formalmente la temporada de bolitas de proteína
+          llamadas buñuelos 🙈😂🤤
+        me_gusta: 5
+        red: ig
+      hojaldras:
+        texto: Por lo menos está vez no lo llamo adoptado 😂 es un avance.
+        me_gusta: 1140
+        red: ig
+      pastelitos-andinos:
+        texto: en Colombia hacen pasteles andinos como los venezolanos?? wow no sabía.
+          empanadas si, pero pasteles no sabía
+        me_gusta: 24
+        red: tt
+      pollo-lulo:
+        texto: Seco de pollo 🇪🇨sin poner el pollo al horno y es riquísimo..! 🇪🇨
+        me_gusta: 17
+        red: ig
+      papa-rellena:
+        texto: Los fritos Colombianos con carne desmechada son mejores que con carne
+          molida, factos
+        me_gusta: 5855
+        red: tt
+      bunuelos-lechona:
+        texto: Eso es un pastel de yuca, con forma de bueñuelo, relleno de lechona,
+          deli
+        me_gusta: 25
+        red: ig
+      fritanga:
+        texto: Uy Mate tan temprano y ya antojándo 😮‍💨 eso se ve delicioso
+        me_gusta: 15
+        red: ig
+      partido:
+        texto: Uy si pa la real 😔🔥
+        me_gusta: 4
+        red: tt
+      mi-cali:
+        texto: 😲😩 como hacen esoooo , uno lejos de la tierrita
+        me_gusta: 19
+        red: ig
+      aceite-ahumado:
+        texto: Novedad total para mi . Muchas gracias por compartir. Me parece interesante
+          porque en estos tiempos no todas las casas tienen acceso a un asador. Un
+          abrazo ✨
+        me_gusta: 3
+        red: ig
+      croquetas:
+        texto: Quéeee?!!! Se lo prepararé a mis amigas colombianas aquí en Madrid
+          ❤️‍🔥❤️‍🔥❤️‍🔥
+        me_gusta: 9
+        red: ig
+      mayonesas:
+        texto: La necesitaba con todos los huevos que tengo 😻😻😻
+        me_gusta: 1
+        red: ig
+      hojuelas:
+        texto: Arepuelitas le decía mi mami q delicioso gracias
+        me_gusta: 6
+        red: ig
+      pasteles:
+        texto: Gracias por ayudar al medio ambiente con el esa información al final.
+        me_gusta: 2
+        red: ig
+      flautas:
+        texto: Super el tip para pegar las flautas 😅 ❤️❤️
+        me_gusta: 2
+        red: ig
+      regalar:
+        texto: Muy chévere me gustaron mucho y más porq puede emprender y venderlos❤️😍❤️❤️❤️
+        me_gusta: 1
+        red: ig
+      encocado:
+        texto: Que mega ricoooo
+        me_gusta: 1
+        red: ig
+      aceite-ajiaco:
+        texto: que deli se ve
+        me_gusta: 0
+        red: tt
+      chuzo:
+        texto: Que deliciaaaaaaaaaaaaa
+        me_gusta: 1
+        red: tt
+      postre-diciembre:
+        texto: 👏👏👏👏👏
+        me_gusta: 0
+        red: tt
+      sandwiches:
+        texto: Se ve deli
+        me_gusta: 0
+        red: tt
+      flautas-hawaianas:
+        texto: Las necesito 😭
+        me_gusta: 0
+        red: tt
+    mas_apoyado:
+      texto: Los fritos Colombianos con carne desmechada son mejores que con carne
+        molida, factos
+      me_gusta: 5855
+      pieza: Papa rellena colombiana
+      red: tt
