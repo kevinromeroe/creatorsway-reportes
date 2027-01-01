@@ -42,7 +42,8 @@ metas:   # hoja Cumplimiento KPI de la base del 30-dic-2026
   - {marca: micros, creador: patricia-martinez, meta: 9000, acciones: 1}
 correcciones:
   "7629112348766194951": {comments: 61}   # la base dice 1.099; la publicación muestra 61
-inversion_pct: {embajadores: 0.8703, micros: 0.1297}   # reparto que CreatorsWay pidió mostrar; el valor total no se escribe
+inversion_pct: {embajadores: 0.8703, micros: 0.1297}   # reparto que CreatorsWay pidió mostrar
+inversion_cop: {todo: 80000000, embajadores: 69624000, micros: 10376000}   # COP de cada grupo, pedido del cliente 1-ene-2027
 tabs: [{id: resumen, label: Campaña completa}, {id: embajadores, label: Embajadores}, {id: micros, label: Micros + Jenn}]
 omitir_destacados:
   - "Usemos aceite de coco es excelente 👌"

@@ -193,5 +193,5 @@ def build_data(client: dict[str, Any], cid: str) -> dict[str, Any]:
         "id": cid, "tipo": "cierre", "titulo": cfg["titulo"], "marcas": cfg["marcas"], "creadores": cfg["creadores"], "grupos": cfg.get("grupos"), "caso": cfg.get("caso"),
         "periodo": {k: str(x) for k, x in cfg["periodo"].items()}, "agencia": client["agencia"]["nombre"], "vistas": vistas, "conv": conv,
         "textos": llenar(cfg["textos"], marcadores(vistas, conv)), "corte": str(pub.get("capturado") or cfg["corte"]),
-        "corte_base": str(cfg["corte"]), "sin_desglose": bool(cfg.get("sin_desglose")), "unidad_historias": cfg.get("unidad_historias", "historias"), "tabs": cfg["tabs"], "nota_costos": cfg.get("nota_costos", "Pesos colombianos."), "costos": _yaml(cid, "cierre_costos.yaml") or None, "inversion_pct": cfg.get("inversion_pct"),
+        "corte_base": str(cfg["corte"]), "sin_desglose": bool(cfg.get("sin_desglose")), "unidad_historias": cfg.get("unidad_historias", "historias"), "tabs": cfg["tabs"], "nota_costos": cfg.get("nota_costos", "Pesos colombianos."), "costos": _yaml(cid, "cierre_costos.yaml") or None, "inversion_pct": cfg.get("inversion_pct"), "inversion_cop": cfg.get("inversion_cop"),
     }

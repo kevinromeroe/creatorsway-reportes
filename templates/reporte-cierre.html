@@ -167,10 +167,11 @@ function canales(k){
 /* campaña por grupos: qué parte de la inversión recibió cada uno y qué entregó */
 const COL=['#0A0A0A','#E3E935'];
 function comparativo(){
-  const G=D.grupos,V=D.vistas,P=D.inversion_pct,C=D.costos,al=G.map(g=>V[g.id].alcance/V.todo.alcance),inv=G.map(g=>P[g.id]);
-  const fila=(t,x)=>`<div class="cg-f"><b>${t}</b><div class="cg-b">${x.map((v,i)=>`<i style="width:${v*100}%;background:${COL[i]};color:${i?'#000':'#fff'}">${pct(v)}</i>`).join('')}</div></div>`;
+  const G=D.grupos,V=D.vistas,P=D.inversion_pct,C=D.costos,I=D.inversion_cop,al=G.map(g=>V[g.id].alcance/V.todo.alcance),inv=G.map(g=>P[g.id]);
+  const fila=(t,x,sub)=>`<div class="cg-f"><b>${t}</b><div class="cg-b">${x.map((v,i)=>`<i style="width:${v*100}%;background:${COL[i]};color:${i?'#000':'#fff'}">${pct(v)}</i>`).join('')}</div>${sub?`<small>${sub}</small>`:''}</div>`;
   const cu=[['cpa','por alcance'],['cpv','por visualización'],['cpi','por interacción']],[a,b]=G;
-  return sh('Inversión y resultado de cada grupo',T.todo.comparativo)+`<section class="card cg"><div class="leg">${G.map((g,i)=>`<span><i style="background:${COL[i]}"></i>${esc(g.nombre)}</span>`).join('')}</div>${fila('Inversión',inv)}${fila('Alcance',al)}</section>
+  const subInv=I?G.map(g=>`${esc(g.nombre)} $ ${short(I[g.id])}`).join(' · ')+(I.todo?` · Total $ ${short(I.todo)}`:''):'';
+  return sh('Inversión y resultado de cada grupo',T.todo.comparativo)+`<section class="card cg"><div class="leg">${G.map((g,i)=>`<span><i style="background:${COL[i]}"></i>${esc(g.nombre)}</span>`).join('')}</div>${fila('Inversión',inv,subInv)}${fila('Alcance',al)}</section>
   <section class="card"><div class="card-h"><div><h2>¿Cuánto costó cada resultado?</h2><p>${esc(D.nota_costos)}</p></div></div><div class="cc">${cu.map(([q,l])=>`<div><span>Costo ${l}</span><div class="cc-r"><p><small>${esc(a.nombre)}</small><b class="num">$ ${peso(C[a.id][q])}</b></p><p class="ok"><small>${esc(b.nombre)}</small><b class="num">$ ${peso(C[b.id][q])}</b></p></div><strong>${pct(1-C[b.id][q]/C[a.id][q])} menos</strong><small>Campaña completa: $ ${peso(C.todo[q])}</small></div>`).join('')}</div></section>`;
 }
 function casoAparte(k){
